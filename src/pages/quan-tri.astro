@@ -1,0 +1,17 @@
+---
+import AdminApp from '@/components/islands/AdminApp';
+import PageHeader from '@/components/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { menu } from '@/lib/content/data';
+
+export const prerender = true;
+
+const dishes = menu.groups.flatMap((group) => group.items).map(({ id, name }) => ({ id, name }));
+---
+
+<BaseLayout title="Quản trị (thử)">
+  <PageHeader title="Khu quản trị thử" lead="Mô phỏng phân quyền, chưa phải quản trị thật." />
+  <div class="wrap max-w-3xl">
+    <AdminApp client:load dishes={dishes} />
+  </div>
+</BaseLayout>

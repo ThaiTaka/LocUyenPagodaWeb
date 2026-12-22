@@ -1,0 +1,21 @@
+---
+import { categoryOf, postHref, type Post } from '@/lib/content/posts';
+import { CATEGORIES, formatDate } from '@/lib/routes';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+---
+
+<article class="card reveal flex h-full flex-col gap-2">
+  <p class="text-muted text-sm">
+    {CATEGORIES[categoryOf(post)].label} · {formatDate(post.data.date)}
+    {post.data.sample && <span class="badge badge-accent ml-1">Mẫu</span>}
+  </p>
+  <h3 class="text-lg font-semibold">
+    <a href={postHref(post)}>{post.data.title}</a>
+  </h3>
+  <p>{post.data.summary}</p>
+</article>

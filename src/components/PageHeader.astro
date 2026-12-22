@@ -1,0 +1,18 @@
+---
+import Ornament from './Ornament.astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<header class="from-sky-soft to-page bg-linear-to-b py-10 text-center">
+  <div class="wrap">
+    <h1 class="text-3xl font-semibold md:text-4xl">{title}</h1>
+    {lead && <p class="text-muted mt-2">{lead}</p>}
+    <Ornament />
+  </div>
+</header>

@@ -1,0 +1,35 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { lunarEvents } from '@/lib/content/data';
+import { upcomingEvents } from '@/lib/lunar';
+import { formatDate } from '@/lib/routes';
+
+export const prerender = true;
+
+const events = upcomingEvents(
+  lunarEvents,
+  new Date().toISOString().slice(0, 10),
+  lunarEvents.length * 2,
+);
+---
+
+<BaseLayout title="Rằm lễ">
+  <PageHeader title="Rằm lễ" lead="Các ngày lễ sắp tới, quy đổi từ âm lịch Việt Nam." />
+  <ul class="wrap max-w-3xl space-y-3" data-upcoming={lunarEvents.length}>
+    {events.map((event) => (
+      <li class="card flex flex-wrap justify-between gap-2" data-date={event.date}>
+        <span>
+          {event.name}
+          <span class="text-muted block text-sm">
+            {event.lunarDay}/{event.lunarMonth} âm lịch
+          </span>
+        </span>
+        <strong class="text-accent-strong">{formatDate(event.date)}</strong>
+      </li>
+    ))}
+  </ul>
+  <script>
+    import '../scripts/upcoming';
+  </script>
+</BaseLayout>

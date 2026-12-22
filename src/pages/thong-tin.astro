@@ -1,0 +1,53 @@
+---
+import { getEntry, render } from 'astro:content';
+import PageHeader from '@/components/PageHeader.astro';
+import SafeImage from '@/components/SafeImage.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { media } from '@/lib/content/data';
+
+export const prerender = true;
+
+const page = (await getEntry('pages', 'thong-tin'))!;
+const { Content } = await render(page);
+---
+
+<BaseLayout title="Thông tin">
+  <PageHeader title={page.data.title} />
+  <div class="wrap max-w-3xl space-y-8">
+    <SafeImage id="dalat" class="h-auto w-full rounded-2xl" />
+    <p class="text-muted text-sm">Ảnh minh họa phong cảnh Đà Lạt, không phải khuôn viên chùa.</p>
+    <div class="prose">
+      <Content />
+    </div>
+    <p>
+      Xem thêm <a href="/thong-bao">các thông báo</a>.
+    </p>
+
+    <section id="du-lieu-ca-nhan" class="card">
+      <h2 class="text-xl font-semibold">Chính sách dữ liệu cá nhân (bản nháp)</h2>
+      <p class="mt-2">
+        Ở bản thử nghiệm, họ tên, số điện thoại và lời nhắn bạn nhập chỉ được lưu trên trình duyệt
+        của bạn, không gửi đến máy chủ. Bạn có thể xóa bằng nút “Xóa dữ liệu thử” ở
+        <a href="/dang-nhap">trang đăng nhập</a> (cần đăng xuất trước).
+      </p>
+    </section>
+
+    <section id="nguon-anh" class="card">
+      <h2 class="text-xl font-semibold">Nguồn ảnh</h2>
+      <ul class="mt-2 space-y-2 text-sm">
+        {media.map((item) => (
+          <li>
+            {item.alt} — {item.author},{' '}
+            {item.licenseUrl ? <a href={item.licenseUrl}>{item.license}</a> : item.license}
+            {item.sourceUrl && (
+              <>
+                {' '}
+                (<a href={item.sourceUrl}>nguồn</a>)
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

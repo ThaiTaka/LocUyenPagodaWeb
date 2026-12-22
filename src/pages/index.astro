@@ -1,22 +1,196 @@
 ---
-import '../styles/global.css';
+import Ornament from '@/components/Ornament.astro';
+import Particles from '@/components/Particles.astro';
+import PostCard from '@/components/PostCard.astro';
+import SafeImage from '@/components/SafeImage.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { brand, lunarEvents, menu, site } from '@/lib/content/data';
+import { getPosts, categoryOf, postHref } from '@/lib/content/posts';
+import { upcomingEvents } from '@/lib/lunar';
+import { formatDate, MAIN_NAV } from '@/lib/routes';
 
-// Static page: rendered at build time, ships zero JavaScript.
 export const prerender = true;
+
+const posts = await getPosts();
+const sermons = posts.filter((post) => categoryOf(post) === 'giang-phap').slice(0, 2);
+const notices = posts.filter((post) => categoryOf(post) === 'thong-bao').slice(0, 4);
+const latest = posts.filter((post) => categoryOf(post) !== 'thong-bao').slice(0, 4);
+const columns = [
+  { id: 'latest', title: 'Nội dung mới nhất', items: latest },
+  { id: 'notices', title: 'Thông báo mới nhất', items: notices },
+];
+// The page is static, so extra entries are rendered and past ones are hidden in the browser.
+const events = upcomingEvents(lunarEvents, new Date().toISOString().slice(0, 10), 12);
+const dishes = menu.groups.flatMap((group) => group.items).slice(0, 3);
 ---
 
-<!doctype html>
-<html lang="vi">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>Chùa Lộc Uyển — Đà Lạt</title>
-  </head>
-  <body class="grid min-h-screen place-items-center p-6 text-center">
-    <main>
-      <h1 class="text-3xl font-semibold">Chùa Lộc Uyển — Đà Lạt</h1>
-      <p class="mt-3">Trang web đang được xây dựng (bản thử nghiệm).</p>
-    </main>
-  </body>
-</html>
+<BaseLayout>
+  <section
+    data-hero
+    class="from-sky-soft via-mint to-cream relative overflow-hidden bg-linear-to-b"
+  >
+    <Particles />
+    <div class="wrap relative grid items-center gap-8 py-12 md:grid-cols-2 md:py-20">
+      <div>
+        <p class="badge badge-accent">{site.city}</p>
+        <h1 class="mt-3 text-4xl font-semibold md:text-6xl">{site.name}</h1>
+        <p class="mt-3 text-xl">{site.tagline}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="btn-accent" href="/khoa-tu">
+            Xem khóa tu
+          </a>
+          <a class="btn-ghost" href="/thong-tin">
+            Giới thiệu chùa
+          </a>
+        </div>
+      </div>
+      <div data-parallax>
+        <SafeImage id="temple" eager class="border-surface h-auto w-full rounded-3xl border-4" />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal py-12 text-center" aria-labelledby="greeting">
+    <h2 id="greeting" class="text-2xl font-semibold">
+      Lời chào
+    </h2>
+    <Ornament />
+    <p class="mx-auto max-w-3xl">{site.greeting}</p>
+  </section>
+
+  <nav class="wrap" aria-label="Mục lục">
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+      {MAIN_NAV.map((item) => (
+        <li class="reveal">
+          <a
+            href={item.href}
+            class="card border-t-accent block h-full border-t-4 text-center no-underline"
+          >
+            <span class="text-heading block font-serif text-lg font-semibold">{item.label}</span>
+            <span class="text-muted text-sm">{item.hint}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <section data-theme="ulv" class="mt-12 py-12" aria-labelledby="ulv">
+    <div class="wrap reveal grid items-center gap-8 md:grid-cols-2">
+      <SafeImage id="food" class="h-auto w-full rounded-3xl" />
+      <div>
+        <p class="badge">{brand.subtitle}</p>
+        <h2 id="ulv" class="mt-2 text-3xl font-semibold">
+          {brand.name}
+        </h2>
+        <p class="mt-2">{brand.slogan}</p>
+        <ul class="mt-4">
+          {dishes.map((dish) => (
+            <li class="border-line flex justify-between border-b py-2">
+              <span>{dish.name}</span>
+              <span>{dish.price.toLocaleString('vi-VN')}đ</span>
+            </li>
+          ))}
+        </ul>
+        <p class="text-muted mt-2 text-sm">Thực đơn và giá là dữ liệu mẫu.</p>
+        <a class="btn mt-4" href="/quan-chay">
+          Ghé quán chay
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-12" aria-labelledby="events">
+    <h2 id="events" class="text-2xl font-semibold">
+      Rằm lễ sắp tới
+    </h2>
+    <ul class="mt-4 grid gap-3 md:grid-cols-3" data-upcoming="3">
+      {events.map((event) => (
+        <li class="card" data-date={event.date}>
+          <p class="text-accent-strong font-semibold">{formatDate(event.date)}</p>
+          <p>{event.name}</p>
+          <p class="text-muted text-sm">
+            {event.lunarDay}/{event.lunarMonth} âm lịch
+          </p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-3">
+      <a href="/ram-le">Xem lịch rằm lễ</a>
+    </p>
+  </section>
+
+  <section class="bg-mint py-12" aria-labelledby="sermons">
+    <div class="wrap">
+      <h2 id="sermons" class="text-2xl font-semibold">
+        Giảng pháp nổi bật
+      </h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        {sermons.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-12" aria-label="Mới nhất và thông báo">
+    <div class="mb-4 hidden gap-2 md:hidden! [.js_&]:flex" data-tabs>
+      {columns.map((column, i) => (
+        <button
+          type="button"
+          class="btn-ghost aria-pressed:bg-brand aria-pressed:text-on-brand"
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          data-tab={column.id}
+        >
+          {column.title}
+        </button>
+      ))}
+    </div>
+    <div class="grid gap-8 md:grid-cols-2">
+      {columns.map((column, i) => (
+        <div data-panel={column.id} class:list={[i > 0 && '[.js_&]:hidden md:block!']}>
+          <h2 class="text-2xl font-semibold">{column.title}</h2>
+          <ul class="divide-line mt-3 divide-y">
+            {column.items.map((post) => (
+              <li class="py-3">
+                <a href={postHref(post)} class="font-semibold">
+                  {post.data.title}
+                </a>
+                <p class="text-muted text-sm">{formatDate(post.data.date)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap reveal" aria-labelledby="contact">
+    <div class="card bg-cream text-center">
+      <h2 id="contact" class="text-2xl font-semibold">
+        Liên hệ
+      </h2>
+      <p class="mt-2">{site.address}</p>
+      <p>
+        <a href={`tel:${site.phone}`}>{site.phone}</a> ·
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <a class="btn mt-4" href="/lien-he">
+        Liên hệ và chỉ đường
+      </a>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/upcoming';
+
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
+    tabs.forEach((tab) =>
+      tab.addEventListener('click', () => {
+        tabs.forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
+        document.querySelectorAll<HTMLElement>('[data-panel]').forEach((panel) => {
+          panel.classList.toggle('[.js_&]:hidden', panel.dataset.panel !== tab.dataset.tab);
+        });
+      }),
+    );
+  </script>
+</BaseLayout>

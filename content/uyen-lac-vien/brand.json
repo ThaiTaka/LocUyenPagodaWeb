@@ -1,0 +1,12 @@
+{
+  "name": "Uyển Lạc Viên",
+  "subtitle": "Quán chay Chùa Lộc Uyển",
+  "slogan": "Ăn chay an lạc, nuôi dưỡng lòng từ",
+  "description": "Góc ẩm thực chay thanh đạm bên mái chùa. Thông tin trên trang này là dữ liệu mẫu để chạy thử, chưa phải thực đơn và giờ mở cửa chính thức.",
+  "sample": true,
+  "openingHours": [
+    { "days": "Thứ Hai – Thứ Sáu", "hours": "10:00 – 19:00" },
+    { "days": "Thứ Bảy – Chủ Nhật", "hours": "08:00 – 20:00" },
+    { "days": "Ngày rằm, mùng một", "hours": "07:00 – 20:00" }
+  ]
+}

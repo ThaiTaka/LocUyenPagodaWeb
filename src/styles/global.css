@@ -1,3 +1,170 @@
 @import 'tailwindcss';
+@import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+@import '@fontsource/be-vietnam-pro/latin-400.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+@import '@fontsource/be-vietnam-pro/latin-600.css';
+@import '@fontsource/lora/vietnamese-600.css';
+@import '@fontsource/lora/latin-600.css';
+@import './tokens.css';
 
-/* Design tokens (two themes) arrive in phase P01. */
+@theme inline {
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-cream: var(--cream);
+  --color-mint: var(--mint);
+  --color-sky-soft: var(--sky);
+  --color-jade: var(--jade);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-heading: var(--heading);
+  --color-brand: var(--primary);
+  --color-on-brand: var(--on-primary);
+  --color-accent: var(--amber-500);
+  --color-accent-strong: var(--amber-700);
+  --color-on-accent: var(--on-amber);
+  --color-line: var(--border);
+  --color-footer: var(--footer-bg);
+  --color-on-footer: var(--footer-text);
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body,
+  [data-theme] {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    color: var(--heading);
+  }
+  a {
+    color: var(--primary);
+    text-underline-offset: 3px;
+  }
+  p a,
+  .prose a {
+    text-decoration: underline;
+  }
+  :focus-visible {
+    outline: 3px solid var(--amber-700);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-4;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface p-5;
+  }
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-5 py-2 font-semibold text-on-brand no-underline disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-accent {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 py-2 font-semibold text-on-accent no-underline;
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-brand px-4 py-1 text-brand disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .field {
+    @apply mt-1 block min-h-11 w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink;
+  }
+  .badge {
+    @apply inline-block rounded-full bg-mint px-3 py-0.5 text-sm font-normal text-heading;
+  }
+  .badge-accent {
+    @apply border border-accent bg-cream text-accent-strong;
+  }
+}
+
+/* Rendered Markdown. */
+.prose > * + * {
+  margin-top: 1rem;
+}
+.prose h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+.prose blockquote {
+  border-left: 4px solid var(--amber-500);
+  background: var(--cream);
+  padding: 0.75rem 1rem;
+}
+.prose table {
+  border-collapse: collapse;
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.9rem;
+  text-align: left;
+}
+
+/* Motion: transform/opacity only. Content stays visible without JavaScript. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.particle {
+  position: absolute;
+  top: -2rem;
+  width: var(--size);
+  height: var(--size);
+  left: var(--x);
+  opacity: 0;
+  animation: drift var(--duration) linear var(--start) infinite;
+  pointer-events: none;
+}
+.particles-paused .particle {
+  animation-play-state: paused;
+}
+@keyframes drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0);
+  }
+  10%,
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(3rem, 34rem) rotate(220deg);
+  }
+}
+@media (max-width: 767px) {
+  .particle:nth-child(n + 11) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .particle {
+    display: none;
+  }
+}

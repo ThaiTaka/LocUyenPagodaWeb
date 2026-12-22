@@ -1,0 +1,43 @@
+---
+import { render } from 'astro:content';
+import GuestForm from '@/components/islands/GuestForm';
+import PageHeader from '@/components/PageHeader.astro';
+import SafeImage from '@/components/SafeImage.astro';
+import YouTubeLite from '@/components/YouTubeLite.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/lib/content/data';
+import { categoryOf, getPosts, type Post } from '@/lib/content/posts';
+import { CATEGORIES, formatDate } from '@/lib/routes';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { category: categoryOf(post), slug: post.id.split('/')[1] },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props as { post: Post };
+const category = categoryOf(post);
+const { title, date, summary, youtubeId, image, registration } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={title} description={summary}>
+  <PageHeader title={title} lead={`${CATEGORIES[category].label} · ${formatDate(date)}`} />
+  <article class="wrap max-w-3xl space-y-6">
+    {youtubeId && <YouTubeLite id={youtubeId} title={title} />}
+    {image && <SafeImage id={image} class="h-auto w-full rounded-2xl" />}
+    <div class="prose">
+      <Content />
+    </div>
+    {registration && (
+      <GuestForm client:visible kind="registration" phone={site.phone} subject={title} />
+    )}
+    <p>
+      <a href={`/${category}`}>← Quay lại {CATEGORIES[category].label}</a>
+    </p>
+  </article>
+</BaseLayout>

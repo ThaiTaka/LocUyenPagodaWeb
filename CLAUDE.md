@@ -3,6 +3,14 @@
 Spec rút gọn cho AI. LUÔN đọc file này + `docs/PLAN.md` + `docs/PROGRESS.md` trước khi code.
 UI tiếng Việt; code, comment, tên biến, commit message bằng tiếng Anh.
 
+## 0. Trạng thái hiện tại (sau P01 — MVP chạy thử)
+
+- Mọi trang đang `prerender`; CHƯA có DB, auth thật hay API. Đăng nhập, diễn đàn, form, `/quan-tri` là **mock**
+  (`src/lib/mock/store.ts`, lưu `localStorage`) — KHÔNG phải ranh giới bảo mật; P04+ thay bằng guard server.
+- Ma trận quyền thật đã ở `src/lib/rbac/permissions.ts` (P05 dùng lại). Schema nội dung: `src/lib/content/schemas.ts`.
+- Thực đơn/giờ: `content/uyen-lac-vien/{brand,menu}.json`. Nội dung mẫu phải giữ `sample: true`; không bịa thông báo thật.
+- Manifest ảnh test: `public/media/test-manifest.json` + `pnpm media:fetch`. Kiểm màu: `pnpm check:contrast`.
+
 ## 1. Quy tắc làm việc (bắt buộc)
 
 - Mỗi phiên CHỈ làm đúng 1 phase trong `docs/PLAN.md`. Không sửa code ngoài phạm vi, trừ khi cần để build pass.
@@ -88,7 +96,7 @@ cookie Secure ở production. Dữ liệu cá nhân (họ tên, SĐT, email): ch
 
 ## 9. Ảnh mock (bản TEST)
 
-- Nguồn ưu tiên có license rõ (Wikimedia Commons, CC BY/CC BY-SA). Ghi `content/media-manifest.json` mỗi ảnh:
+- Nguồn ưu tiên có license rõ (Wikimedia Commons, CC BY/CC BY-SA). Ghi `public/media/test-manifest.json` mỗi ảnh:
   `{ id, localPath, sourceUrl, author, license, licenseUrl, retrievedAt, usage, fallback }`.
 - Không rõ license → chỉ dùng cho bản test; site test PHẢI `noindex` (robots.txt Disallow + meta robots, điều khiển bởi `SITE_NOINDEX`).
 - `SafeImage.astro`: `loading="lazy"`, `decoding="async"`, có width/height, `onerror` → fallback SVG. Attribution ở `/thong-tin#nguon-anh`.

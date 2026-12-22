@@ -1,0 +1,52 @@
+[
+  {
+    "id": "temple",
+    "alt": "Minh họa mái chùa giữa đồi thông",
+    "localPath": "/media/fallback/temple.svg",
+    "fallback": "/media/fallback/temple.svg",
+    "sourceUrl": null,
+    "author": "Dự án Chùa Lộc Uyển (vẽ SVG)",
+    "license": "Tự tạo",
+    "licenseUrl": null,
+    "retrievedAt": null,
+    "usage": "Hero trang chủ"
+  },
+  {
+    "id": "dalat",
+    "alt": "Ảnh minh họa phong cảnh Đà Lạt (không phải chùa Lộc Uyển)",
+    "localPath": "/media/test/dalat.jpg",
+    "fallback": "/media/fallback/temple.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dalat_City_(82108501).jpeg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Dalat_City_%2882108501%29.jpeg/960px-Dalat_City_%2882108501%29.jpeg",
+    "author": "Quang Phan Ngoc",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "retrievedAt": "2026-12-22",
+    "usage": "Minh họa trang thông tin, bài viết"
+  },
+  {
+    "id": "lotus",
+    "alt": "Ảnh minh họa hoa sen",
+    "localPath": "/media/test/lotus.jpg",
+    "fallback": "/media/fallback/lotus.svg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007VABeach_067.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/2007VABeach_067.jpg/960px-2007VABeach_067.jpg",
+    "author": "MamaGeek",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "retrievedAt": "2026-12-22",
+    "usage": "Lời chào, bài viết"
+  },
+  {
+    "id": "food",
+    "alt": "Minh họa bát cơm chay",
+    "localPath": "/media/fallback/food.svg",
+    "fallback": "/media/fallback/food.svg",
+    "sourceUrl": null,
+    "author": "Dự án Chùa Lộc Uyển (vẽ SVG)",
+    "license": "Tự tạo",
+    "licenseUrl": null,
+    "retrievedAt": null,
+    "usage": "Uyển Lạc Viên"
+  }
+]

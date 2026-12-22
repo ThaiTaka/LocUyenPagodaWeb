@@ -1,0 +1,29 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<!-- Nothing is requested from YouTube until the visitor presses the button. -->
+<div class="bg-jade aspect-video overflow-hidden rounded-2xl" data-youtube={id} data-title={title}>
+  <button type="button" class="grid h-full w-full cursor-pointer place-items-center p-4">
+    <span class="btn">▶ Phát video: {title}</span>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-youtube]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.youtube}?autoplay=1`;
+      frame.title = box.dataset.title ?? 'Video';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.className = 'h-full w-full';
+      box.replaceChildren(frame);
+    });
+  });
+</script>

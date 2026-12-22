@@ -1,0 +1,29 @@
+{
+  "sample": true,
+  "groups": [
+    {
+      "id": "mon-nuoc",
+      "name": "Món nước",
+      "items": [
+        { "id": "pho-nam", "name": "Phở nấm", "description": "Nước dùng rau củ, nấm đông cô, rau thơm Đà Lạt.", "price": 35000, "available": true },
+        { "id": "bun-hue-chay", "name": "Bún Huế chay", "description": "Sả, nấm rơm, đậu hũ chiên.", "price": 35000, "available": true }
+      ]
+    },
+    {
+      "id": "com",
+      "name": "Cơm chay",
+      "items": [
+        { "id": "com-dia", "name": "Cơm đĩa thập cẩm", "description": "Ba món mặn chay theo ngày và canh.", "price": 40000, "available": true },
+        { "id": "com-sen", "name": "Cơm lá sen", "description": "Cơm hạt sen, cà rốt, nấm gói lá sen.", "price": 45000, "available": false }
+      ]
+    },
+    {
+      "id": "thuc-uong",
+      "name": "Thức uống",
+      "items": [
+        { "id": "tra-atiso", "name": "Trà atiso", "description": "Atiso Đà Lạt, dùng nóng hoặc lạnh.", "price": 15000, "available": true },
+        { "id": "sua-hat", "name": "Sữa hạt sen", "description": "Nấu trong ngày, ít đường.", "price": 20000, "available": true }
+      ]
+    }
+  ]
+}

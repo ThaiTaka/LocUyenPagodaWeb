@@ -1,0 +1,33 @@
+---
+import GuestForm from '@/components/islands/GuestForm';
+import PageHeader from '@/components/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/lib/content/data';
+
+export const prerender = true;
+
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
+---
+
+<BaseLayout title="Liên hệ">
+  <PageHeader title="Liên hệ" />
+  <div class="wrap grid gap-6 md:grid-cols-2">
+    <div class="card space-y-2">
+      <p>
+        <strong>{site.name}</strong>
+      </p>
+      <p>{site.address}</p>
+      <p>
+        Điện thoại: <a href={`tel:${site.phone}`}>{site.phone}</a>
+      </p>
+      <p>
+        Email: <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <p>Chịu trách nhiệm nội dung: {site.responsible}</p>
+      <a class="btn" href={mapUrl} rel="noopener" target="_blank">
+        Chỉ đường (Google Maps)
+      </a>
+    </div>
+    <GuestForm client:load kind="contact" phone={site.phone} />
+  </div>
+</BaseLayout>

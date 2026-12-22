@@ -5,7 +5,38 @@ Cập nhật cuối mỗi phase: đã làm / còn nợ / quyết định kỹ th
 | Phase | Trạng thái | Nhánh                    | Ngày       |
 | ----- | ---------- | ------------------------ | ---------- |
 | P00   | Xong (local, chưa push) | `feature/p00-bootstrap` | 2026-12-22 |
-| P01–P12 | Chưa bắt đầu | —                    | —          |
+| P01   | Xong (local, chưa push) | `feature/p01-mvp-shell` | 2026-12-22 |
+| P02–P12 | Chưa bắt đầu (một phần đã làm sớm ở P01) | — | — |
+
+---
+
+## P01 — Bản chạy thử MVP (2026-12-22)
+
+### Đã làm
+- Trang chủ đủ block, menu 6 mục + menu mobile, footer; các trang `/thong-tin`, 5 loại bài (lọc theo từ khóa),
+  `/kinh`, `/ram-le`, `/quan-chay` (theme `ulv`), `/lien-he`, `/robots.txt` theo `SITE_NOINDEX`.
+- Token 2 theme + `check-contrast.mjs` (34 cặp màu, 0 lỗi); font self-host Lora + Be Vietnam Pro.
+- Reveal, parallax, hạt sáng/cánh sen/lá; nhạc nền mặc định tắt, synth Web Audio (chưa có file MP3).
+- Âm lịch Việt Nam (thuật toán Hồ Ngọc Đức, UTC+7) cho "Rằm lễ sắp tới".
+- Mock 5 vai trò: đăng nhập/đăng ký thử, diễn đàn chờ duyệt + báo cáo, `/quan-tri` (nháp, duyệt, hết món, CSV,
+  đổi vai trò, khóa, nhật ký).
+
+### Quyết định kỹ thuật
+- Mock chạy hoàn toàn ở trình duyệt: không thu thập dữ liệu cá nhân, không hỏi mật khẩu, không tốn RAM server.
+  Giao diện ghi rõ "không gửi đến nhà chùa".
+- Không có ảnh chùa Lộc Uyển có license rõ → hero dùng SVG tự vẽ; 2 ảnh Commons (Đà Lạt, sen) gắn nhãn minh họa.
+- Video ở `/giang-phap/trinh-phat-video` là phim Big Buck Bunny để thử trình phát, không gán cho nhà chùa.
+- Ngày lễ tính lúc build (12 lần kế tiếp), trình duyệt ẩn ngày đã qua → cần build lại ít nhất vài tháng một lần.
+- Thêm dependency nhẹ: `@fontsource/be-vietnam-pro`, `@fontsource/lora`. `allowBuilds` giữ nguyên.
+
+### Còn nợ
+- P01 gốc: component `ui/` (Modal, Toast), `/_styleguide`.
+- Sitemap, ảnh OG (P02); Lighthouse chưa đo (P03).
+- Route `/dien-dan/[id]`, `/tao-chu-de`, `/tim-kiem`; phân trang (P06, P10).
+- Upload ảnh thật (hiện biên tập viên chỉ dán link); bài nháp và "hết món" mock không hiện ra trang công khai.
+- Guard server, CSRF, rate-limit, audit thật (P04, P05).
+- Cần nhà chùa cung cấp: ảnh, lịch sử, thời khóa, thực đơn/giờ thật; hiệu đính 2 bản kinh; danh sách ngày lễ.
+- P04: `allowBuilds: better-sqlite3: true`. P12: `deploy.sh` rsync cả `pnpm-workspace.yaml`.
 
 ---
 

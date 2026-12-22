@@ -1,0 +1,23 @@
+---
+import { mediaById } from '@/lib/content/data';
+
+interface Props {
+  id: string;
+  class?: string;
+  eager?: boolean;
+}
+
+const { id, class: className, eager = false } = Astro.props;
+const entry = mediaById(id);
+---
+
+<img
+  src={entry.localPath}
+  alt={entry.alt}
+  width="960"
+  height="640"
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  class={className}
+  data-fallback={entry.fallback}
+/>

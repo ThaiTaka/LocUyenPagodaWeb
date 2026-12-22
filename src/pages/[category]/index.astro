@@ -1,0 +1,51 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import PostCard from '@/components/PostCard.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CATEGORY_IDS, type CategoryId } from '@/lib/content/schemas';
+import { getPosts } from '@/lib/content/posts';
+import { CATEGORIES } from '@/lib/routes';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return CATEGORY_IDS.map((category) => ({ params: { category } }));
+}
+
+const category = Astro.params.category as CategoryId;
+const { label, description } = CATEGORIES[category];
+const posts = await getPosts(category);
+---
+
+<BaseLayout title={label} description={description}>
+  <PageHeader title={label} lead={description} />
+  <div class="wrap">
+    <label class="block max-w-md">
+      Lọc theo từ khóa
+      <input class="field" type="search" data-filter />
+    </label>
+    <ul class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <li data-text={`${post.data.title} ${post.data.summary}`.toLocaleLowerCase('vi')}>
+          <PostCard post={post} />
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4" role="status" data-empty hidden={posts.length > 0}>
+      Không có bài phù hợp.
+    </p>
+  </div>
+
+  <script>
+    const input = document.querySelector<HTMLInputElement>('[data-filter]');
+    input?.addEventListener('input', () => {
+      const query = input.value.trim().toLocaleLowerCase('vi');
+      let shown = 0;
+      document.querySelectorAll<HTMLElement>('[data-text]').forEach((item) => {
+        item.hidden = !item.dataset.text!.includes(query);
+        if (!item.hidden) shown++;
+      });
+      document.querySelector<HTMLElement>('[data-empty]')!.hidden = shown > 0;
+    });
+  </script>
+</BaseLayout>

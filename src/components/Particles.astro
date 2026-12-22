@@ -1,0 +1,17 @@
+---
+// Slow drifting light motes, petals and leaves (24 desktop, 10 mobile via CSS).
+const particles = Array.from({ length: 24 }, (_, i) => ({
+  shape: i % 3,
+  style: `--x:${(i * 41) % 100}%;--size:${8 + (i % 4) * 3}px;--duration:${16 + (i % 7) * 3}s;--start:${-((i * 2.3) % 20)}s`,
+}));
+---
+
+<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+  {particles.map(({ shape, style }) => (
+    <svg class="particle" style={style} viewBox="0 0 10 10">
+      {shape === 0 && <circle cx="5" cy="5" r="3" fill="var(--amber-500)" />}
+      {shape === 1 && <path d="M5 0C9 4 9 7 5 10 1 7 1 4 5 0Z" fill="#e8a7b4" />}
+      {shape === 2 && <path d="M1 9C0 3 4 0 10 0 9 7 6 10 1 9Z" fill="var(--primary)" />}
+    </svg>
+  ))}
+</div>

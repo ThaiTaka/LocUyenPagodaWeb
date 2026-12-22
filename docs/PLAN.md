@@ -20,6 +20,10 @@ ESLint/Prettier + Vitest; `.gitignore`, `.gitattributes`, `.nvmrc`, `.editorconf
 `CLAUDE.md`, `docs/PLAN.md`, `docs/PROGRESS.md`, `docs/GIT-WORKFLOW.md`.
 **Xong khi:** cổng chất lượng chung pass; `pnpm dev` hiển thị trang giữ chỗ; `.env*` (trừ `.env.example`) không bị track.
 
+> **Đổi phạm vi (2026-12-22):** theo yêu cầu chủ dự án, P01 đã làm **bản chạy thử (MVP)**, kéo sớm phần lớn
+> P02, P03, một phần P07/P08/P11 và mock UI cho P04–P10. Xem `docs/PROGRESS.md` để biết phần còn lại.
+> Component `ui/` (Modal, Toast, Tabs) và `/_styleguide` dưới đây CHƯA làm.
+
 ## P01 — Design system
 
 **Phạm vi:** `tokens.css` 2 theme (`chua`, `ulv`), font self-host (`@fontsource`), component `ui/` (Button, Card, Badge,

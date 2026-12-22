@@ -1,3 +1,0 @@
-# Test build: keep crawlers out until official images/content replace the mock ones.
-User-agent: *
-Disallow: /

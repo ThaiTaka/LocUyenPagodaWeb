@@ -1,3 +1,7 @@
+# Dependency build scripts are blocked by default (pnpm 12). Every entry here is deliberate.
+# P04: better-sqlite3 (native) needs `better-sqlite3: true`, otherwise install fails with
+#      ERR_PNPM_IGNORED_BUILDS. Check @node-rs/argon2 at the same time.
+# P12: deploy.sh must rsync this file together with package.json and pnpm-lock.yaml.
 allowBuilds:
   esbuild: false
   sharp: false

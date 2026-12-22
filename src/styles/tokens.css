@@ -1,0 +1,41 @@
+/* Design tokens. Every text/background pair is verified by scripts/check-contrast.mjs. */
+:root,
+[data-theme='chua'] {
+  --bg: #f6fbf9;
+  --surface: #ffffff;
+  --cream: #faf6ea;
+  --mint: #dff3ea;
+  --sky: #e2f2f8;
+  --jade: #cdebe0;
+  --text: #1f3328;
+  --muted: #45584d;
+  --heading: #1f4d32;
+  --primary: #2f6b3c;
+  --on-primary: #ffffff;
+  --amber-500: #e19819; /* backgrounds, borders, icons only: never text on light */
+  --amber-700: #82540a;
+  --on-amber: #241700;
+  --border: #c3dacd;
+  --footer-bg: #1f3d2a;
+  --footer-text: #eef5ea;
+}
+
+[data-theme='ulv'] {
+  --bg: #f3ecdd;
+  --surface: #fbf7ee;
+  --cream: #eae2cc;
+  --mint: #e4e8d2;
+  --sky: #efeadb;
+  --jade: #d9dfc2;
+  --text: #25331a;
+  --muted: #47552f;
+  --heading: #2e471f;
+  --primary: #3f5c22;
+  --on-primary: #ffffff;
+  --amber-500: #e19819;
+  --amber-700: #6f4a0a;
+  --on-amber: #241700;
+  --border: #8e9e70;
+  --footer-bg: #2e471f;
+  --footer-text: #f3ecdd;
+}

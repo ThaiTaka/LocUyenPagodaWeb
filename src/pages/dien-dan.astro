@@ -1,0 +1,15 @@
+---
+import ForumApp from '@/components/islands/ForumApp';
+import PageHeader from '@/components/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { forumSeed } from '@/lib/content/data';
+
+export const prerender = true;
+---
+
+<BaseLayout title="Diễn đàn">
+  <PageHeader title="Diễn đàn" lead="Bài viết được duyệt trước khi hiển thị." />
+  <div class="wrap max-w-3xl">
+    <ForumApp client:load seed={forumSeed} />
+  </div>
+</BaseLayout>

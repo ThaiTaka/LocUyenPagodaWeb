@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Minh họa mái chùa giữa đồi thông">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2F2F8"/><stop offset="1" stop-color="#FAF6EA"/></linearGradient></defs>
+<rect width="960" height="640" fill="url(#s)"/><circle cx="720" cy="150" r="60" fill="#E19819" opacity=".55"/>
+<path d="M0 430 180 280l170 150 140-110 190 150 130-120 150 110v180H0Z" fill="#CDEBE0"/>
+<path d="M0 500q240-90 480-20t480-10v170H0Z" fill="#8FBFA3"/>
+<g fill="#2F6B3C"><path d="m90 560 45-160 45 160ZM160 580l38-130 38 130ZM800 560l45-170 45 170ZM740 585l35-120 35 120Z"/></g>
+<g fill="#8A5A0B"><path d="M330 370q90-10 150-90 60 80 150 90l-30 22H360Z"/><path d="M290 460q100-8 190-70 90 62 190 70l-34 24H324Z"/></g>
+<path d="M370 392h220v36H370ZM345 484h270v96H345Z" fill="#FAF6EA" stroke="#8A5A0B" stroke-width="6"/>
+<path d="M455 580v-58q25-30 50 0v58Z" fill="#8A5A0B"/><path d="M480 278v-40" stroke="#E19819" stroke-width="8"/>
+</svg>

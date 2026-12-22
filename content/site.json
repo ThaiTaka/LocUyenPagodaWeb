@@ -1,0 +1,16 @@
+{
+  "name": "Chùa Lộc Uyển",
+  "city": "Đà Lạt",
+  "tagline": "Nơi an trú giữa ngàn thông",
+  "greeting": "Nam mô Bổn Sư Thích Ca Mâu Ni Phật. Kính chào quý Phật tử và quý khách hữu duyên đến với Chùa Lộc Uyển. Đây là bản chạy thử của trang web, nội dung mẫu sẽ được thay bằng nội dung chính thức sau khi Ni Trưởng duyệt.",
+  "responsible": "Ni Trưởng Thích Nữ Minh Liên",
+  "address": "Chùa Lộc Uyển, Nguyễn Trung Trực, P. Xuân Hương, Đà Lạt",
+  "phone": "0905121907",
+  "email": "vientang9@gmail.com",
+  "audio": {
+    "tracks": [
+      { "id": "chime-wind", "name": "Chuông & gió", "src": null },
+      { "id": "stream-birds", "name": "Suối & chim", "src": null }
+    ]
+  }
+}
