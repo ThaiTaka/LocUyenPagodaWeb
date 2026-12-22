@@ -1,0 +1,12 @@
+# Normalise line endings so Windows laptop/PC and the Linux VPS agree.
+* text=auto eol=lf
+*.sh text eol=lf
+
+# Binary assets: never touch.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff2 binary
+*.mp3 binary
+*.ogg binary

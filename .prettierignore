@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+pnpm-lock.yaml
+data/
+uploads/
+backups/
+playwright-report/
+test-results/
+coverage/
+# Content is owned by editors; docs are hand-formatted Vietnamese prose/tables.
+content/
+docs/
+CLAUDE.md
