@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { lunarEvents } from '@/lib/content/data';
-import { lunarToSolar, upcomingEvents } from '@/lib/lunar';
+import lunarEvents from '../../content/ram-le.json';
+import { brandDefaults } from '@/lib/content/data';
+import { lunarDayOf, lunarToSolar, upcomingEvents } from '@/lib/lunar';
+import { openingToday } from '@/lib/opening';
 
 describe('Vietnamese lunar calendar', () => {
   it.each([
@@ -26,5 +28,22 @@ describe('Vietnamese lunar calendar', () => {
       'quan-am-dan-sanh',
     ]);
     expect(events.every((event) => event.date >= '2027-01-01')).toBe(true);
+  });
+});
+
+describe('opening hours', () => {
+  it('knows the lunar day, including inside a leap month', () => {
+    expect(lunarDayOf('2026-02-17')).toBe(1);
+    expect(lunarDayOf('2026-03-03')).toBe(15);
+    expect(lunarDayOf(lunarToSolar(15, 7, 2026))).toBe(15);
+  });
+
+  it('uses Vietnam time, with rằm and mùng một overriding the week', () => {
+    const at = (iso: string) => openingToday(brandDefaults.openingHours, new Date(iso));
+    // Wednesday 2026-12-23, 15th day of the eleventh lunar month.
+    expect(at('2026-12-23T07:30:00+07:00')).toMatchObject({ isOpen: true, row: { when: 'lunar' } });
+    expect(at('2026-12-21T09:59:00+07:00')).toMatchObject({ isOpen: false });
+    expect(at('2026-12-21T03:00:00Z')).toMatchObject({ isOpen: true, row: { when: 'weekday' } });
+    expect(at('2026-12-26T08:00:00+07:00')).toMatchObject({ row: { when: 'weekend' } });
   });
 });

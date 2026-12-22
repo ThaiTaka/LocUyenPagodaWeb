@@ -1,0 +1,41 @@
+---
+import Csrf from '@/components/Csrf.astro';
+import Messages from '@/components/Messages.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDb } from '@/lib/db';
+import { createTopic } from '@/lib/services/forum';
+import { done, handleForm } from '@/lib/web/form';
+
+const form = await handleForm(Astro, (values) => {
+  const topic = createTopic(getDb(), Astro.locals.actor, values);
+  return done(Astro, `/dien-dan/${topic.id}`, topic.status === 'pending' ? 'queued' : 'saved');
+});
+if (form instanceof Response) return form;
+---
+
+<BaseLayout title="Tạo chủ đề">
+  <PageHeader title="Tạo chủ đề mới" lead="Xin dùng lời ái ngữ, không quảng cáo." />
+  <div class="wrap max-w-2xl">
+    <Messages error={form.error} />
+    <form method="post" class="card space-y-3">
+      <Csrf />
+      <label class="block">
+        Tiêu đề
+        <input class="field" name="title" maxlength="150" required value={form.values.title} />
+      </label>
+      <label class="block">
+        Nội dung
+        <textarea
+          class="field"
+          name="body"
+          rows="8"
+          maxlength="4000"
+          required
+          set:text={form.values.body}
+        />
+      </label>
+      <button class="btn">Gửi chủ đề</button>
+    </form>
+  </div>
+</BaseLayout>

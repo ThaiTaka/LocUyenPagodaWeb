@@ -1,35 +1,52 @@
 ---
-import { getEntry, render } from 'astro:content';
-import PageHeader from '@/components/PageHeader.astro';
 import Gallery from '@/components/Gallery.astro';
+import PageHeader from '@/components/PageHeader.astro';
 import SafeImage from '@/components/SafeImage.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { media } from '@/lib/content/data';
+import { getDb } from '@/lib/db';
+import { env } from '@/lib/env';
+import { renderMarkdown } from '@/lib/markdown';
+import { allPublished } from '@/lib/services/posts';
+import { getSite } from '@/lib/services/settings';
 
-export const prerender = true;
-
-const page = (await getEntry('pages', 'thong-tin'))!;
-const { Content } = await render(page);
+const db = getDb();
+const site = getSite(db);
+const sections = allPublished(db, 'thong-tin');
 ---
 
 <BaseLayout title="Thông tin">
-  <PageHeader title={page.data.title} />
+  <PageHeader title={`Thông tin ${site.name}`} />
   <div class="wrap max-w-3xl space-y-8">
     <SafeImage id="gate" class="aspect-[3/2] w-full rounded-md object-cover" />
-    <div class="prose">
-      <Content />
-    </div>
+    {sections.map((section) => (
+      <div class="prose" set:html={renderMarkdown(section.body).html} />
+    ))}
+    {env.noindex && (
+      <p class="text-muted text-sm">
+        Địa chỉ pháp lý của chùa đang chờ xác minh trước khi website được công khai.
+      </p>
+    )}
     <Gallery />
     <p>
       Xem thêm <a href="/thong-bao">các thông báo</a>.
     </p>
 
-    <section id="du-lieu-ca-nhan" class="card">
+    <section id="du-lieu-ca-nhan" class="card space-y-2">
       <h2 class="text-xl font-semibold">Chính sách dữ liệu cá nhân (bản nháp)</h2>
-      <p class="mt-2">
-        Ở bản thử nghiệm, họ tên, số điện thoại và lời nhắn bạn nhập chỉ được lưu trên trình duyệt
-        của bạn, không gửi đến máy chủ. Bạn có thể xóa bằng nút “Xóa dữ liệu thử” ở
-        <a href="/dang-nhap">trang đăng nhập</a> (cần đăng xuất trước).
+      <p>
+        Khi gửi liên hệ hoặc đăng ký khóa tu, họ tên, số điện thoại, email và lời nhắn của bạn được
+        lưu trên máy chủ của website. Chỉ Ban quản lý và quản trị viên được xem, và chỉ để liên hệ
+        hoặc tổ chức khóa tu.
+      </p>
+      <p>
+        Khi đăng ký tài khoản, chúng tôi lưu tên hiển thị, email và mật khẩu đã băm. Website dùng
+        cookie để giữ đăng nhập và chống giả mạo biểu mẫu, không dùng cookie quảng cáo.
+      </p>
+      <p>
+        Muốn xem, sửa hoặc xóa dữ liệu, xin liên hệ{' '}
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        hoặc <a href={`tel:${site.phone}`}>{site.phone}</a>.
       </p>
     </section>
 
@@ -40,7 +57,6 @@ const { Content } = await render(page);
           <li>
             {item.alt} — {item.author},{' '}
             {item.licenseUrl ? <a href={item.licenseUrl}>{item.license}</a> : item.license}
-            <span class="text-muted"> [{item.source_type}]</span>
             {item.sourceUrl && (
               <>
                 {' '}

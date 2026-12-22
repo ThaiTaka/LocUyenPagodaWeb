@@ -1,0 +1,67 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import { getDb } from '@/lib/db';
+import { env } from '@/lib/env';
+import { media } from '@/lib/content/data';
+import { can } from '@/lib/rbac/permissions';
+import { moderationQueue } from '@/lib/services/forum';
+import { listForStaff } from '@/lib/services/posts';
+import { listSubmissions } from '@/lib/services/submissions';
+
+const db = getDb();
+const actor = Astro.locals.actor!;
+const manager = can(actor.role, 'post.publish');
+const pending = listForStaff(db, actor, { status: 'pending' });
+const drafts = listForStaff(db, actor, { status: 'draft' });
+const rejected = listForStaff(db, actor, { status: 'rejected' });
+const queue = can(actor.role, 'forum.moderate') ? moderationQueue(db, actor) : null;
+const submissions = can(actor.role, 'export.lists') ? listSubmissions(db, actor) : null;
+const unreviewed = media.filter((item) => item.requires_license_review).length;
+const cards = [
+  {
+    href: '/quan-tri/bai-viet?trang-thai=pending',
+    label: 'Bài chờ duyệt',
+    value: pending.total,
+  },
+  { href: '/quan-tri/bai-viet?trang-thai=draft', label: 'Bản nháp', value: drafts.total },
+  {
+    href: '/quan-tri/bai-viet?trang-thai=rejected',
+    label: 'Bài bị trả lại',
+    value: rejected.total,
+  },
+  ...(queue
+    ? [
+        {
+          href: '/quan-tri/dien-dan',
+          label: 'Diễn đàn cần xử lý',
+          value: queue.topics.length + queue.comments.length,
+        },
+      ]
+    : []),
+  ...(submissions
+    ? [{ href: '/quan-tri/dang-ky', label: 'Đăng ký & liên hệ', value: submissions.length }]
+    : []),
+];
+---
+
+<AdminLayout title="Tổng quan">
+  <ul class="grid gap-3 md:grid-cols-3">
+    {cards.map((card) => (
+      <li>
+        <a class="card card-link block text-center no-underline" href={card.href}>
+          <span class="text-heading block font-serif text-3xl">{card.value}</span>
+          <span>{card.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  {manager && unreviewed > 0 && (
+    <p class="card border-accent mt-6">
+      <strong>Lưu ý bản quyền:</strong> {unreviewed} ảnh mẫu (chùa, món ăn) cần được thay bằng ảnh
+      chính chủ trước khi công khai.{' '}
+      {env.noindex
+        ? 'Website đang chặn lập chỉ mục.'
+        : 'Website đang công khai: ảnh chưa có license đã được thay bằng hình vẽ.'}
+    </p>
+  )}
+</AdminLayout>

@@ -1,6 +1,7 @@
 ---
-import { categoryOf, postHref, type Post } from '@/lib/content/posts';
-import { CATEGORIES, formatDate } from '@/lib/routes';
+import { CATEGORIES, postHref, type CategoryId } from '@/lib/categories';
+import type { Post } from '@/lib/services/posts';
+import { formatDate } from '@/lib/time';
 import PostMeta from './PostMeta.astro';
 import SafeImage from './SafeImage.astro';
 
@@ -9,14 +10,14 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { image, pinned, sample, title, summary, date } = post.data;
+const { image, pinned, sample, title, summary, date, category } = post;
 ---
 
 <article class="card card-link reveal flex h-full flex-col gap-2 overflow-hidden !p-0">
   {image && <SafeImage id={image} class="aspect-[3/2] w-full object-cover" />}
   <div class="flex flex-1 flex-col gap-2 p-5">
     <p class="text-muted text-sm">
-      {CATEGORIES[categoryOf(post)].label} · {formatDate(date)}
+      {CATEGORIES[category as CategoryId].label} · {formatDate(date)}
       {pinned && <span class="badge badge-accent ml-1">Ghim</span>}
       {sample && <span class="badge ml-1">Mẫu</span>}
     </p>

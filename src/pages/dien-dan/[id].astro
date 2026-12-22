@@ -1,0 +1,71 @@
+---
+import Csrf from '@/components/Csrf.astro';
+import ForumEntry from '@/components/ForumEntry.astro';
+import Messages from '@/components/Messages.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDb } from '@/lib/db';
+import { createComment, getTopic } from '@/lib/services/forum';
+import { done, handleForm } from '@/lib/web/form';
+import { forumAction } from '@/lib/web/forum-actions';
+
+const db = getDb();
+const actor = Astro.locals.actor;
+const id = Number(Astro.params.id);
+
+const form = await handleForm(Astro, (values) => {
+  if (values.action === 'comment') {
+    const comment = createComment(db, actor, id, values);
+    return done(Astro, `/dien-dan/${id}`, comment.status === 'pending' ? 'queued' : 'saved');
+  }
+  const flash = forumAction(db, actor, values);
+  // The topic itself may be gone or no longer visible after the action.
+  const gone = !getTopic(db, actor, id);
+  return done(Astro, gone ? '/dien-dan' : `/dien-dan/${id}`, flash);
+});
+if (form instanceof Response) return form;
+
+const data = Number.isInteger(id) ? getTopic(db, actor, id) : null;
+if (!data) return new Response(null, { status: 404 });
+const { topic, replies } = data;
+---
+
+<BaseLayout title={topic.title}>
+  <PageHeader title={topic.title} />
+  <div class="wrap max-w-3xl space-y-4">
+    <Messages error={form.error} notice={form.notice} />
+    <div class="card">
+      <ForumEntry target="topic" entry={topic} />
+    </div>
+    <h2 class="text-xl font-semibold">Bình luận ({replies.length})</h2>
+    <ul class="border-line space-y-4 border-l-4 pl-3">
+      {replies.map((comment) => (
+        <li>
+          <ForumEntry target="comment" entry={comment} />
+        </li>
+      ))}
+    </ul>
+    {actor && topic.status === 'published' && (
+      <form method="post" class="card space-y-2">
+        <Csrf />
+        <label class="block">
+          Viết bình luận
+          <textarea
+            class="field"
+            name="body"
+            rows="3"
+            maxlength="4000"
+            required
+            set:text={form.values.action === 'comment' ? form.values.body : ''}
+          />
+        </label>
+        <button class="btn" name="action" value="comment">
+          Gửi bình luận
+        </button>
+      </form>
+    )}
+    <p>
+      <a href="/dien-dan">← Tất cả chủ đề</a>
+    </p>
+  </div>
+</BaseLayout>

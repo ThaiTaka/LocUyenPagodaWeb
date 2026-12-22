@@ -3,15 +3,16 @@
 Spec rút gọn cho AI. LUÔN đọc file này + `docs/PLAN.md` + `docs/PROGRESS.md` trước khi code.
 UI tiếng Việt; code, comment, tên biến, commit message bằng tiếng Anh.
 
-## 0. Trạng thái hiện tại (sau P01 — MVP chạy thử)
+## 0. Trạng thái hiện tại (bản đầy đủ, 2026-12-22)
 
-- Mọi trang đang `prerender`; CHƯA có DB, auth thật hay API. Đăng nhập, diễn đàn, form, `/quan-tri` là **mock**
-  (`src/lib/mock/store.ts`, lưu `localStorage`) — KHÔNG phải ranh giới bảo mật; P04+ thay bằng guard server.
-- Ma trận quyền thật đã ở `src/lib/rbac/permissions.ts` (P05 dùng lại). Schema nội dung: `src/lib/content/schemas.ts`.
-- Thực đơn/giờ: `content/uyen-lac-vien/{brand,menu}.json`. Nội dung mẫu phải giữ `sample: true`; không bịa thông báo thật.
-- Manifest ảnh test: `public/media/test-manifest.json` + `pnpm media:fetch`. Kiểm màu: `pnpm check:contrast`.
-- Ảnh chùa lấy từ Internet KHÔNG có license: chỉ nằm ở `public/media/ref/` (gitignore), không commit; không dùng ảnh
-  thấy rõ mặt người khi chưa được đồng ý. Phải xin phép hoặc thay ảnh của chùa trước khi bỏ `noindex`.
+- Auth, RBAC, CMS, diễn đàn, form đã chạy thật trên SQLite; mock P01 đã xóa. Chưa deploy lên VPS thật.
+- Quyền được kiểm ở `src/middleware.ts` (theo `context.routePattern`) VÀ trong từng service `src/lib/services/`.
+  Trang chỉ gọi service, không tự ghi DB. Mọi `<form method="post">` phải có `<Csrf />` (test kiểm).
+- Mọi trang SSR (không `prerender`). `content/` chỉ còn là nguồn seed và giá trị mặc định.
+- Schema: `src/lib/db/schema.ts`; đổi schema → `pnpm db:generate`, commit `drizzle/`. FTS5 là migration viết tay.
+- Script trong `scripts/*.mjs` chạy trên VPS với `--prod`: không import TypeScript.
+- Ảnh chùa lấy từ Internet KHÔNG có license: chỉ ở `public/media/ref/` (gitignore), không commit; không dùng ảnh thấy
+  rõ mặt người khi chưa được đồng ý. `SITE_NOINDEX=false` tự ẩn ảnh `*-ref`.
 
 ## 1. Quy tắc làm việc (bắt buộc)
 
@@ -48,12 +49,12 @@ UI tiếng Việt; code, comment, tên biến, commit message bằng tiếng Anh
 
 ## 4. Nội dung & routes
 
-- `content/` (Markdown/JSON, Content Collections, nằm trong Git) → trang tĩnh: Giới thiệu, Kinh, Rằm lễ, Liên hệ.
-- SQLite (động, qua admin) → bài viết, thực đơn & giờ mở cửa Uyển Lạc Viên, diễn đàn, đăng ký, liên hệ, audit log, site settings.
+- Bảng `posts` chứa 8 mảng: `thong-bao tin-tuc giang-phap khoa-tu tu-thien kinh ram-le thong-tin`, chung một quy
+  trình duyệt. Quán chay: bảng `menu_items` + settings. Liên hệ: settings + `submissions`.
 - Menu chính: Thông tin · Tin tức · Giảng pháp · Khóa tu · Từ thiện · Quán chay. Footer: Kinh, Rằm lễ, Diễn đàn, Liên hệ.
 - Routes: `/` `/thong-tin` `/tin-tuc[/slug]` `/thong-bao[/slug]` `/giang-phap[/slug]` `/khoa-tu[/slug]`
   `/tu-thien[/slug]` `/kinh[/slug]` `/ram-le` `/quan-chay` `/dien-dan[/id|/tao-chu-de]` `/lien-he`
-  `/dang-nhap` `/dang-ky` `/dang-xuat` `/quan-tri/*` `/tim-kiem` (FTS5).
+  `/dang-nhap` `/dang-ky` `/dang-xuat` `/quen-mat-khau` `/dat-lai-mat-khau` `/tai-khoan` `/quan-tri/*` `/tim-kiem` (FTS5).
 - Trang chủ (thứ tự): Hero → Lời chào → 6 thẻ menu → Uyển Lạc Viên (palette riêng) → Rằm lễ sắp tới → Giảng pháp nổi bật
   → Mới nhất/Thông báo (2 cột desktop, tab mobile) → Liên hệ + link Google Maps (không embed iframe) → Footer.
 - YouTube dạng lite: chỉ load iframe khi người dùng bấm.
@@ -73,15 +74,15 @@ Vai trò: `admin > manager > editor > member > guest`. Ma trận quyền định
 
 ## 6. Bảo mật tối thiểu
 
-CSRF token cho mọi POST; rate-limit in-memory (đăng nhập 5 lần/15 phút/IP, form 10 lần/giờ/IP); honeypot;
-sanitize Markdown người dùng (không cho HTML thô); header bảo mật qua Nginx (CSP, HSTS, X-Frame-Options);
+CSRF token + kiểm Origin cho mọi POST; rate-limit in-memory (đăng nhập sai 5 lần/15 phút/IP, form 10 lần/giờ/IP); honeypot;
+sanitize Markdown người dùng (không cho HTML thô); CSP và header bảo mật do middleware gửi, HSTS do Nginx;
 cookie Secure ở production. Dữ liệu cá nhân (họ tên, SĐT, email): checkbox đồng ý + trang chính sách; chỉ manager/admin xem.
 
 ## 7. Design tokens & màu
 
 - `src/styles/tokens.css`, 2 theme: `[data-theme="chua"]` (mặc định) và `[data-theme="ulv"]` (Uyển Lạc Viên).
 - Nền kem `#F4EFE6`, card `#FBF9F5`, viền `#D8CEBC`, chữ `#1E352B`/`#2E471F` (đổi 2026-12-22).
-- `--amber-500 #B8822A` CHỈ làm nền nhấn/viền/icon/hạt sáng — KHÔNG làm màu chữ trên nền sáng. Chữ nhấn dùng `--amber-700`.
+- `--amber-500` CHỈ làm nền nhấn/viền/icon/hạt sáng — KHÔNG làm màu chữ trên nền sáng. Chữ nhấn dùng `--amber-700`. (`--amber-500` = `#E19819`.)
 - `scripts/check-contrast.mjs` kiểm mọi cặp chữ/nền đạt WCAG AA (4.5:1 chữ thường, 3:1 chữ lớn/UI); cặp nào rớt thì
   chỉnh độ sáng và ghi vào `docs/PROGRESS.md`.
 - Heading serif có dấu tiếng Việt tốt (Noto Serif/Lora), thân "Be Vietnam Pro"; self-host `@fontsource`, subset vietnamese+latin.
@@ -116,6 +117,8 @@ cookie Secure ở production. Dữ liệu cá nhân (họ tên, SĐT, email): ch
 pnpm install --frozen-lockfile   # cài đúng lockfile
 pnpm dev                         # http://localhost:4321
 pnpm lint && pnpm typecheck && pnpm test && pnpm build   # cổng chất lượng cuối phase
+pnpm smoke                       # sau build: chạy server thật trên DB tạm và kiểm toàn luồng
+pnpm db:migrate | db:seed [--sample|--remove-sample] | seed:admin
 pnpm format                      # Prettier (code); docs/ và content/ không bị format
 ```
 

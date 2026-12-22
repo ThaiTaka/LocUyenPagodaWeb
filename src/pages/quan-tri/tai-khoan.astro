@@ -1,0 +1,97 @@
+---
+import Csrf from '@/components/Csrf.astro';
+import Messages from '@/components/Messages.astro';
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import { getDb } from '@/lib/db';
+import { env } from '@/lib/env';
+import { ROLE_LABELS } from '@/lib/rbac/permissions';
+import {
+  adminResetToken,
+  ASSIGNABLE_ROLES,
+  listUsers,
+  setLocked,
+  setRole,
+} from '@/lib/services/users';
+import { done, handleForm } from '@/lib/web/form';
+
+const db = getDb();
+const actor = Astro.locals.actor!;
+let resetLink = '';
+const form = await handleForm(Astro, (values) => {
+  const id = Number(values.id);
+  if (values.action === 'role') setRole(db, actor, id, values.role);
+  else if (values.action === 'lock') setLocked(db, actor, id, values.locked === 'true');
+  else if (values.action === 'reset') {
+    // Shown once in this response; only the hash is stored.
+    resetLink = `${env.siteUrl}/dat-lai-mat-khau?token=${adminResetToken(db, actor, id)}`;
+    return new Response(null, { status: 204 });
+  } else return new Response(null, { status: 400 });
+  return done(Astro, '/quan-tri/tai-khoan', 'saved');
+});
+if (form instanceof Response && !resetLink) return form;
+const state = form instanceof Response ? { error: '', notice: '' } : form;
+const query = Astro.url.searchParams.get('q') ?? '';
+const users = listUsers(db, actor, query);
+---
+
+<AdminLayout title="Tài khoản và vai trò">
+  <div class="mx-auto max-w-3xl space-y-4">
+    <Messages error={state.error} notice={state.notice} />
+    {resetLink && (
+      <div class="card border-accent">
+        <p>
+          Liên kết đặt lại mật khẩu, dùng một lần trong 60 phút. Chỉ gửi cho đúng chủ tài khoản:
+        </p>
+        <p class="mt-2 font-mono text-sm break-all">{resetLink}</p>
+      </div>
+    )}
+    <form class="flex items-end gap-2" role="search">
+      <label class="flex-1">
+        Tìm theo tên hoặc email
+        <input class="field" type="search" name="q" value={query} />
+      </label>
+      <button class="btn-ghost">Tìm</button>
+    </form>
+    <ul class="divide-line card divide-y">
+      {users.map((user) => (
+        <li class="py-3">
+          <p>
+            <strong>{user.name}</strong> · {user.email}
+            {user.locked && <span class="badge badge-accent ml-2">Đã khóa</span>}
+          </p>
+          {user.id === actor.id ? (
+            <p class="text-muted text-sm">Tài khoản của bạn ({ROLE_LABELS[user.role]})</p>
+          ) : (
+            <div class="mt-2 flex flex-wrap items-center gap-2">
+              <form method="post" class="flex items-center gap-2">
+                <Csrf />
+                <input type="hidden" name="id" value={user.id} />
+                <select class="field w-auto" name="role" aria-label={`Vai trò của ${user.name}`}>
+                  {ASSIGNABLE_ROLES.map((role) => (
+                    <option value={role} selected={role === user.role}>
+                      {ROLE_LABELS[role]}
+                    </option>
+                  ))}
+                </select>
+                <button class="btn-ghost" name="action" value="role">
+                  Đổi vai trò
+                </button>
+              </form>
+              <form method="post" class="flex gap-2">
+                <Csrf />
+                <input type="hidden" name="id" value={user.id} />
+                <input type="hidden" name="locked" value={String(!user.locked)} />
+                <button class="btn-ghost" name="action" value="lock">
+                  {user.locked ? 'Mở khóa' : 'Khóa'}
+                </button>
+                <button class="btn-ghost" name="action" value="reset">
+                  Cấp liên kết đặt lại mật khẩu
+                </button>
+              </form>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</AdminLayout>

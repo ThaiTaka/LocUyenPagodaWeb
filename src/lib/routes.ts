@@ -1,5 +1,3 @@
-import type { CategoryId } from './content/schemas';
-
 export const MAIN_NAV = [
   { href: '/thong-tin', label: 'Thông tin', hint: 'Giới thiệu chùa' },
   { href: '/tin-tuc', label: 'Tin tức', hint: 'Sinh hoạt tại chùa' },
@@ -17,12 +15,5 @@ export const FOOTER_NAV = [
   { href: '/lien-he', label: 'Liên hệ' },
 ] as const;
 
-export const CATEGORIES: Record<CategoryId, { label: string; description: string }> = {
-  'thong-bao': { label: 'Thông báo', description: 'Thông báo từ nhà chùa.' },
-  'tin-tuc': { label: 'Tin tức', description: 'Tin sinh hoạt Phật sự.' },
-  'giang-phap': { label: 'Giảng pháp', description: 'Pháp thoại và video.' },
-  'khoa-tu': { label: 'Khóa tu', description: 'Các khóa tu và đăng ký tham dự.' },
-  'tu-thien': { label: 'Từ thiện', description: 'Hoạt động từ thiện.' },
-};
-
-export const formatDate = (iso: string) => iso.slice(0, 10).split('-').reverse().join('/');
+export { CATEGORIES } from './categories';
+export { formatDate } from './time';

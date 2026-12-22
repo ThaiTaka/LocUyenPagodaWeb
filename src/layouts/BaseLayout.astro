@@ -1,8 +1,12 @@
 ---
 import '../styles/global.css';
 import AmbientPlayer from '@/components/islands/AmbientPlayer';
-import { site } from '@/lib/content/data';
+import Csrf from '@/components/Csrf.astro';
+import { getDb } from '@/lib/db';
+import { env } from '@/lib/env';
+import { can } from '@/lib/rbac/permissions';
 import { FOOTER_NAV, MAIN_NAV } from '@/lib/routes';
+import { getSite } from '@/lib/services/settings';
 
 interface Props {
   title?: string;
@@ -10,10 +14,12 @@ interface Props {
   theme?: 'chua' | 'ulv';
 }
 
+const site = getSite(getDb());
 const { title, description = `${site.name} — ${site.tagline}`, theme = 'chua' } = Astro.props;
+const actor = Astro.locals.actor;
+const logo = site.logo ? `/uploads/${site.logo.slice(2)}` : '/favicon.svg';
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.city}`;
-// Evaluated at build time for prerendered pages. Anything but "false" keeps crawlers out.
-const noindex = process.env.SITE_NOINDEX !== 'false';
+const noindex = env.noindex;
 const path = Astro.url.pathname;
 const current = (href: string) =>
   path === href || path.startsWith(`${href}/`) ? 'page' : undefined;
@@ -61,7 +67,7 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
     <header class="border-line border-t-accent bg-surface border-t-4 border-b">
       <div class="wrap flex flex-wrap items-center justify-between gap-x-4 py-3">
         <a href="/" class="text-heading flex items-center gap-3 no-underline">
-          <img src="/favicon.svg" alt="" width="40" height="40" />
+          <img src={logo} alt="" width="40" height="40" class="h-10 w-10 object-contain" />
           <span>
             <span class="block font-serif text-xl leading-tight font-semibold">{site.name}</span>
             <span class="text-muted block text-xs tracking-widest uppercase">{site.city}</span>
@@ -98,6 +104,25 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
       </div>
     </header>
 
+    <div class="wrap flex flex-wrap items-center justify-end gap-x-4 gap-y-1 py-1 text-sm">
+      <a href="/tim-kiem">Tìm kiếm</a>
+      {actor ? (
+        <>
+          <a href="/tai-khoan">{actor.name}</a>
+          {can(actor.role, 'post.draft') && <a href="/quan-tri">Quản trị</a>}
+          <form method="post" action="/dang-xuat">
+            <Csrf />
+            <button class="cursor-pointer underline">Đăng xuất</button>
+          </form>
+        </>
+      ) : (
+        <>
+          <a href="/dang-nhap">Đăng nhập</a>
+          <a href="/dang-ky">Đăng ký</a>
+        </>
+      )}
+    </div>
+
     <main id="main" class="flex-1">
       <slot />
     </main>
@@ -118,8 +143,8 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
             </li>
           ))}
           <li>
-            <a href="/dang-nhap" class="text-on-footer inline-block py-1">
-              Đăng nhập (thử)
+            <a href="/thong-tin#du-lieu-ca-nhan" class="text-on-footer inline-block py-1">
+              Dữ liệu cá nhân
             </a>
           </li>
         </ul>

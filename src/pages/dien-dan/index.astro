@@ -1,0 +1,66 @@
+---
+import Messages from '@/components/Messages.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Pagination from '@/components/Pagination.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { POST_STATUS } from '@/lib/categories';
+import { getDb } from '@/lib/db';
+import { listTopics } from '@/lib/services/forum';
+import { formatDateTime } from '@/lib/time';
+import { handleForm, positive } from '@/lib/web/form';
+
+const actor = Astro.locals.actor;
+const query = Astro.url.searchParams.get('q') ?? '';
+const mine = Astro.url.searchParams.has('cua-toi');
+const page = positive(Astro.url.searchParams.get('trang'));
+const { rows, pages } = listTopics(getDb(), actor, { query, page, mine });
+const state = await handleForm(Astro, () => new Response(null, { status: 405 }));
+if (state instanceof Response) return state;
+---
+
+<BaseLayout title="Diễn đàn">
+  <PageHeader title="Diễn đàn Phật tử" lead="Bài viết được duyệt trước khi hiển thị." />
+  <div class="wrap max-w-3xl">
+    <Messages notice={state.notice} />
+    <p class="my-3">
+      {actor ? (
+        <a class="btn" href="/dien-dan/tao-chu-de">
+          Tạo chủ đề mới
+        </a>
+      ) : (
+        <>
+          <a href="/dang-nhap?next=/dien-dan">Đăng nhập</a> hoặc <a href="/dang-ky">đăng ký</a> để
+          tham gia thảo luận.
+        </>
+      )}
+    </p>
+    <form class="flex items-end gap-2" role="search">
+      <label class="flex-1">
+        Tìm chủ đề
+        <input class="field" type="search" name="q" value={query} maxlength="100" />
+      </label>
+      <button class="btn">Tìm</button>
+    </form>
+    <ul class="mt-6 space-y-3">
+      {rows.map(({ topic, replies }) => (
+        <li class="card">
+          <h2 class="text-lg font-semibold">
+            <a href={`/dien-dan/${topic.id}`}>{topic.title}</a>
+          </h2>
+          <p class="text-muted text-sm">
+            {topic.authorName} · {formatDateTime(topic.createdAt)} · {replies} bình luận
+            {topic.status !== 'published' && (
+              <span class="badge badge-accent ml-1">{POST_STATUS[topic.status]}</span>
+            )}
+          </p>
+        </li>
+      ))}
+    </ul>
+    {rows.length === 0 && (
+      <p class="mt-4" role="status">
+        Chưa có chủ đề phù hợp.
+      </p>
+    )}
+    <Pagination page={page} pages={pages} />
+  </div>
+</BaseLayout>

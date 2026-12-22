@@ -1,9 +1,10 @@
 // Downloads the photos listed in public/media/test-manifest.json into their cachePath.
-// Never part of the build. A failed download is reported and leaves the SVG fallback in charge.
+// Converted to WebP with sharp (development machine only). Never part of the build. A failed download is reported and leaves the SVG fallback in charge.
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const publicDir = fileURLToPath(new URL('../public', import.meta.url));
 const manifest = JSON.parse(await readFile(join(publicDir, 'media/test-manifest.json'), 'utf8'));
@@ -19,7 +20,12 @@ async function download(url) {
   if (!response.headers.get('content-type')?.startsWith('image/')) throw new Error('not an image');
   const bytes = Buffer.from(await response.arrayBuffer());
   if (bytes.length > MAX_BYTES) throw new Error('larger than 2MB');
-  return bytes;
+  // Keep the disk small: at most 1600px, WebP.
+  return sharp(bytes)
+    .rotate()
+    .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 80 })
+    .toBuffer();
 }
 
 for (const { id, cachePath, imageUrls, fallback } of manifest) {

@@ -1,0 +1,5 @@
+---
+// Every POST form must include this; the middleware rejects requests without it.
+---
+
+<input type="hidden" name="_csrf" value={Astro.locals.csrf} />

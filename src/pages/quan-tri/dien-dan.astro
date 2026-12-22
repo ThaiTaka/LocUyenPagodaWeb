@@ -1,0 +1,44 @@
+---
+import ForumEntry from '@/components/ForumEntry.astro';
+import Messages from '@/components/Messages.astro';
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import { getDb } from '@/lib/db';
+import { moderationQueue } from '@/lib/services/forum';
+import { done, handleForm } from '@/lib/web/form';
+import { forumAction } from '@/lib/web/forum-actions';
+
+const db = getDb();
+const actor = Astro.locals.actor;
+const form = await handleForm(Astro, (values) =>
+  done(Astro, '/quan-tri/dien-dan', forumAction(db, actor, values)),
+);
+if (form instanceof Response) return form;
+const queue = moderationQueue(db, actor);
+---
+
+<AdminLayout title="Duyệt diễn đàn">
+  <div class="mx-auto max-w-3xl space-y-4">
+    <Messages error={form.error} notice={form.notice} />
+    <h2 class="text-xl font-semibold">Chủ đề ({queue.topics.length})</h2>
+    {queue.topics.map(({ entry, reports }) => (
+      <div class="card">
+        <h3 class="font-semibold">
+          <a href={`/dien-dan/${entry.id}`}>{entry.title}</a>
+        </h3>
+        {reports > 0 && <p class="badge badge-accent">{reports} báo cáo</p>}
+        <ForumEntry target="topic" entry={entry} />
+      </div>
+    ))}
+    <h2 class="text-xl font-semibold">Bình luận ({queue.comments.length})</h2>
+    {queue.comments.map(({ entry, reports }) => (
+      <div class="card">
+        <p class="text-sm">
+          <a href={`/dien-dan/${entry.topicId}`}>Xem chủ đề</a>
+          {reports > 0 && <span class="badge badge-accent ml-2">{reports} báo cáo</span>}
+        </p>
+        <ForumEntry target="comment" entry={entry} />
+      </div>
+    ))}
+    {queue.topics.length + queue.comments.length === 0 && <p>Không có gì cần xử lý.</p>}
+  </div>
+</AdminLayout>

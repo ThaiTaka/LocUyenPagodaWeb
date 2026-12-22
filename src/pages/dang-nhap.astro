@@ -1,14 +1,54 @@
 ---
-import AuthPanel from '@/components/islands/AuthPanel';
+import Csrf from '@/components/Csrf.astro';
+import Messages from '@/components/Messages.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDb } from '@/lib/db';
+import { login } from '@/lib/services/users';
+import { handleForm, safeNext } from '@/lib/web/form';
+import { startSession } from '@/lib/web/session';
 
-export const prerender = true;
+const next = safeNext(Astro.url.searchParams.get('next'), '/');
+const form = await handleForm(Astro, async (values) => {
+  const { token } = await login(getDb(), values, Astro.locals.ip);
+  startSession(Astro.cookies, token);
+  return Astro.redirect(next, 303);
+});
+if (form instanceof Response) return form;
+if (Astro.locals.actor) return Astro.redirect('/tai-khoan');
 ---
 
-<BaseLayout title="Đăng nhập (thử)">
-  <PageHeader title="Đăng nhập (thử)" />
-  <div class="wrap max-w-xl">
-    <AuthPanel client:load mode="login" />
+<BaseLayout title="Đăng nhập">
+  <PageHeader title="Đăng nhập" />
+  <div class="wrap max-w-md">
+    <Messages error={form.error} notice={form.notice} />
+    <form method="post" class="card space-y-3">
+      <Csrf />
+      <label class="block">
+        Email
+        <input
+          class="field"
+          name="email"
+          type="email"
+          autocomplete="username"
+          required
+          value={form.values.email}
+        />
+      </label>
+      <label class="block">
+        Mật khẩu
+        <input
+          class="field"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        />
+      </label>
+      <button class="btn">Đăng nhập</button>
+      <p>
+        <a href="/quen-mat-khau">Quên mật khẩu?</a> · <a href="/dang-ky">Đăng ký tài khoản</a>
+      </p>
+    </form>
   </div>
 </BaseLayout>

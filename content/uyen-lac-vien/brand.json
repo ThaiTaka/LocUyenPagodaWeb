@@ -6,17 +6,8 @@
   "space": "Không gian yên tĩnh giữa vườn cây, có bàn trong hiên và ngoài sân. Mời quý khách dùng bữa trong chánh niệm, giữ lời nói nhẹ nhàng.",
   "sample": true,
   "openingHours": [
-    {
-      "days": "Thứ Hai – Thứ Sáu",
-      "hours": "10:00 – 19:00"
-    },
-    {
-      "days": "Thứ Bảy – Chủ Nhật",
-      "hours": "08:00 – 20:00"
-    },
-    {
-      "days": "Ngày rằm, mùng một",
-      "hours": "07:00 – 20:00"
-    }
+    { "when": "weekday", "days": "Thứ Hai – Thứ Sáu", "open": "10:00", "close": "19:00" },
+    { "when": "weekend", "days": "Thứ Bảy – Chủ Nhật", "open": "08:00", "close": "20:00" },
+    { "when": "lunar", "days": "Ngày rằm, mùng một", "open": "07:00", "close": "20:00" }
   ]
 }

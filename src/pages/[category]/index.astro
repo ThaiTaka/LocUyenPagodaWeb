@@ -1,53 +1,44 @@
 ---
 import PageHeader from '@/components/PageHeader.astro';
+import Pagination from '@/components/Pagination.astro';
 import PostCard from '@/components/PostCard.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { CATEGORY_IDS, type CategoryId } from '@/lib/content/schemas';
-import { getPosts } from '@/lib/content/posts';
-import { CATEGORIES } from '@/lib/routes';
+import { CATEGORIES, LISTED_CATEGORIES } from '@/lib/categories';
+import { getDb } from '@/lib/db';
+import { listPublished } from '@/lib/services/posts';
+import { positive } from '@/lib/web/form';
 
-export const prerender = true;
+const category = LISTED_CATEGORIES.find((id) => id === Astro.params.category);
+if (!category) return new Response(null, { status: 404 });
 
-export function getStaticPaths() {
-  return CATEGORY_IDS.map((category) => ({ params: { category } }));
-}
-
-const category = Astro.params.category as CategoryId;
 const { label, description } = CATEGORIES[category];
-const posts = (await getPosts(category)).sort(
-  (a, b) => Number(b.data.pinned) - Number(a.data.pinned),
-);
+const query = Astro.url.searchParams.get('q') ?? '';
+const page = positive(Astro.url.searchParams.get('trang'));
+const { rows, pages } = listPublished(getDb(), category, { query, page });
 ---
 
 <BaseLayout title={label} description={description}>
   <PageHeader title={label} lead={description} />
   <div class="wrap">
-    <label class="block max-w-md">
-      Lọc theo từ khóa
-      <input class="field" type="search" data-filter />
-    </label>
+    <form class="flex max-w-md items-end gap-2" role="search">
+      <label class="flex-1">
+        Lọc theo từ khóa
+        <input class="field" type="search" name="q" value={query} maxlength="100" />
+      </label>
+      <button class="btn">Lọc</button>
+    </form>
     <ul class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {posts.map((post) => (
-        <li data-text={`${post.data.title} ${post.data.summary}`.toLocaleLowerCase('vi')}>
+      {rows.map((post) => (
+        <li>
           <PostCard post={post} />
         </li>
       ))}
     </ul>
-    <p class="mt-4" role="status" data-empty hidden={posts.length > 0}>
-      Không có bài phù hợp.
-    </p>
+    {rows.length === 0 && (
+      <p class="mt-4" role="status">
+        Không có bài phù hợp.
+      </p>
+    )}
+    <Pagination page={page} pages={pages} />
   </div>
-
-  <script>
-    const input = document.querySelector<HTMLInputElement>('[data-filter]');
-    input?.addEventListener('input', () => {
-      const query = input.value.trim().toLocaleLowerCase('vi');
-      let shown = 0;
-      document.querySelectorAll<HTMLElement>('[data-text]').forEach((item) => {
-        item.hidden = !item.dataset.text!.includes(query);
-        if (!item.hidden) shown++;
-      });
-      document.querySelector<HTMLElement>('[data-empty]')!.hidden = shown > 0;
-    });
-  </script>
 </BaseLayout>

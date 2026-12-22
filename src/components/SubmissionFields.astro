@@ -1,0 +1,51 @@
+---
+// Fields shared by the contact form and the retreat registration form.
+interface Props {
+  values: Record<string, string>;
+}
+
+const { values } = Astro.props;
+---
+
+<label class="block">
+  Họ tên
+  <input
+    class="field"
+    name="name"
+    maxlength="80"
+    autocomplete="name"
+    required
+    value={values.name}
+  />
+</label>
+<label class="block">
+  Số điện thoại
+  <input
+    class="field"
+    name="phone"
+    type="tel"
+    inputmode="numeric"
+    autocomplete="tel"
+    required
+    value={values.phone}
+  />
+</label>
+<label class="block">
+  Email (không bắt buộc)
+  <input class="field" name="email" type="email" autocomplete="email" value={values.email} />
+</label>
+<label class="block">
+  Lời nhắn
+  <textarea class="field" name="message" rows="3" maxlength="1000" set:text={values.message} />
+</label>
+<label class="absolute -left-[999rem]" aria-hidden="true">
+  Website
+  <input name="website" tabindex="-1" autocomplete="off" />
+</label>
+<label class="flex gap-2">
+  <input type="checkbox" name="consent" required />
+  <span>
+    Tôi đồng ý để nhà chùa lưu các thông tin trên theo
+    <a href="/thong-tin#du-lieu-ca-nhan">chính sách dữ liệu cá nhân</a>.
+  </span>
+</label>

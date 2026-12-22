@@ -1,0 +1,51 @@
+---
+import Csrf from '@/components/Csrf.astro';
+import Messages from '@/components/Messages.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDb } from '@/lib/db';
+import { env } from '@/lib/env';
+import { sendResetLink } from '@/lib/services/mail';
+import { getSite } from '@/lib/services/settings';
+import { requestReset } from '@/lib/services/users';
+import { done, handleForm } from '@/lib/web/form';
+
+const db = getDb();
+const form = await handleForm(Astro, (values) => {
+  const result = requestReset(db, values, Astro.locals.ip);
+  if (result) {
+    // The link is built from SITE_URL, never from the request's Host header. Not awaited, so the
+    // response time does not reveal whether the account exists.
+    void sendResetLink(result.email, `${env.siteUrl}/dat-lai-mat-khau?token=${result.token}`).catch(
+      (error) => console.error('reset mail failed', error),
+    );
+  }
+  return done(Astro, '/quen-mat-khau', 'done');
+});
+if (form instanceof Response) return form;
+const site = getSite(db);
+const mailEnabled = Boolean(env.smtpUrl && env.mailFrom);
+---
+
+<BaseLayout title="Quên mật khẩu">
+  <PageHeader title="Quên mật khẩu" />
+  <div class="wrap max-w-md">
+    <Messages
+      error={form.error}
+      notice={
+        form.notice &&
+        (mailEnabled
+          ? 'Nếu email này có tài khoản, liên kết đặt lại mật khẩu đã được gửi đến hộp thư.'
+          : `Website chưa bật gửi email. Xin gọi ${site.phone} để nhà chùa cấp liên kết đặt lại mật khẩu.`)
+      }
+    />
+    <form method="post" class="card space-y-3">
+      <Csrf />
+      <label class="block">
+        Email đã đăng ký
+        <input class="field" name="email" type="email" autocomplete="username" required />
+      </label>
+      <button class="btn">Yêu cầu đặt lại</button>
+    </form>
+  </div>
+</BaseLayout>

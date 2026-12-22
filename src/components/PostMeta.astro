@@ -1,13 +1,13 @@
 ---
-import type { Post } from '@/lib/content/posts';
-import { COURSE_STATUS } from '@/lib/content/schemas';
-import { formatDate } from '@/lib/routes';
+import { COURSE_STATUS } from '@/lib/categories';
+import type { Post } from '@/lib/services/posts';
+import { formatDate } from '@/lib/time';
 
 interface Props {
   post: Post;
 }
 
-const { speaker, topic, status, startDate, endDate, location, gifts } = Astro.props.post.data;
+const { speaker, topic, courseStatus, startDate, endDate, location, gifts } = Astro.props.post;
 const facts = [
   speaker && `Giảng sư: ${speaker}`,
   topic && `Chủ đề: ${topic}`,
@@ -18,8 +18,10 @@ const facts = [
 ].filter(Boolean);
 ---
 
-{status && (
-  <p class:list={['badge', status !== 'open' && 'badge-accent']}>{COURSE_STATUS[status]}</p>
+{courseStatus && (
+  <p class:list={['badge', courseStatus !== 'open' && 'badge-accent']}>
+    {COURSE_STATUS[courseStatus]}
+  </p>
 )}
 {facts.length > 0 && (
   <ul class="text-muted text-sm">

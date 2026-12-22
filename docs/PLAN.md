@@ -2,6 +2,12 @@
 
 Mỗi phase = 1 phiên làm việc. Chỉ làm đúng phạm vi của phase đó. Tiến độ thực tế ghi ở `docs/PROGRESS.md`.
 
+> **2026-12-22 — theo yêu cầu chủ dự án, P02–P12 được làm gộp trong một đợt** (`feature/p02-full-platform`).
+> Phạm vi bên dưới giữ để tham chiếu; khác biệt và phần còn nợ ghi ở `docs/PROGRESS.md`. Việc còn lại:
+> 1. Deploy thử lên VPS thật theo `docs/DEPLOY.md` (Node 22, Nginx, TLS, cron backup, diễn tập khôi phục).
+> 2. Đo trên VPS: RAM, `autocannon`, Lighthouse; viết e2e Playwright nếu cần.
+> 3. Nhà chùa cung cấp nội dung, ảnh, địa chỉ xác nhận; rồi mới bỏ `noindex`.
+
 **Prompt mở đầu mỗi phiên** (dán nguyên văn, thay số phase):
 
 > Đọc CLAUDE.md, docs/PLAN.md, docs/PROGRESS.md. Chỉ thực hiện PHASE `<N>` đúng phạm vi. Không sửa code ngoài phạm vi

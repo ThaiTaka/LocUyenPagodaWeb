@@ -1,0 +1,19 @@
+---
+interface Props {
+  error?: string;
+  notice?: string;
+}
+
+const { error, notice } = Astro.props;
+---
+
+{error && (
+  <p role="alert" class="border-accent bg-surface my-3 rounded-lg border-2 p-3">
+    {error}
+  </p>
+)}
+{notice && (
+  <p role="status" class="bg-mint my-3 rounded-lg p-3">
+    {notice}
+  </p>
+)}

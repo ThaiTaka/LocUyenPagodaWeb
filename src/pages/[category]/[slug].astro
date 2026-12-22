@@ -1,48 +1,55 @@
 ---
-import { render } from 'astro:content';
-import GuestForm from '@/components/islands/GuestForm';
-import PostMeta from '@/components/PostMeta.astro';
+import Csrf from '@/components/Csrf.astro';
+import Messages from '@/components/Messages.astro';
 import PageHeader from '@/components/PageHeader.astro';
+import PostMeta from '@/components/PostMeta.astro';
 import SafeImage from '@/components/SafeImage.astro';
+import SubmissionFields from '@/components/SubmissionFields.astro';
 import YouTubeLite from '@/components/YouTubeLite.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { site } from '@/lib/content/data';
-import { categoryOf, getPosts, type Post } from '@/lib/content/posts';
-import { CATEGORIES, formatDate } from '@/lib/routes';
+import { CATEGORIES, LISTED_CATEGORIES } from '@/lib/categories';
+import { getDb } from '@/lib/db';
+import { renderMarkdown } from '@/lib/markdown';
+import { getPublished } from '@/lib/services/posts';
+import { createSubmission, seatsTaken } from '@/lib/services/submissions';
+import { formatDate } from '@/lib/time';
+import { done, handleForm } from '@/lib/web/form';
 
-export const prerender = true;
+const category = LISTED_CATEGORIES.find((id) => id === Astro.params.category);
+const db = getDb();
+const post = category && getPublished(db, category, Astro.params.slug!);
+if (!category || !post) return new Response(null, { status: 404 });
 
-export async function getStaticPaths() {
-  const posts = await getPosts();
-  return posts.map((post) => ({
-    params: { category: categoryOf(post), slug: post.id.split('/')[1] },
-    props: { post },
-  }));
-}
+const form = await handleForm(Astro, (values) => {
+  createSubmission(db, values, Astro.locals.ip, post.id);
+  return done(Astro, Astro.url.pathname, 'registered');
+});
+if (form instanceof Response) return form;
 
-const { post } = Astro.props as { post: Post };
-const category = categoryOf(post);
-const { title, date, summary, youtubeId, image, registration, status } = post.data;
-const canRegister = registration && status === 'open';
-const { Content } = await render(post);
+const { title, date, summary, youtubeId, image, registration, courseStatus, capacity } = post;
+const full = registration && capacity !== null && seatsTaken(db, post.id) >= capacity;
+const canRegister = registration && courseStatus === 'open' && !full;
+const { html } = renderMarkdown(post.body);
 ---
 
 <BaseLayout title={title} description={summary}>
   <PageHeader title={title} lead={`${CATEGORIES[category].label} · ${formatDate(date)}`} />
   <article class="wrap max-w-3xl space-y-6">
+    <Messages error={form.error} notice={form.notice} />
     <PostMeta post={post} />
     {youtubeId && <YouTubeLite id={youtubeId} title={title} />}
-    {category === 'giang-phap' && !youtubeId && (
-      <div class="border-line bg-cream text-muted grid aspect-video place-items-center rounded-md border p-4 text-center">
-        Video pháp thoại sẽ được cập nhật.
-      </div>
+    {image && (
+      <SafeImage id={image} alt={title} class="aspect-[3/2] w-full rounded-md object-cover" />
     )}
-    {image && <SafeImage id={image} class="aspect-[3/2] w-full rounded-md object-cover" />}
-    <div class="prose">
-      <Content />
-    </div>
+    <div class="prose" set:html={html} />
+    {full && <p class="badge badge-accent">Đã đủ số người đăng ký</p>}
     {canRegister && (
-      <GuestForm client:visible kind="registration" phone={site.phone} subject={title} />
+      <form method="post" class="card space-y-3">
+        <h2 class="text-xl font-semibold">Đăng ký tham dự</h2>
+        <Csrf />
+        <SubmissionFields values={form.values} />
+        <button class="btn">Gửi đăng ký</button>
+      </form>
     )}
     <p>
       <a href={`/${category}`}>← Quay lại {CATEGORIES[category].label}</a>

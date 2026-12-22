@@ -1,0 +1,41 @@
+---
+import Pagination from '@/components/Pagination.astro';
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import { getDb } from '@/lib/db';
+import { listAudit } from '@/lib/services/audit';
+import { formatDateTime } from '@/lib/time';
+import { positive } from '@/lib/web/form';
+
+const page = positive(Astro.url.searchParams.get('trang'));
+const { rows, pages } = listAudit(getDb(), Astro.locals.actor, page);
+---
+
+<AdminLayout title="Nhật ký thao tác">
+  <div class="card overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-left">
+          <th class="p-2">Thời gian</th>
+          <th class="p-2">Người thực hiện</th>
+          <th class="p-2">Thao tác</th>
+          <th class="p-2">Đối tượng</th>
+          <th class="p-2">Thay đổi</th>
+          <th class="p-2">IP</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr class="border-line border-t align-top">
+            <td class="p-2">{formatDateTime(row.createdAt)}</td>
+            <td class="p-2">{row.actorName}</td>
+            <td class="p-2">{row.action}</td>
+            <td class="p-2">{row.target}</td>
+            <td class="max-w-xs p-2 font-mono break-all">{row.diff}</td>
+            <td class="p-2">{row.ip}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <Pagination page={page} pages={pages} />
+</AdminLayout>

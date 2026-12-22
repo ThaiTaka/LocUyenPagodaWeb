@@ -1,9 +1,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { forumSeed, lunarEvents, media, menu, site } from '@/lib/content/data';
+import forum from '../../content/forum.json';
+import menu from '../../content/uyen-lac-vien/menu.json';
+import lunarEvents from '../../content/ram-le.json';
+import { media, siteDefaults as site } from '@/lib/content/data';
 import { imageSources } from '@/lib/content/media';
-import { CATEGORY_IDS, kinhSchema, pageSchema, postSchema } from '@/lib/content/schemas';
+import { LISTED_CATEGORIES } from '@/lib/categories';
+import { kinhSchema, pageSchema, postSchema } from '@/lib/content/schemas';
 
 const path = (relative: string) => fileURLToPath(new URL(`../../${relative}`, import.meta.url));
 
@@ -59,29 +63,40 @@ describe('sample datasheet', () => {
   });
 
   it('forum seed covers every moderation state and comments point at real topics', () => {
-    const entries = [...forumSeed.topics, ...forumSeed.comments];
+    const entries = [...forum.topics, ...forum.comments];
     expect(new Set(entries.map((entry) => entry.status))).toEqual(
       new Set(['approved', 'pending', 'reported']),
     );
-    const topics = new Set(forumSeed.topics.map((topic) => topic.id));
-    expect(forumSeed.comments.every((comment) => topics.has(comment.topicId))).toBe(true);
+    const topics = new Set(forum.topics.map((topic) => topic.id));
+    expect(forum.comments.every((comment) => topics.has(comment.topicId))).toBe(true);
   });
 });
 
 describe('image fallback chain', () => {
   const entry = {
+    source_type: 'google-ref',
     cachePath: '/media/ref/a.jpg',
     imageUrls: ['https://example.com/a.jpg'],
     fallback: '/media/fallback/temple.svg',
   };
 
   it('prefers the downloaded copy and always ends on the local SVG', () => {
-    expect(imageSources(entry, () => true)).toEqual([
+    expect(imageSources(entry, false, () => true)).toEqual([
       '/media/ref/a.jpg',
       'https://example.com/a.jpg',
       '/media/fallback/temple.svg',
     ]);
-    expect(imageSources(entry, () => false)[0]).toBe('https://example.com/a.jpg');
+    expect(imageSources(entry, false, () => false)[0]).toBe('https://example.com/a.jpg');
+  });
+
+  it('never shows unlicensed photos on a public site', () => {
+    expect(imageSources(entry, true, () => true)).toEqual(['/media/fallback/temple.svg']);
+  });
+
+  it('flags every temple and dish photo for a licence review', () => {
+    for (const item of media) {
+      expect(item.requires_license_review, item.id).toBe(item.source_type !== 'local-fallback');
+    }
   });
 
   it('never leaves a temple photo without a source note', () => {
@@ -93,7 +108,7 @@ describe('image fallback chain', () => {
 });
 
 describe('content schemas', () => {
-  it.each(CATEGORY_IDS)('every post in %s is valid', (category) => {
+  it.each(LISTED_CATEGORIES)('every post in %s is valid', (category) => {
     const files = markdownIn(`content/posts/${category}`);
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {

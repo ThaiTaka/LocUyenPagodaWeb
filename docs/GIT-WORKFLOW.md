@@ -11,7 +11,7 @@ Repo: https://github.com/ThaiTaka/LocUyenPagodaWeb.git
 ## Bắt đầu phiên làm việc (trên bất kỳ máy nào)
 
 ```bash
-git checkout main && git pull --rebase && pnpm install --frozen-lockfile && pnpm db:migrate && pnpm seed
+git checkout main && git pull --rebase && pnpm install --frozen-lockfile && pnpm db:migrate && pnpm db:seed --sample
 ```
 
 Sau đó rẽ nhánh mới, hoặc tiếp tục nhánh cũ:
@@ -21,7 +21,8 @@ git checkout -b feature/pNN-mo-ta                         # phase mới
 git checkout feature/pNN-mo-ta && git pull --rebase       # tiếp tục phase đang làm
 ```
 
-> `pnpm db:migrate` và `pnpm seed` chỉ có từ phase P04. Trước đó chỉ cần `pnpm install --frozen-lockfile`.
+> Sửa `src/lib/db/schema.ts` thì chạy `pnpm db:generate` và commit cả thư mục `drizzle/`. Không sửa migration đã
+> chạy trên VPS. Hai máy cùng sinh migration sẽ xung đột số thứ tự: rebase, xóa migration của mình, sinh lại.
 
 ## Kết thúc phiên làm việc
 
@@ -35,7 +36,7 @@ git checkout feature/pNN-mo-ta && git pull --rebase       # tiếp tục phase �
 ## Những thứ KHÔNG đồng bộ qua Git
 
 - `.env` — mỗi máy tự tạo từ mẫu: `cp .env.example .env` (Windows PowerShell: `Copy-Item .env.example .env`), rồi điền giá trị.
-- Database local (`data/*.db`, `*.db-wal`, `*.db-shm`) — tạo lại bằng `pnpm db:migrate` + `pnpm seed`.
+- Database local (`data/*.db`, `*.db-wal`, `*.db-shm`) — tạo lại bằng `pnpm db:migrate` + `pnpm db:seed --sample`.
 - `uploads/`, `backups/`, `node_modules/`, `dist/`, `.astro/`.
 
 Tất cả đã nằm trong `.gitignore`. Nếu thấy một file như vậy hiện trong `git status`, DỪNG và kiểm tra trước khi commit.
@@ -60,6 +61,8 @@ ADMIN_EMAIL=
 ADMIN_PASSWORD=
 SEED_TEST_PASSWORD=
 FORUM_PREMODERATION=true
+SMTP_URL=
+MAIL_FROM=
 SITE_NOINDEX=true
 ```
 

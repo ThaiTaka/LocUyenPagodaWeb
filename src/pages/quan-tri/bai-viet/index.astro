@@ -1,0 +1,70 @@
+---
+import Messages from '@/components/Messages.astro';
+import Pagination from '@/components/Pagination.astro';
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import { CATEGORIES, CATEGORY_IDS, POST_STATUS, type CategoryId } from '@/lib/categories';
+import { getDb } from '@/lib/db';
+import { listForStaff } from '@/lib/services/posts';
+import { formatDate } from '@/lib/time';
+import { handleForm, positive } from '@/lib/web/form';
+
+const category = Astro.url.searchParams.get('muc') ?? '';
+const status = Astro.url.searchParams.get('trang-thai') ?? '';
+const page = positive(Astro.url.searchParams.get('trang'));
+const { rows, pages } = listForStaff(getDb(), Astro.locals.actor, { category, status, page });
+const state = await handleForm(Astro, () => new Response(null, { status: 405 }));
+if (state instanceof Response) return state;
+---
+
+<AdminLayout title="Bài viết">
+  <Messages notice={state.notice} />
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <form class="flex flex-wrap items-end gap-2">
+      <label>
+        Mảng nội dung
+        <select class="field" name="muc">
+          <option value="">Tất cả</option>
+          {CATEGORY_IDS.map((id) => (
+            <option value={id} selected={id === category}>
+              {CATEGORIES[id].label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Trạng thái
+        <select class="field" name="trang-thai">
+          <option value="">Tất cả</option>
+          {Object.entries(POST_STATUS).map(([value, label]) => (
+            <option value={value} selected={value === status}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button class="btn-ghost">Lọc</button>
+    </form>
+    <a class="btn" href={`/quan-tri/bai-viet/moi${category ? `?muc=${category}` : ''}`}>
+      Soạn bài mới
+    </a>
+  </div>
+  <ul class="divide-line card mt-4 divide-y">
+    {rows.map((post) => (
+      <li class="flex flex-wrap items-center justify-between gap-2 py-3">
+        <span>
+          <a class="font-semibold" href={`/quan-tri/bai-viet/${post.id}`}>
+            {post.title}
+          </a>
+          <span class="text-muted block text-sm">
+            {CATEGORIES[post.category as CategoryId].label} · {formatDate(post.date)}
+          </span>
+        </span>
+        <span class:list={['badge', post.status !== 'published' && 'badge-accent']}>
+          {POST_STATUS[post.status]}
+        </span>
+      </li>
+    ))}
+    {rows.length === 0 && <li class="py-3">Chưa có bài nào.</li>}
+  </ul>
+  <Pagination page={page} pages={pages} />
+</AdminLayout>

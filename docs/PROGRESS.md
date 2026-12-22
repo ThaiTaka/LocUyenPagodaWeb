@@ -6,7 +6,48 @@ Cập nhật cuối mỗi phase: đã làm / còn nợ / quyết định kỹ th
 | ----- | ---------- | ------------------------ | ---------- |
 | P00   | Xong (local, chưa push) | `feature/p00-bootstrap` | 2026-12-22 |
 | P01   | Xong (local, chưa push) | `feature/p01-mvp-shell` | 2026-12-22 |
-| P02–P12 | Chưa bắt đầu (một phần đã làm sớm ở P01) | — | — |
+| P02–P12 | Code xong (local, chưa push, chưa deploy) | `feature/p02-full-platform` | 2026-12-22 |
+
+---
+
+## P02–P12 gộp — Hệ thống đầy đủ (2026-12-22)
+
+### Đã làm
+- SQLite (`better-sqlite3` + Drizzle, WAL), migration có phiên bản, FTS5 không dấu; seed gốc / mẫu / gỡ mẫu.
+- Auth thật: argon2id, session cookie (lưu hash), đổi mật khẩu, quên mật khẩu (email qua `SMTP_URL`, hoặc admin cấp
+  liên kết), khóa tài khoản, CSRF + kiểm Origin, rate limit.
+- 5 nhóm quyền kiểm ở middleware và service; `/quan-tri` (duyệt bài, 8 mảng, diễn đàn, thực đơn/giờ, đăng ký + CSV,
+  tài khoản, logo/cấu hình, audit log).
+- Diễn đàn chờ duyệt, báo cáo ≥3 tự ẩn, sửa/xóa bài của mình. Form liên hệ, đăng ký khóa tu có sức chứa.
+- Upload ảnh (≤2MB, kiểm magic bytes, nén WebP ở trình duyệt); ảnh test chuyển WebP; cờ `requires_license_review`.
+- Deploy/backup/restore, Nginx, PM2, tài liệu. Thay toàn bộ island mock bằng form HTML xử lý ở server.
+
+### Kết quả kiểm (máy dev Windows, Node 24)
+- lint, typecheck (0 lỗi), test 163/163, build: pass. `pnpm smoke` 13/13 trên bản build production.
+- RSS 78MB sau 300 request tuần tự (trên Windows; cần đo lại trên VPS, không phải phép đo tải).
+- Diễn tập `backup.sh` → `restore.sh` cục bộ: `integrity_check` ok.
+
+### Quyết định kỹ thuật
+- Kinh, Rằm lễ, Thông tin chuyển từ file tĩnh sang DB để cùng quy trình duyệt trong CMS (khác CLAUDE.md cũ).
+- Tắt `checkOrigin` của Astro (sau proxy TLS nó thấy `http://` và chặn form); middleware tự kiểm Origin + CSRF.
+- Guard theo `routePattern`: kiểm theo URL thô từng để `//quan-tri` lọt tới trang (service vẫn chặn dữ liệu).
+- Thêm dependency nhẹ: `drizzle-orm`, `better-sqlite3`, `@node-rs/argon2`, `markdown-it`, `nodemailer`.
+- `pnpm-workspace.yaml`: `better-sqlite3: true`. `engines.node >= 22.12`.
+
+### Giới hạn đã biết
+- Nhạc nền phát lại từ đầu khi chuyển trang (MPA tải lại; chưa dùng view transitions). Trình duyệt có thể chặn tự
+  phát đến khi người dùng chạm/bấm.
+- Rate limit nằm trong RAM, mất khi khởi động lại.
+- CSP còn `'unsafe-inline'` cho script/style.
+- Upload rồi nhập sai biểu mẫu sẽ để lại file mồ côi trong `uploads/`; xóa bài không xóa ảnh.
+- Ảnh tải lên truy cập được nếu biết tên ngẫu nhiên, kể cả khi bài chưa duyệt.
+- Ban quản lý sửa bài đang đăng thì thay đổi hiện ngay, không qua duyệt lại.
+- Hàng đợi diễn đàn hiển thị tối đa 100 mục mỗi loại; danh sách tài khoản tối đa 200.
+
+### Chưa kiểm / còn nợ
+- Chưa deploy: `deploy.sh`, `nginx.conf`, PM2, certbot, cron, Node 22, cài `better-sqlite3` trên Linux.
+- Chưa gửi email thật qua SMTP. Chưa có e2e Playwright, Lighthouse, `autocannon`.
+- Cần nhà chùa: ảnh chính chủ, địa chỉ pháp lý, lịch sử, thời khóa, thực đơn/giờ thật, hiệu đính kinh.
 
 ---
 

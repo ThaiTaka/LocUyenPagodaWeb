@@ -12,7 +12,7 @@
   --heading: #1e352b;
   --primary: #2e471f;
   --on-primary: #fbf9f5;
-  --amber-500: #b8822a; /* backgrounds, borders, icons only: never text on light */
+  --amber-500: #e19819; /* backgrounds, borders, icons only: never text on light */
   --amber-700: #6b490f;
   --on-amber: #150e02;
   --border: #d8cebc;
@@ -21,6 +21,7 @@
 }
 
 [data-theme='ulv'] {
+  --moss-soft: #5c7538; /* decorative borders of the Uyển Lạc Viên identity */
   --bg: #f3ecdd;
   --surface: #fbf7ee;
   --cream: #eae2cc;
@@ -32,7 +33,7 @@
   --heading: #2e471f;
   --primary: #3f5c22;
   --on-primary: #fbf7ee;
-  --amber-500: #b8822a;
+  --amber-500: #e19819;
   --amber-700: #6b490f;
   --on-amber: #150e02;
   --border: #8e9e70;

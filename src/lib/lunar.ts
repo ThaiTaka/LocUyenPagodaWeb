@@ -92,9 +92,17 @@ export function lunarToSolar(day: number, month: number, year: number): string {
   return fromJd(newMoonDay(k + offset) + day - 1);
 }
 
+/** Lunar day of month (1-30) of a solar date given as YYYY-MM-DD. */
+export function lunarDayOf(iso: string): number {
+  const [year, month, day] = iso.split('-').map(Number) as [number, number, number];
+  const jd = toJd(year, month, day);
+  const k = floor((jd - 2415021.076998695) / 29.530588853);
+  let start = newMoonDay(k + 1);
+  if (start > jd) start = newMoonDay(k);
+  return jd - start + 1;
+}
+
 export interface LunarEvent {
-  id: string;
-  name: string;
   lunarMonth: number;
   lunarDay: number;
 }

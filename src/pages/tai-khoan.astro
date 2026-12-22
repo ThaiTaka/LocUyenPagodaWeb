@@ -1,0 +1,55 @@
+---
+import Csrf from '@/components/Csrf.astro';
+import Messages from '@/components/Messages.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDb } from '@/lib/db';
+import { ROLE_LABELS } from '@/lib/rbac/permissions';
+import { changePassword } from '@/lib/services/users';
+import { done, handleForm } from '@/lib/web/form';
+import { startSession } from '@/lib/web/session';
+
+const actor = Astro.locals.actor!;
+const form = await handleForm(Astro, async (values) => {
+  startSession(Astro.cookies, await changePassword(getDb(), actor, values));
+  return done(Astro, '/tai-khoan', 'password');
+});
+if (form instanceof Response) return form;
+---
+
+<BaseLayout title="Tài khoản">
+  <PageHeader title="Tài khoản của tôi" lead={`${actor.name} · ${ROLE_LABELS[actor.role]}`} />
+  <div class="wrap max-w-md">
+    <Messages error={form.error} notice={form.notice} />
+    <form method="post" class="card space-y-3">
+      <h2 class="text-xl font-semibold">Đổi mật khẩu</h2>
+      <Csrf />
+      <label class="block">
+        Mật khẩu hiện tại
+        <input
+          class="field"
+          name="current"
+          type="password"
+          autocomplete="current-password"
+          required
+        />
+      </label>
+      <label class="block">
+        Mật khẩu mới
+        <input
+          class="field"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          minlength="8"
+          maxlength="128"
+          required
+        />
+      </label>
+      <button class="btn">Đổi mật khẩu</button>
+    </form>
+    <p class="mt-4 text-center">
+      <a href="/dien-dan?cua-toi=1">Chủ đề của tôi</a>
+    </p>
+  </div>
+</BaseLayout>

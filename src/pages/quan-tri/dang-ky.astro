@@ -1,0 +1,73 @@
+---
+import Csrf from '@/components/Csrf.astro';
+import Messages from '@/components/Messages.astro';
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import { getDb } from '@/lib/db';
+import { deleteSubmission, listSubmissions } from '@/lib/services/submissions';
+import { formatDateTime } from '@/lib/time';
+import { done, handleForm } from '@/lib/web/form';
+
+const db = getDb();
+const actor = Astro.locals.actor;
+const wanted = Astro.url.searchParams.get('loai');
+const kind = wanted === 'contact' || wanted === 'registration' ? wanted : undefined;
+const form = await handleForm(Astro, (values) => {
+  deleteSubmission(db, actor, Number(values.id));
+  return done(Astro, '/quan-tri/dang-ky', 'deleted');
+});
+if (form instanceof Response) return form;
+const rows = listSubmissions(db, actor, kind);
+---
+
+<AdminLayout title="Đăng ký & liên hệ">
+  <Messages error={form.error} notice={form.notice} />
+  <p class="mb-4 flex flex-wrap items-center gap-3">
+    <a href="/quan-tri/dang-ky">Tất cả</a>
+    <a href="/quan-tri/dang-ky?loai=registration">Đăng ký khóa tu</a>
+    <a href="/quan-tri/dang-ky?loai=contact">Liên hệ</a>
+    <a class="btn" href={`/quan-tri/dang-ky.csv${kind ? `?loai=${kind}` : ''}`}>
+      Xuất CSV
+    </a>
+  </p>
+  <div class="card overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-left">
+          <th class="p-2">Thời gian</th>
+          <th class="p-2">Loại</th>
+          <th class="p-2">Họ tên</th>
+          <th class="p-2">Liên lạc</th>
+          <th class="p-2">Nội dung</th>
+          <th class="p-2">Xóa</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr class="border-line border-t align-top">
+            <td class="p-2">{formatDateTime(row.createdAt)}</td>
+            <td class="p-2">
+              {row.kind === 'contact' ? 'Liên hệ' : 'Đăng ký'}
+              {row.subject && <span class="block">{row.subject}</span>}
+              {row.sample && <span class="badge">Mẫu</span>}
+            </td>
+            <td class="p-2">{row.name}</td>
+            <td class="p-2">
+              {row.phone}
+              <span class="block">{row.email}</span>
+            </td>
+            <td class="p-2 break-words whitespace-pre-line">{row.message}</td>
+            <td class="p-2">
+              <form method="post" class="flex items-center gap-1">
+                <Csrf />
+                <input type="hidden" name="id" value={row.id} />
+                <input type="checkbox" required aria-label={`Xác nhận xóa mục của ${row.name}`} />
+                <button class="btn-ghost">Xóa</button>
+              </form>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {rows.length === 0 && <p class="p-2">Chưa có mục nào.</p>}
+  </div>
+</AdminLayout>

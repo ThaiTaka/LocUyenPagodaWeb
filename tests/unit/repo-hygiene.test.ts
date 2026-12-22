@@ -25,6 +25,8 @@ describe('repository hygiene (P00)', () => {
       'ADMIN_PASSWORD',
       'SEED_TEST_PASSWORD',
       'FORUM_PREMODERATION',
+      'SMTP_URL',
+      'MAIL_FROM',
       'SITE_NOINDEX',
     ]);
   });
@@ -59,6 +61,11 @@ describe('repository hygiene (P00)', () => {
     ]) {
       expect(ignored, `missing "${entry}"`).toContain(entry);
     }
+  });
+
+  it('pnpm may build better-sqlite3, and deploy ships that setting to the VPS', () => {
+    expect(read('pnpm-workspace.yaml')).toMatch(/better-sqlite3: true/);
+    expect(read('scripts/deploy.sh')).toContain('pnpm-workspace.yaml');
   });
 
   it('.gitattributes forces LF line endings', () => {

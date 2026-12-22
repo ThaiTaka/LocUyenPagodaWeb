@@ -1,0 +1,111 @@
+---
+import { can } from '@/lib/rbac/permissions';
+import type { Comment, Topic } from '@/lib/services/forum';
+import { formatDateTime } from '@/lib/time';
+import { POST_STATUS } from '@/lib/categories';
+import Csrf from './Csrf.astro';
+
+interface Props {
+  target: 'topic' | 'comment';
+  entry: Topic | Comment;
+}
+
+// Buttons shown here are a convenience only: the forum service checks every action again.
+const { target, entry } = Astro.props;
+const actor = Astro.locals.actor;
+const own = actor !== null && entry.authorId === actor.id;
+const moderator = actor !== null && can(actor.role, 'forum.moderate');
+const editable = own && (entry.status === 'pending' || entry.status === 'published');
+---
+
+<div id={`${target}-${entry.id}`}>
+  <p class="text-muted text-sm">
+    {entry.authorName} · {formatDateTime(entry.createdAt)}
+    {entry.status !== 'published' && (
+      <span class="badge badge-accent ml-1">
+        {entry.status === 'pending' ? 'Đang chờ duyệt' : POST_STATUS[entry.status]}
+      </span>
+    )}
+  </p>
+  <p class="mt-1 break-words whitespace-pre-line">{entry.body}</p>
+
+  {actor && (
+    <div class="mt-2 flex flex-wrap items-start gap-2 text-sm">
+      {!own && entry.status === 'published' && (
+        <form method="post">
+          <Csrf />
+          <input type="hidden" name="target" value={target} />
+          <input type="hidden" name="id" value={entry.id} />
+          <button class="btn-ghost" name="action" value="report">
+            Báo cáo vi phạm
+          </button>
+        </form>
+      )}
+      {moderator && (
+        <form method="post" class="flex gap-2">
+          <Csrf />
+          <input type="hidden" name="target" value={target} />
+          <input type="hidden" name="id" value={entry.id} />
+          {entry.status !== 'published' && (
+            <button class="btn" name="action" value="published">
+              Duyệt
+            </button>
+          )}
+          {entry.status === 'published' && (
+            <button class="btn-ghost" name="action" value="hidden">
+              Ẩn
+            </button>
+          )}
+          {entry.status === 'pending' && (
+            <button class="btn-ghost" name="action" value="rejected">
+              Từ chối
+            </button>
+          )}
+        </form>
+      )}
+      {(own || moderator) && (
+        <details>
+          <summary class="btn-ghost">Sửa / xóa</summary>
+          {editable && (
+            <form method="post" class="mt-2 space-y-2">
+              <Csrf />
+              <input type="hidden" name="target" value={target} />
+              <input type="hidden" name="id" value={entry.id} />
+              {'title' in entry && (
+                <label class="block">
+                  Tiêu đề
+                  <input class="field" name="title" maxlength="150" required value={entry.title} />
+                </label>
+              )}
+              <label class="block">
+                Nội dung
+                <textarea
+                  class="field"
+                  name="body"
+                  rows="4"
+                  maxlength="4000"
+                  required
+                  set:text={entry.body}
+                />
+              </label>
+              <button class="btn" name="action" value="edit">
+                Lưu thay đổi
+              </button>
+            </form>
+          )}
+          <form method="post" class="mt-2">
+            <Csrf />
+            <input type="hidden" name="target" value={target} />
+            <input type="hidden" name="id" value={entry.id} />
+            <label class="mr-2">
+              <input type="checkbox" required /> Tôi chắc chắn
+            </label>
+            <button class="btn-ghost" name="action" value="delete">
+              Xóa
+            </button>
+          </form>
+        </details>
+      )}
+    </div>
+  )}
+</div>

@@ -3,9 +3,17 @@ import PageHeader from '@/components/PageHeader.astro';
 import SafeImage from '@/components/SafeImage.astro';
 import SectionTitle from '@/components/SectionTitle.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { brand, menu, site } from '@/lib/content/data';
+import { getDb } from '@/lib/db';
+import { openingToday } from '@/lib/opening';
+import { listMenu } from '@/lib/services/menu';
+import { getBrand, getSite } from '@/lib/services/settings';
 
-export const prerender = true;
+const db = getDb();
+const site = getSite(db);
+const brand = getBrand(db);
+const groups = listMenu(db);
+const sampleMenu = groups.some((group) => group.items.some((item) => item.sample));
+const today = openingToday(brand.openingHours);
 ---
 
 <BaseLayout title={brand.name} description={brand.slogan} theme="ulv">
@@ -33,16 +41,20 @@ export const prerender = true;
     </ul>
 
     <section aria-labelledby="menu">
-      <SectionTitle id="menu" title="Thực đơn" lead={menu.sample ? 'Món và giá mẫu' : undefined} />
+      <SectionTitle id="menu" title="Thực đơn" lead={sampleMenu ? 'Món và giá mẫu' : undefined} />
       <div class="grid gap-4 md:grid-cols-2">
-        {menu.groups.map((group) => (
+        {groups.map((group) => (
           <div class="card reveal">
             <h3 class="border-accent border-b pb-2 text-xl font-semibold">{group.name}</h3>
             <ul>
               {group.items.map((item) => (
                 <li class="border-line flex gap-3 border-b py-3 last:border-0">
                   {item.image && (
-                    <SafeImage id={item.image} class="h-16 w-16 shrink-0 rounded object-cover" />
+                    <SafeImage
+                      id={item.image}
+                      alt={item.name}
+                      class="h-16 w-16 shrink-0 rounded object-cover"
+                    />
                   )}
                   <div class="min-w-0 flex-1">
                     <p class="flex justify-between gap-2 font-semibold">
@@ -60,17 +72,24 @@ export const prerender = true;
           </div>
         ))}
       </div>
+      {groups.length === 0 && <p class="text-center">Thực đơn đang được cập nhật.</p>}
     </section>
 
     <section aria-labelledby="hours" class="card mx-auto max-w-2xl">
       <h2 id="hours" class="text-2xl font-semibold">
-        Giờ mở cửa {brand.sample && '(mẫu)'}
+        Giờ mở cửa {brand.hoursAreSample && '(mẫu)'}
       </h2>
+      <p class:list={['badge mt-2', !today.isOpen && 'badge-accent']}>
+        {today.isOpen ? 'Đang mở cửa' : 'Đã đóng cửa'}
+        {today.row && ` · hôm nay ${today.row.open} – ${today.row.close}`}
+      </p>
       <ul class="mt-3">
         {brand.openingHours.map((row) => (
           <li class="border-line flex flex-wrap justify-between gap-2 border-b py-2">
             <span>{row.days}</span>
-            <strong>{row.hours}</strong>
+            <strong>
+              {row.open} – {row.close}
+            </strong>
           </li>
         ))}
       </ul>

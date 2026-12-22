@@ -1,21 +1,29 @@
 ---
 import { imageSources } from '@/lib/content/media';
 import { mediaById } from '@/lib/content/data';
+import { env } from '@/lib/env';
 
 interface Props {
+  /** A bundled media id, or "u:<name>" for an uploaded file. */
   id: string;
+  alt?: string;
   class?: string;
   eager?: boolean;
 }
 
-const { id, class: className, eager = false } = Astro.props;
-const entry = mediaById(id);
-const [src, ...fallbacks] = imageSources(entry);
+const { id, alt, class: className, eager = false } = Astro.props;
+const uploaded = id.startsWith('u:') ? `/uploads/${id.slice(2)}` : null;
+const entry = uploaded ? undefined : mediaById(id);
+const [src, ...fallbacks] = uploaded
+  ? [uploaded, '/media/fallback/lotus.svg']
+  : entry
+    ? imageSources(entry, !env.noindex)
+    : ['/media/fallback/lotus.svg'];
 ---
 
 <img
   src={src}
-  alt={entry.alt}
+  alt={alt ?? entry?.alt ?? ''}
   width="960"
   height="640"
   loading={eager ? 'eager' : 'lazy'}

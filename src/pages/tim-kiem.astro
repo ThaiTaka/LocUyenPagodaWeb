@@ -1,0 +1,39 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CATEGORIES, postHref, type CategoryId } from '@/lib/categories';
+import { getDb } from '@/lib/db';
+import { search } from '@/lib/services/posts';
+
+const query = (Astro.url.searchParams.get('q') ?? '').slice(0, 100);
+const results = search(getDb(), query);
+---
+
+<BaseLayout title="Tìm kiếm">
+  <PageHeader title="Tìm kiếm" />
+  <div class="wrap max-w-3xl">
+    <form class="flex items-end gap-2" role="search">
+      <label class="flex-1">
+        Từ khóa
+        <input class="field" type="search" name="q" value={query} maxlength="100" required />
+      </label>
+      <button class="btn">Tìm</button>
+    </form>
+    {query && (
+      <p class="mt-4" role="status">
+        {results.length} kết quả cho “{query}”.
+      </p>
+    )}
+    <ul class="divide-line divide-y">
+      {results.map((post) => (
+        <li class="py-3">
+          <a href={postHref(post)} class="font-semibold">
+            {post.title}
+          </a>
+          <p class="text-muted text-sm">{CATEGORIES[post.category as CategoryId].label}</p>
+          <p>{post.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

@@ -1,0 +1,77 @@
+---
+import { media } from '@/lib/content/data';
+import type { MenuItem } from '@/lib/services/menu';
+
+interface Props {
+  item?: MenuItem;
+}
+
+const { item } = Astro.props;
+---
+
+<div class="grid gap-2 sm:grid-cols-2">
+  <label>
+    Nhóm món
+    <input class="field" name="groupName" maxlength="60" required value={item?.groupName} />
+  </label>
+  <label>
+    Tên món
+    <input class="field" name="name" maxlength="100" required value={item?.name} />
+  </label>
+  <label>
+    Giá (đồng)
+    <input
+      class="field"
+      name="price"
+      type="number"
+      min="1000"
+      step="1000"
+      required
+      value={item?.price}
+    />
+  </label>
+  <label>
+    Thứ tự
+    <input
+      class="field"
+      name="sortOrder"
+      type="number"
+      min="0"
+      max="1000"
+      value={item?.sortOrder ?? 0}
+    />
+  </label>
+  <label class="sm:col-span-2">
+    Mô tả
+    <input class="field" name="description" maxlength="200" value={item?.description} />
+  </label>
+  <label>
+    Ảnh có sẵn
+    <select class="field" name="image">
+      <option value="">Không dùng ảnh</option>
+      {item?.image?.startsWith('u:') && (
+        <option value={item.image} selected>
+          Ảnh đã tải lên
+        </option>
+      )}
+      {media.map((entry) => (
+        <option value={entry.id} selected={entry.id === item?.image}>
+          {entry.alt}
+        </option>
+      ))}
+    </select>
+  </label>
+  <label>
+    Hoặc tải ảnh mới
+    <input
+      class="field"
+      type="file"
+      name="upload"
+      accept="image/jpeg,image/png,image/webp"
+      data-compress
+    />
+  </label>
+  <label class="flex items-center gap-2">
+    <input type="checkbox" name="available" checked={item?.available ?? true} /> Còn món
+  </label>
+</div>

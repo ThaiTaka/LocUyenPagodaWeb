@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
+import { env } from '@/lib/env';
 
-export const prerender = true;
-
-export const GET: APIRoute = () => {
-  const blocked = process.env.SITE_NOINDEX !== 'false';
-  return new Response(`User-agent: *\n${blocked ? 'Disallow: /' : 'Allow: /'}\n`);
-};
+export const GET: APIRoute = () =>
+  new Response(
+    env.noindex
+      ? 'User-agent: *\nDisallow: /\n'
+      : `User-agent: *\nAllow: /\nDisallow: /quan-tri\nSitemap: ${env.siteUrl}/sitemap.xml\n`,
+  );

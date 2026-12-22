@@ -8,4 +8,6 @@
 - `fallback/` — hand-drawn SVG.
 
 Load order in the browser: local copy (if present at build time) → remote URL → SVG fallback.
+Every temple and dish photo carries `requires_license_review: true`. With `SITE_NOINDEX=false` the unlicensed
+`*-ref` photos are replaced by the SVG fallback. Downloads are converted to WebP (max 1600px).
 Get written permission or the temple's own photos before removing `noindex`.

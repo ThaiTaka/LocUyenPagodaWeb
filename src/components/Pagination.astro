@@ -1,0 +1,32 @@
+---
+interface Props {
+  page: number;
+  pages: number;
+}
+
+const { page, pages } = Astro.props;
+const href = (n: number) => {
+  const params = new URLSearchParams(Astro.url.search);
+  params.delete('ok');
+  params.set('trang', String(n));
+  return `${Astro.url.pathname}?${params}`;
+};
+---
+
+{pages > 1 && (
+  <nav class="mt-6 flex items-center justify-center gap-3" aria-label="Phân trang">
+    {page > 1 && (
+      <a class="btn-ghost" href={href(page - 1)}>
+        ← Trước
+      </a>
+    )}
+    <span>
+      Trang {page}/{pages}
+    </span>
+    {page < pages && (
+      <a class="btn-ghost" href={href(page + 1)}>
+        Sau →
+      </a>
+    )}
+  </nav>
+)}

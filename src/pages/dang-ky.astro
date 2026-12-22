@@ -1,14 +1,69 @@
 ---
-import AuthPanel from '@/components/islands/AuthPanel';
+import Csrf from '@/components/Csrf.astro';
+import Messages from '@/components/Messages.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDb } from '@/lib/db';
+import { register } from '@/lib/services/users';
+import { handleForm } from '@/lib/web/form';
+import { DomainError } from '@/lib/services/errors';
+import { startSession } from '@/lib/web/session';
 
-export const prerender = true;
+const form = await handleForm(Astro, async (values) => {
+  if (values.consent !== 'on') {
+    throw new DomainError('Vui lòng đồng ý với chính sách dữ liệu cá nhân.');
+  }
+  const { token } = await register(getDb(), values, Astro.locals.ip);
+  startSession(Astro.cookies, token);
+  return Astro.redirect('/dien-dan', 303);
+});
+if (form instanceof Response) return form;
+if (Astro.locals.actor) return Astro.redirect('/tai-khoan');
 ---
 
-<BaseLayout title="Đăng ký (thử)">
-  <PageHeader title="Đăng ký (thử)" />
-  <div class="wrap max-w-xl">
-    <AuthPanel client:load mode="register" />
+<BaseLayout title="Đăng ký">
+  <PageHeader title="Đăng ký Phật tử thành viên" />
+  <div class="wrap max-w-md">
+    <Messages error={form.error} />
+    <form method="post" class="card space-y-3">
+      <Csrf />
+      <label class="block">
+        Tên hiển thị
+        <input class="field" name="name" maxlength="60" required value={form.values.name} />
+      </label>
+      <label class="block">
+        Email
+        <input
+          class="field"
+          name="email"
+          type="email"
+          autocomplete="username"
+          required
+          value={form.values.email}
+        />
+      </label>
+      <label class="block">
+        Mật khẩu (ít nhất 8 ký tự)
+        <input
+          class="field"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          minlength="8"
+          maxlength="128"
+          required
+        />
+      </label>
+      <label class="flex gap-2">
+        <input type="checkbox" name="consent" required />
+        <span>
+          Tôi đồng ý với <a href="/thong-tin#du-lieu-ca-nhan">chính sách dữ liệu cá nhân</a>.
+        </span>
+      </label>
+      <button class="btn">Tạo tài khoản</button>
+      <p>
+        Đã có tài khoản? <a href="/dang-nhap">Đăng nhập</a>
+      </p>
+    </form>
   </div>
 </BaseLayout>

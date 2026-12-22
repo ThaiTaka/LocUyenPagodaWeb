@@ -5,6 +5,7 @@ summary: "Tụng kinh, thiền tọa, pháp đàm trong một ngày Chủ Nhật
 sample: true
 status: "open"
 registration: true
+capacity: 40
 startDate: "2027-01-10"
 endDate: "2027-01-10"
 location: "Chánh điện"

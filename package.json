@@ -1,18 +1,18 @@
 {
   "name": "locuyen-pagoda-web",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Website Chùa Lộc Uyển (Đà Lạt) + Uyển Lạc Viên — MVP/test build",
+  "description": "Website Chùa Lộc Uyển (Đà Lạt) + Uyển Lạc Viên",
   "packageManager": "pnpm@12.30.1",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "start": "node ./dist/server/entry.mjs",
+    "preview": "node --env-file-if-exists=.env ./dist/server/entry.mjs",
+    "start": "node --env-file-if-exists=.env ./dist/server/entry.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -20,28 +20,43 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "media:fetch": "node scripts/fetch-media.mjs"
+    "media:fetch": "node scripts/fetch-media.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "db:seed": "node scripts/db-seed.mjs",
+    "seed:admin": "node scripts/seed-admin.mjs",
+    "db:backup": "node scripts/db-backup.mjs",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^9.5.5",
     "@astrojs/preact": "^4.1.3",
     "@fontsource/be-vietnam-pro": "^5.3.1",
     "@fontsource/lora": "^5.3.1",
+    "@node-rs/argon2": "^2.2.2",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^5.18.2",
+    "better-sqlite3": "^13.2.0",
+    "drizzle-orm": "^0.45.4",
+    "markdown-it": "^15.1.1",
+    "nodemailer": "^10.6.8",
     "preact": "^10.29.8",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.15.0",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.34.5",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"

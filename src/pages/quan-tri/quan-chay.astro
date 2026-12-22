@@ -1,0 +1,131 @@
+---
+import Csrf from '@/components/Csrf.astro';
+import MenuItemFields from '@/components/MenuItemFields.astro';
+import Messages from '@/components/Messages.astro';
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import { getDb } from '@/lib/db';
+import { deleteMenuItem, listMenu, saveMenuItem, setAvailability } from '@/lib/services/menu';
+import { getBrand, OPENING_ROWS, saveHours } from '@/lib/services/settings';
+import { saveUpload } from '@/lib/services/uploads';
+import { done, handleForm } from '@/lib/web/form';
+
+const db = getDb();
+const actor = Astro.locals.actor;
+const form = await handleForm(Astro, async (values, data) => {
+  const id = Number(values.id);
+  switch (values.action) {
+    case 'hours':
+      saveHours(db, actor, values);
+      break;
+    case 'toggle':
+      setAvailability(db, actor, id, values.available === 'true');
+      break;
+    case 'delete':
+      deleteMenuItem(db, actor, id);
+      break;
+    case 'item': {
+      const file = data.get('upload');
+      if (file instanceof File && file.size > 0) values.image = await saveUpload(db, actor, file);
+      saveMenuItem(db, actor, values.id ? id : null, values);
+      break;
+    }
+    default:
+      return new Response(null, { status: 400 });
+  }
+  return done(Astro, '/quan-tri/quan-chay', values.action === 'delete' ? 'deleted' : 'saved');
+});
+if (form instanceof Response) return form;
+
+const groups = listMenu(db);
+const hours = getBrand(db).openingHours;
+---
+
+<AdminLayout title="Quán chay Uyển Lạc Viên">
+  <div class="mx-auto max-w-3xl space-y-6">
+    <Messages error={form.error} notice={form.notice} />
+
+    <form method="post" class="card space-y-3">
+      <h2 class="text-xl font-semibold">Giờ mở cửa</h2>
+      <Csrf />
+      {OPENING_ROWS.map(({ when, days }) => {
+        const row = hours.find((item) => item.when === when);
+        return (
+          <fieldset class="flex flex-wrap items-center gap-2">
+            <legend class="font-semibold">{days}</legend>
+            <label>
+              Mở{' '}
+              <input class="field" type="time" name={`${when}-open`} required value={row?.open} />
+            </label>
+            <label>
+              Đóng{' '}
+              <input class="field" type="time" name={`${when}-close`} required value={row?.close} />
+            </label>
+          </fieldset>
+        );
+      })}
+      <button class="btn" name="action" value="hours">
+        Lưu giờ
+      </button>
+    </form>
+
+    <details class="card">
+      <summary class="font-semibold">Thêm món mới</summary>
+      <form method="post" enctype="multipart/form-data" class="mt-3 space-y-3">
+        <Csrf />
+        <MenuItemFields />
+        <button class="btn" name="action" value="item">
+          Thêm món
+        </button>
+      </form>
+    </details>
+
+    {groups.map((group) => (
+      <section class="card">
+        <h2 class="text-xl font-semibold">{group.name}</h2>
+        <ul class="divide-line divide-y">
+          {group.items.map((item) => (
+            <li class="py-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  <strong>{item.name}</strong> · {item.price.toLocaleString('vi-VN')}đ
+                </span>
+                <form method="post">
+                  <Csrf />
+                  <input type="hidden" name="id" value={item.id} />
+                  <input type="hidden" name="available" value={String(!item.available)} />
+                  <button class={item.available ? 'btn-ghost' : 'btn'} name="action" value="toggle">
+                    {item.available ? 'Đánh dấu hết' : 'Đang hết — mở bán lại'}
+                  </button>
+                </form>
+              </div>
+              <details class="mt-2">
+                <summary>Sửa món</summary>
+                <form method="post" enctype="multipart/form-data" class="mt-2 space-y-3">
+                  <Csrf />
+                  <input type="hidden" name="id" value={item.id} />
+                  <MenuItemFields item={item} />
+                  <button class="btn" name="action" value="item">
+                    Lưu món
+                  </button>
+                </form>
+                <form method="post" class="mt-2">
+                  <Csrf />
+                  <input type="hidden" name="id" value={item.id} />
+                  <label class="mr-2">
+                    <input type="checkbox" required /> Tôi chắc chắn
+                  </label>
+                  <button class="btn-ghost" name="action" value="delete">
+                    Xóa món
+                  </button>
+                </form>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <script>
+    import '../../scripts/compress-upload';
+  </script>
+</AdminLayout>

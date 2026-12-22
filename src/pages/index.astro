@@ -5,28 +5,36 @@ import PostCard from '@/components/PostCard.astro';
 import SafeImage from '@/components/SafeImage.astro';
 import SectionTitle from '@/components/SectionTitle.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { brand, lunarEvents, menu, site } from '@/lib/content/data';
-import { categoryOf, getPosts, postHref } from '@/lib/content/posts';
+import { CATEGORIES, postHref, type CategoryId } from '@/lib/categories';
+import { getDb } from '@/lib/db';
 import { upcomingEvents } from '@/lib/lunar';
-import { CATEGORIES, formatDate, MAIN_NAV } from '@/lib/routes';
+import { MAIN_NAV } from '@/lib/routes';
+import { listMenu } from '@/lib/services/menu';
+import { allPublished, latestPublished, listPublished } from '@/lib/services/posts';
+import { getBrand, getSite } from '@/lib/services/settings';
+import { formatDate, todayInVietnam } from '@/lib/time';
 
-export const prerender = true;
-
-const posts = await getPosts();
-const sermons = posts.filter((post) => categoryOf(post) === 'giang-phap').slice(0, 3);
+const db = getDb();
+const site = getSite(db);
+const brand = getBrand(db);
+const sermons = latestPublished(db, ['giang-phap'], 3);
 // Pinned notices first, then newest.
-const notices = posts
-  .filter((post) => categoryOf(post) === 'thong-bao')
-  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned))
-  .slice(0, 5);
-const latest = posts.filter((post) => categoryOf(post) !== 'thong-bao').slice(0, 5);
+const notices = listPublished(db, 'thong-bao', { size: 5 }).rows;
+const latest = latestPublished(db, ['tin-tuc', 'giang-phap', 'khoa-tu', 'tu-thien'], 5);
 const columns = [
   { id: 'latest', title: 'Nội dung mới nhất', items: latest },
   { id: 'notices', title: 'Thông báo mới nhất', items: notices },
 ];
-// The page is static, so extra entries are rendered and past ones are hidden in the browser.
-const events = upcomingEvents(lunarEvents, new Date().toISOString().slice(0, 10), 12);
-const dishes = menu.groups[0]!.items.filter((dish) => dish.available).slice(0, 3);
+const events = upcomingEvents(
+  allPublished(db, 'ram-le').map((post) => ({
+    name: post.title,
+    lunarDay: post.lunarDay!,
+    lunarMonth: post.lunarMonth!,
+  })),
+  todayInVietnam(),
+  3,
+);
+const dishes = (listMenu(db)[0]?.items ?? []).filter((dish) => dish.available).slice(0, 3);
 ---
 
 <BaseLayout>
@@ -70,7 +78,7 @@ const dishes = menu.groups[0]!.items.filter((dish) => dish.available).slice(0, 3
 
   <section class="wrap py-12 text-center" aria-labelledby="greeting">
     <SectionTitle id="greeting" title="Lời chào" />
-    <p class="reveal mx-auto max-w-3xl font-serif text-lg">{site.greeting}</p>
+    <p class="reveal mx-auto max-w-3xl font-serif text-lg whitespace-pre-line">{site.greeting}</p>
     <p class="text-muted mt-3">{site.responsible}</p>
   </section>
 
@@ -115,7 +123,9 @@ const dishes = menu.groups[0]!.items.filter((dish) => dish.available).slice(0, 3
             </li>
           ))}
         </ul>
-        <p class="text-muted mt-2 text-sm">Thực đơn và giá là dữ liệu mẫu.</p>
+        {dishes.some((dish) => dish.sample) && (
+          <p class="text-muted mt-2 text-sm">Thực đơn và giá là dữ liệu mẫu.</p>
+        )}
         <a class="btn mt-4" href="/quan-chay">
           Ghé quán chay
         </a>
@@ -125,9 +135,9 @@ const dishes = menu.groups[0]!.items.filter((dish) => dish.available).slice(0, 3
 
   <section class="wrap py-12" aria-labelledby="events">
     <SectionTitle id="events" title="Rằm lễ sắp tới" />
-    <ul class="grid gap-3 text-center md:grid-cols-3" data-upcoming="3">
+    <ul class="grid gap-3 text-center md:grid-cols-3">
       {events.map((event) => (
-        <li class="card" data-date={event.date}>
+        <li class="card">
           <p class="text-accent-strong font-serif text-2xl">{formatDate(event.date)}</p>
           <p class="font-semibold">{event.name}</p>
           <p class="text-muted text-sm">
@@ -173,11 +183,11 @@ const dishes = menu.groups[0]!.items.filter((dish) => dish.available).slice(0, 3
             {column.items.map((post) => (
               <li class="py-3">
                 <a href={postHref(post)} class="font-semibold">
-                  {post.data.title}
+                  {post.title}
                 </a>
                 <p class="text-muted text-sm">
-                  {CATEGORIES[categoryOf(post)].label} · {formatDate(post.data.date)}
-                  {post.data.pinned && <span class="badge badge-accent ml-1">Ghim</span>}
+                  {CATEGORIES[post.category as CategoryId].label} · {formatDate(post.date)}
+                  {post.pinned && <span class="badge badge-accent ml-1">Ghim</span>}
                 </p>
               </li>
             ))}
@@ -205,8 +215,6 @@ const dishes = menu.groups[0]!.items.filter((dish) => dish.available).slice(0, 3
   </section>
 
   <script>
-    import '../scripts/upcoming';
-
     const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
     tabs.forEach((tab) =>
       tab.addEventListener('click', () => {

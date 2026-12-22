@@ -1,0 +1,94 @@
+---
+import Csrf from '@/components/Csrf.astro';
+import Messages from '@/components/Messages.astro';
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import { getDb } from '@/lib/db';
+import { getBrand, getSite, saveBrand, saveSite } from '@/lib/services/settings';
+import { saveUpload } from '@/lib/services/uploads';
+import { done, handleForm } from '@/lib/web/form';
+
+const db = getDb();
+const actor = Astro.locals.actor;
+const form = await handleForm(Astro, async (values, data) => {
+  if (values.action === 'brand') saveBrand(db, actor, values);
+  else {
+    const file = data.get('logo');
+    let logo: string | undefined;
+    if (file instanceof File && file.size > 0) logo = await saveUpload(db, actor, file);
+    else if (values.removeLogo === 'on') logo = '';
+    saveSite(db, actor, values, logo);
+  }
+  return done(Astro, '/quan-tri/cau-hinh', 'saved');
+});
+if (form instanceof Response) return form;
+const site = getSite(db);
+const brand = getBrand(db);
+const siteFields = [
+  ['name', 'Tên chùa'],
+  ['tagline', 'Khẩu hiệu'],
+  ['responsible', 'Người chịu trách nhiệm nội dung'],
+  ['address', 'Địa chỉ'],
+  ['phone', 'Số điện thoại'],
+  ['email', 'Email'],
+] as const;
+const brandFields = [
+  ['name', 'Tên quán'],
+  ['subtitle', 'Phụ đề'],
+  ['slogan', 'Khẩu hiệu'],
+] as const;
+---
+
+<AdminLayout title="Cấu hình">
+  <div class="mx-auto max-w-2xl space-y-6">
+    <Messages error={form.error} notice={form.notice} />
+    <form method="post" enctype="multipart/form-data" class="card space-y-3">
+      <h2 class="text-xl font-semibold">Thông tin chùa và logo</h2>
+      <Csrf />
+      {siteFields.map(([name, label]) => (
+        <label class="block">
+          {label}
+          <input class="field" name={name} required value={site[name]} />
+        </label>
+      ))}
+      <label class="block">
+        Lời chào
+        <textarea class="field" name="greeting" rows="4" required set:text={site.greeting} />
+      </label>
+      {site.logo && <img src={`/uploads/${site.logo.slice(2)}`} alt="Logo hiện tại" class="h-16" />}
+      <label class="block">
+        Logo mới (PNG, JPG, WebP, tối đa 2MB)
+        <input class="field" type="file" name="logo" accept="image/jpeg,image/png,image/webp" />
+      </label>
+      {site.logo && (
+        <label class="block">
+          <input type="checkbox" name="removeLogo" /> Dùng lại logo mặc định
+        </label>
+      )}
+      <button class="btn" name="action" value="site">
+        Lưu thông tin chùa
+      </button>
+    </form>
+
+    <form method="post" class="card space-y-3">
+      <h2 class="text-xl font-semibold">Thương hiệu quán chay</h2>
+      <Csrf />
+      {brandFields.map(([name, label]) => (
+        <label class="block">
+          {label}
+          <input class="field" name={name} required value={brand[name]} />
+        </label>
+      ))}
+      <label class="block">
+        Mô tả
+        <textarea class="field" name="description" rows="3" required set:text={brand.description} />
+      </label>
+      <label class="block">
+        Không gian
+        <textarea class="field" name="space" rows="3" required set:text={brand.space} />
+      </label>
+      <button class="btn" name="action" value="brand">
+        Lưu thương hiệu
+      </button>
+    </form>
+  </div>
+</AdminLayout>

@@ -31,7 +31,8 @@ export default defineConfig({
     port: Number(process.env.PORT ?? 4321),
   },
   security: {
-    // Rejects cross-origin form POSTs; CSRF tokens (phase P04) are layered on top.
-    checkOrigin: true,
+    // Behind a TLS proxy Astro sees http:// and would reject every form. src/middleware.ts checks
+    // the Origin header against SITE_URL and requires a CSRF token instead.
+    checkOrigin: false,
   },
 });
