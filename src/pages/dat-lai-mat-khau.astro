@@ -1,7 +1,8 @@
 ---
 import Csrf from '@/components/Csrf.astro';
 import Messages from '@/components/Messages.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import AuthInput from '@/components/AuthInput.astro';
+import AuthShell from '@/components/AuthShell.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getDb } from '@/lib/db';
 import { resetPassword } from '@/lib/services/users';
@@ -20,25 +21,22 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
 ---
 
 <BaseLayout title="Đặt lại mật khẩu">
-  <PageHeader title="Đặt lại mật khẩu" />
-  <div class="wrap max-w-md">
+  <AuthShell title="Đặt lại mật khẩu" lead="Chọn mật khẩu mới cho tài khoản của bạn.">
     <Messages error={form.error} />
-    <form method="post" class="card space-y-3">
+    <form method="post" class="space-y-4">
       <Csrf />
       <input type="hidden" name="token" value={token} />
-      <label class="block">
-        Mật khẩu mới (ít nhất 8 ký tự)
-        <input
-          class="field"
-          name="password"
-          type="password"
-          autocomplete="new-password"
-          minlength="8"
-          maxlength="128"
-          required
-        />
-      </label>
-      <button class="btn">Đặt mật khẩu</button>
+      <AuthInput
+        label="Mật khẩu mới (ít nhất 8 ký tự)"
+        icon="lock"
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        minlength="8"
+        maxlength="128"
+        required
+      />
+      <button class="btn w-full">Đặt mật khẩu</button>
     </form>
-  </div>
+  </AuthShell>
 </BaseLayout>

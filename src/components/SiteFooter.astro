@@ -1,0 +1,72 @@
+---
+import { FOOTER_NAV } from '@/lib/routes';
+import Icon from './Icon.astro';
+import Scenery from './Scenery.astro';
+
+interface Props {
+  name: string;
+  address: string;
+  responsible: string;
+  phone: string;
+  email: string;
+}
+
+const { name, address, responsible, phone, email } = Astro.props;
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+---
+
+<footer class="site-footer">
+  <Scenery class="absolute inset-x-0 bottom-0 h-[22rem] w-full" />
+  <div class="wrap relative pt-14 pb-72">
+    <p class="reveal text-accent-strong text-center font-serif text-lg italic">
+      Nguyện đem công đức này, hướng về khắp tất cả.
+    </p>
+    <div class="glass reveal mt-6 grid gap-8 p-6 md:grid-cols-[1.4fr_1fr_1.2fr] md:p-8">
+      <div class="space-y-2">
+        <p class="text-heading font-serif text-xl font-semibold">{name}</p>
+        <p class="flex gap-2">
+          <Icon name="pin" class="text-accent-strong mt-1 h-5 w-5" />
+          <span>{address}</span>
+        </p>
+        <p class="text-muted text-sm">Chịu trách nhiệm nội dung: {responsible}</p>
+      </div>
+      <ul class="grid grid-cols-2 content-start gap-x-4 md:grid-cols-1">
+        {FOOTER_NAV.map((item) => (
+          <li>
+            <a href={item.href} class="footer-link">
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/thong-tin#du-lieu-ca-nhan" class="footer-link">
+            Dữ liệu cá nhân
+          </a>
+        </li>
+      </ul>
+      <div class="space-y-3">
+        <a class="contact-line" href={`tel:${phone}`}>
+          <span class="icon-btn">
+            <Icon name="phone" />
+          </span>
+          {phone}
+        </a>
+        <a class="contact-line" href={`mailto:${email}`}>
+          <span class="icon-btn">
+            <Icon name="mail" />
+          </span>
+          <span class="break-all">{email}</span>
+        </a>
+        <a class="contact-line" href={mapUrl} rel="noopener" target="_blank">
+          <span class="icon-btn">
+            <Icon name="pin" />
+          </span>
+          Xem trên Google Maps
+        </a>
+        <a class="footer-link" href="/thong-tin#nguon-anh">
+          Nguồn ảnh
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,79 @@
+---
+// Hand-drawn Đà Lạt landscape: moon, misty ridges, pines, a pagoda and a lotus pond.
+// Decorative only; colours come from the theme tokens.
+interface Props {
+  class?: string;
+  /** How to fit the box: keep the bottom edge (footer) or the middle (portrait panel). */
+  fit?: string;
+}
+
+const { class: className, fit = 'xMidYMax slice' } = Astro.props;
+const pines = [30, 75, 112, 190, 232, 900, 948, 1010, 1100, 1148, 1180].map((x, i) => ({
+  x,
+  y: 318 - (i % 3) * 8,
+  scale: 0.7 + (i % 4) * 0.16,
+}));
+---
+
+<svg
+  class:list={['scenery', className]}
+  viewBox="0 0 1200 360"
+  preserveAspectRatio={fit}
+  aria-hidden="true"
+  focusable="false"
+>
+  <g class="scenery-moon">
+    <circle cx="820" cy="80" r="62" fill="var(--amber-500)" opacity="0.16"></circle>
+    <circle cx="820" cy="80" r="36" fill="var(--amber-500)" opacity="0.55"></circle>
+  </g>
+  <path
+    fill="var(--primary)"
+    opacity="0.13"
+    d="M0 220 130 130l120 70 170-120 160 130 140-80 160 90 150-110 170 100v150H0Z"
+  ></path>
+  <path
+    class="scenery-mist"
+    fill="var(--surface)"
+    opacity="0.75"
+    d="M-100 215c150-35 260 20 420-5s250-30 400 0 280-20 480 5v35c-200-20-330 25-480 0s-250 5-400 5-270-25-420 0Z"
+  ></path>
+  <path
+    fill="var(--primary)"
+    opacity="0.24"
+    d="M0 270q140-70 300-25t270-20q110 45 250 5t380 10v120H0Z"
+  ></path>
+  <g fill="var(--heading)" opacity="0.62">
+    <!-- Three-tiered pagoda -->
+    <g transform="translate(600 118)">
+      <path d="M0 0l4 22h-8Z"></path>
+      <path d="M-34 44Q-12 40 0 20q12 20 34 24-12 4-20 4h-28q-8 0-20-4Z"></path>
+      <path d="M-18 48h36v26h-36Z"></path>
+      <path d="M-58 92q34-6 40-22h36q6 16 40 22-14 6-28 5h-60q-14 1-28-5Z"></path>
+      <path d="M-30 97h60v30h-60Z"></path>
+      <path d="M-86 150q44-6 52-25h68q8 19 52 25-16 8-34 7h-104q-18 1-34-7Z"></path>
+      <path d="M-52 157h104v50H-52Z"></path>
+      <path d="M-12 207v-28a12 12 0 0 1 24 0v28Z" fill="var(--amber-500)"></path>
+      <path d="M-70 207H70l8 12H-78Z"></path>
+    </g>
+    {pines.map(({ x, y, scale }) => (
+      <path
+        transform={`translate(${x} ${y}) scale(${scale})`}
+        d="M0-96 18-62H8l20 32H16l24 34H4v18h-8V4h-36l24-34h-12l20-32H-18Z"
+      />
+    ))}
+  </g>
+  <path fill="var(--primary)" opacity="0.4" d="M0 322q220-28 470-6t400-4 330 4v44H0Z"></path>
+  <g>
+    {[330, 395, 780, 850].map((x, i) => (
+      <g transform={`translate(${x} ${332 + (i % 2) * 10})`}>
+        <ellipse rx="34" ry="8" fill="var(--primary)" opacity="0.55" />
+        {i % 2 === 0 && (
+          <path
+            fill="#e8a7b4"
+            d="M0-30c8 8 8 17 0 26-8-9-8-18 0-26ZM-17-20C-7-18-2-12 0-4c-10 0-17-6-17-16Zm34 0C17-10 10-4 0-4c2-8 7-14 17-16Z"
+          />
+        )}
+      </g>
+    ))}
+  </g>
+</svg>

@@ -1,11 +1,11 @@
 ---
 import '../styles/global.css';
 import AmbientPlayer from '@/components/islands/AmbientPlayer';
-import Csrf from '@/components/Csrf.astro';
+import SearchDialog from '@/components/SearchDialog.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
 import { getDb } from '@/lib/db';
 import { env } from '@/lib/env';
-import { can } from '@/lib/rbac/permissions';
-import { FOOTER_NAV, MAIN_NAV } from '@/lib/routes';
 import { getSite } from '@/lib/services/settings';
 
 interface Props {
@@ -16,14 +16,9 @@ interface Props {
 
 const site = getSite(getDb());
 const { title, description = `${site.name} — ${site.tagline}`, theme = 'chua' } = Astro.props;
-const actor = Astro.locals.actor;
 const logo = site.logo ? `/uploads/${site.logo.slice(2)}` : '/favicon.svg';
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.city}`;
 const noindex = env.noindex;
-const path = Astro.url.pathname;
-const current = (href: string) =>
-  path === href || path.startsWith(`${href}/`) ? 'page' : undefined;
-const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
 ---
 
 <!doctype html>
@@ -59,130 +54,26 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
     <a href="#main" class="btn sr-only focus:not-sr-only">
       Bỏ qua đến nội dung
     </a>
+    <div class="scroll-progress" aria-hidden="true"></div>
     {noindex && (
-      <p class="bg-footer text-on-footer px-4 py-1 text-center text-sm">
+      <p class="bg-cream text-accent-strong px-4 py-1 text-center text-sm">
         Bản thử nghiệm — bài viết, lịch và số liệu là dữ liệu mẫu.
       </p>
     )}
-    <header class="border-line border-t-accent bg-surface border-t-4 border-b">
-      <div class="wrap flex flex-wrap items-center justify-between gap-x-4 py-3">
-        <a href="/" class="text-heading flex items-center gap-3 no-underline">
-          <img src={logo} alt="" width="40" height="40" class="h-10 w-10 object-contain" />
-          <span>
-            <span class="block font-serif text-xl leading-tight font-semibold">{site.name}</span>
-            <span class="text-muted block text-xs tracking-widest uppercase">{site.city}</span>
-          </span>
-        </a>
-        <button
-          type="button"
-          class="btn-ghost hidden [.js_&]:inline-flex lg:hidden!"
-          aria-expanded="false"
-          aria-controls="main-nav"
-          data-menu-button
-        >
-          ☰ Menu
-        </button>
-        <nav
-          id="main-nav"
-          aria-label="Menu chính"
-          class="w-full lg:block! lg:w-auto [.js_&]:hidden [.js_&.open]:block"
-        >
-          <ul class="flex flex-col gap-1 py-2 lg:flex-row lg:py-0">
-            {MAIN_NAV.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  aria-current={current(item.href)}
-                  class="aria-[current=page]:bg-mint block rounded-md px-3 py-2"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </header>
-
-    <div class="wrap flex flex-wrap items-center justify-end gap-x-4 gap-y-1 py-1 text-sm">
-      <a href="/tim-kiem">Tìm kiếm</a>
-      {actor ? (
-        <>
-          <a href="/tai-khoan">{actor.name}</a>
-          {can(actor.role, 'post.draft') && <a href="/quan-tri">Quản trị</a>}
-          <form method="post" action="/dang-xuat">
-            <Csrf />
-            <button class="cursor-pointer underline">Đăng xuất</button>
-          </form>
-        </>
-      ) : (
-        <>
-          <a href="/dang-nhap">Đăng nhập</a>
-          <a href="/dang-ky">Đăng ký</a>
-        </>
-      )}
-    </div>
+    <SiteHeader name={site.name} city={site.city} logo={logo} />
 
     <main id="main" class="flex-1">
       <slot />
     </main>
 
-    <footer class="bg-footer text-on-footer mt-12 pt-8 pb-28">
-      <div class="wrap grid gap-6 md:grid-cols-3">
-        <div>
-          <p class="font-serif text-lg">{site.name}</p>
-          <p>{site.address}</p>
-          <p>Chịu trách nhiệm nội dung: {site.responsible}</p>
-        </div>
-        <ul>
-          {FOOTER_NAV.map((item) => (
-            <li>
-              <a href={item.href} class="text-on-footer inline-block py-1">
-                {item.label}
-              </a>
-            </li>
-          ))}
-          <li>
-            <a href="/thong-tin#du-lieu-ca-nhan" class="text-on-footer inline-block py-1">
-              Dữ liệu cá nhân
-            </a>
-          </li>
-        </ul>
-        <div>
-          <p>
-            <a class="text-on-footer" href={`tel:${site.phone}`}>
-              {site.phone}
-            </a>
-          </p>
-          <p>
-            <a class="text-on-footer" href={`mailto:${site.email}`}>
-              {site.email}
-            </a>
-          </p>
-          <p>
-            <a class="text-on-footer" href={mapUrl} rel="noopener" target="_blank">
-              Xem trên Google Maps
-            </a>
-          </p>
-          <p>
-            <a class="text-on-footer" href="/thong-tin#nguon-anh">
-              Nguồn ảnh
-            </a>
-          </p>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter {...site} />
+    <SearchDialog />
 
     <AmbientPlayer client:idle tracks={site.audio.tracks} />
 
     <script>
       import '../scripts/motion';
-
-      const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
-      button?.addEventListener('click', () => {
-        const open = document.getElementById('main-nav')!.classList.toggle('open');
-        button.setAttribute('aria-expanded', String(open));
-      });
+      import '../scripts/ui';
     </script>
   </body>
 </html>

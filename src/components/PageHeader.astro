@@ -9,8 +9,8 @@ interface Props {
 const { title, lead } = Astro.props;
 ---
 
-<header class="from-sky-soft to-page bg-linear-to-b py-10 text-center">
-  <div class="wrap">
+<header class="page-head from-sky-soft to-page bg-linear-to-b py-12 text-center">
+  <div class="wrap enter relative">
     <h1 class="text-3xl font-semibold md:text-4xl">{title}</h1>
     {lead && <p class="text-muted mt-2">{lead}</p>}
     <Ornament />

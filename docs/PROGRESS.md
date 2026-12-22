@@ -171,3 +171,16 @@ Môi trường chạy: Windows 11, Node v24.18.0, pnpm 12.30.1 (qua corepack), A
 1. `corepack pnpm dev` → mở http://localhost:4321 thấy trang "Chùa Lộc Uyển — Đà Lạt".
 2. `git status` sạch; không có `.env`, `node_modules/`, `dist/`, `.astro/` trong danh sách file được track.
 3. Quyết định thời điểm push `main` + `feature/p00-bootstrap` lên GitHub và merge P00 vào `main`.
+
+## 2026-12-22 — UI refresh (header, footer, auth, search, motion)
+
+Done:
+- Sticky glass header; search / sign-in / sign-up are icon and pill buttons; account dropdown; search dialog
+  (without JavaScript the button still links to `/tim-kiem`).
+- New sign-in, sign-up, forgot and reset password screens (`AuthShell`, `AuthInput`, show-password toggle) and
+  search results page.
+- Transparent footer with a self-drawn SVG landscape (`Scenery.astro`), no third-party image.
+- Motion in `src/styles/decor.css`: CSS only, all disabled under `prefers-reduced-motion`.
+  `--footer-*` tokens and their contrast pair were removed.
+
+Owed: check on real phones and in Safari/Firefox (only headless Edge was used); Lighthouse not run.

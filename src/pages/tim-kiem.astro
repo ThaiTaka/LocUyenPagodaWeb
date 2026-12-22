@@ -1,4 +1,5 @@
 ---
+import Icon from '@/components/Icon.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { CATEGORIES, postHref, type CategoryId } from '@/lib/categories';
@@ -10,30 +11,56 @@ const results = search(getDb(), query);
 ---
 
 <BaseLayout title="Tìm kiếm">
-  <PageHeader title="Tìm kiếm" />
+  <PageHeader title="Tìm kiếm" lead="Bài giảng, khóa tu, kinh và thông báo." />
   <div class="wrap max-w-3xl">
-    <form class="flex items-end gap-2" role="search">
-      <label class="flex-1">
-        Từ khóa
-        <input class="field" type="search" name="q" value={query} maxlength="100" required />
-      </label>
-      <button class="btn">Tìm</button>
+    <form class="search-bar" role="search">
+      <Icon name="search" class="text-muted h-6 w-6" />
+      <input
+        type="search"
+        name="q"
+        value={query}
+        maxlength="100"
+        required
+        placeholder="Bạn muốn tìm gì?"
+        aria-label="Từ khóa"
+      />
+      <button class="pill pill-solid">Tìm</button>
     </form>
-    {query && (
-      <p class="mt-4" role="status">
-        {results.length} kết quả cho “{query}”.
-      </p>
-    )}
-    <ul class="divide-line divide-y">
-      {results.map((post) => (
-        <li class="py-3">
-          <a href={postHref(post)} class="font-semibold">
-            {post.title}
+    <ul class="mt-4 flex flex-wrap justify-center gap-2">
+      {['Khóa tu', 'Vu Lan', 'Sám hối', 'Từ thiện'].map((term) => (
+        <li>
+          <a class="chip" href={`/tim-kiem?q=${encodeURIComponent(term)}`}>
+            {term}
           </a>
-          <p class="text-muted text-sm">{CATEGORIES[post.category as CategoryId].label}</p>
-          <p>{post.summary}</p>
         </li>
       ))}
     </ul>
+    {query && (
+      <p class="text-muted mt-6 text-center" role="status">
+        {results.length} kết quả cho “{query}”.
+      </p>
+    )}
+    <ul class="mt-4 space-y-3">
+      {results.map((post) => (
+        <li class="reveal">
+          <a href={postHref(post)} class="card card-link flex items-center gap-4 no-underline">
+            <span class="icon-btn">
+              <Icon name="lotus" />
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="badge">{CATEGORIES[post.category as CategoryId].label}</span>
+              <span class="text-heading mt-1 block font-serif text-lg font-semibold">
+                {post.title}
+              </span>
+              <span class="text-muted block text-sm">{post.summary}</span>
+            </span>
+            <Icon name="arrow" class="text-accent-strong h-5 w-5" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    {query && results.length === 0 && (
+      <p class="card mt-4 text-center">Chưa tìm thấy. Thử từ khóa ngắn hơn nhé.</p>
+    )}
   </div>
 </BaseLayout>

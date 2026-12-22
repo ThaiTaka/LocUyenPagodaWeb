@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+type Props = HTMLAttributes<'input'> & { label: string; icon: 'user' | 'mail' | 'lock' };
+
+const { label, icon, ...input } = Astro.props;
+---
+
+<label class="block">
+  <span class="text-sm font-semibold">{label}</span>
+  <span class="input-icon">
+    <Icon name={icon} />
+    <input {...input} />
+    {input.type === 'password' && (
+      <button type="button" aria-label="Hiện mật khẩu" aria-pressed="false" data-reveal-password>
+        <Icon name="eye" />
+      </button>
+    )}
+  </span>
+</label>

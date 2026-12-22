@@ -12,7 +12,6 @@ export const PAIRS = [
   ),
   ['on-primary', 'primary', TEXT],
   ['on-amber', 'amber-500', TEXT],
-  ['footer-text', 'footer-bg', TEXT],
   ['amber-700', 'bg', UI], // focus ring
 ];
 

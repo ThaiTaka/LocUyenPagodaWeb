@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import Scenery from './Scenery.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+  tab?: 'login' | 'register';
+}
+
+const { title, lead, tab } = Astro.props;
+---
+
+<div class="wrap py-8 md:py-14">
+  <div class="auth-card">
+    <aside class="auth-art">
+      <Scenery class="absolute inset-x-0 bottom-0 h-[52%] w-full" />
+      <div class="relative p-6 text-center md:p-10">
+        <span class="auth-emblem">
+          <Icon name="lotus" class="h-9 w-9" />
+        </span>
+        <p class="text-heading mt-4 font-serif text-2xl font-semibold">An trú trong hiện tại</p>
+        <p class="text-muted mt-2 font-serif italic">Tham gia đạo tràng, cùng tu học và sẻ chia.</p>
+      </div>
+    </aside>
+    <div class="auth-body">
+      {tab && (
+        <nav class="tabs" aria-label="Đăng nhập hoặc đăng ký">
+          <a href="/dang-nhap" aria-current={tab === 'login' ? 'page' : undefined}>
+            Đăng nhập
+          </a>
+          <a href="/dang-ky" aria-current={tab === 'register' ? 'page' : undefined}>
+            Đăng ký
+          </a>
+        </nav>
+      )}
+      <h1 class="text-3xl font-semibold">{title}</h1>
+      <p class="text-muted mb-5">{lead}</p>
+      <slot />
+    </div>
+  </div>
+</div>

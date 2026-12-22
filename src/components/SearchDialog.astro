@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+
+const suggestions = ['Khóa tu', 'Vu Lan', 'Kinh sám hối', 'Từ thiện', 'Giảng pháp'];
+---
+
+<!-- Opened by the header button; without JavaScript that link simply goes to /tim-kiem. -->
+<dialog class="search-dialog" data-search-dialog aria-label="Tìm kiếm">
+  <form action="/tim-kiem" role="search" class="search-bar">
+    <Icon name="search" class="text-muted h-6 w-6" />
+    <input
+      type="search"
+      name="q"
+      maxlength="100"
+      required
+      placeholder="Tìm bài giảng, khóa tu, kinh…"
+      aria-label="Từ khóa"
+    />
+    <button class="pill pill-solid">Tìm</button>
+  </form>
+  <ul class="mt-3 flex flex-wrap justify-center gap-2">
+    {suggestions.map((term) => (
+      <li>
+        <a class="chip" href={`/tim-kiem?q=${encodeURIComponent(term)}`}>
+          {term}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <form method="dialog" class="mt-4 text-center">
+    <button class="pill pill-ghost">
+      <Icon name="close" class="h-4 w-4" /> Đóng
+    </button>
+  </form>
+</dialog>

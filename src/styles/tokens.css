@@ -16,8 +16,6 @@
   --amber-700: #6b490f;
   --on-amber: #150e02;
   --border: #d8cebc;
-  --footer-bg: #1e352b;
-  --footer-text: #f4efe6;
 }
 
 [data-theme='ulv'] {
@@ -37,6 +35,4 @@
   --amber-700: #6b490f;
   --on-amber: #150e02;
   --border: #8e9e70;
-  --footer-bg: #2e471f;
-  --footer-text: #f3ecdd;
 }

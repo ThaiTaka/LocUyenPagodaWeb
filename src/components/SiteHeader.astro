@@ -1,0 +1,107 @@
+---
+import { can, ROLE_LABELS } from '@/lib/rbac/permissions';
+import { MAIN_NAV } from '@/lib/routes';
+import Csrf from './Csrf.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+  city: string;
+  logo: string;
+}
+
+const { name, city, logo } = Astro.props;
+const actor = Astro.locals.actor;
+const path = Astro.url.pathname;
+const current = (href: string) =>
+  path === href || path.startsWith(`${href}/`) ? 'page' : undefined;
+const initial = actor?.name.trim().charAt(0).toLocaleUpperCase('vi');
+---
+
+<header class="site-header" data-header>
+  <div class="wrap flex flex-wrap items-center gap-x-2 py-2.5">
+    <a href="/" class="text-heading group mr-auto flex items-center gap-3 no-underline">
+      <img src={logo} alt="" width="44" height="44" class="brand-mark h-11 w-11 object-contain" />
+      <span>
+        <span class="block font-serif text-lg leading-tight font-semibold sm:text-xl">{name}</span>
+        <span class="text-muted block text-[0.7rem] tracking-[0.25em] uppercase">{city}</span>
+      </span>
+    </a>
+
+    <div class="order-2 flex items-center gap-2 min-[70rem]:order-3">
+      <a href="/tim-kiem" class="icon-btn" aria-label="Tìm kiếm" data-search-open>
+        <Icon name="search" />
+      </a>
+      {actor ? (
+        <details class="relative" data-account>
+          <summary class="avatar" aria-label={`Tài khoản của ${actor.name}`}>
+            {initial}
+          </summary>
+          <div class="menu-pop">
+            <p class="border-line border-b px-3 pb-2">
+              <span class="block font-semibold">{actor.name}</span>
+              <span class="text-muted text-sm">{ROLE_LABELS[actor.role]}</span>
+            </p>
+            <a href="/tai-khoan" class="menu-item">
+              <Icon name="user" /> Tài khoản
+            </a>
+            {can(actor.role, 'post.draft') && (
+              <a href="/quan-tri" class="menu-item">
+                <Icon name="lotus" /> Quản trị
+              </a>
+            )}
+            <form method="post" action="/dang-xuat">
+              <Csrf />
+              <button class="menu-item w-full">
+                <Icon name="logout" /> Đăng xuất
+              </button>
+            </form>
+          </div>
+        </details>
+      ) : (
+        <>
+          <a href="/dang-nhap" class="pill pill-ghost" aria-current={current('/dang-nhap')}>
+            <Icon name="user" class="h-4 w-4" />
+            <span class="sr-only sm:not-sr-only">Đăng nhập</span>
+          </a>
+          <a href="/dang-ky" class="pill pill-solid hidden! sm:inline-flex!">
+            Đăng ký
+          </a>
+        </>
+      )}
+      <button
+        type="button"
+        class="icon-btn hidden! [.js_&]:max-[70rem]:inline-flex!"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+        data-menu-button
+      >
+        <Icon name="menu" />
+      </button>
+    </div>
+
+    <nav
+      id="main-nav"
+      aria-label="Menu chính"
+      class="order-3 w-full min-[70rem]:order-2 min-[70rem]:mr-2 min-[70rem]:block! min-[70rem]:w-auto [.js_&]:hidden [.js_&.open]:block"
+    >
+      <ul class="flex flex-col py-2 min-[70rem]:flex-row min-[70rem]:py-0">
+        {MAIN_NAV.map((item) => (
+          <li>
+            <a href={item.href} aria-current={current(item.href)} class="nav-link">
+              {item.label}
+            </a>
+          </li>
+        ))}
+        {!actor && (
+          <li class="sm:hidden">
+            <a href="/dang-ky" class="nav-link">
+              Đăng ký tài khoản
+            </a>
+          </li>
+        )}
+      </ul>
+    </nav>
+  </div>
+</header>

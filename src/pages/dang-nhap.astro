@@ -1,7 +1,8 @@
 ---
 import Csrf from '@/components/Csrf.astro';
 import Messages from '@/components/Messages.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import AuthInput from '@/components/AuthInput.astro';
+import AuthShell from '@/components/AuthShell.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getDb } from '@/lib/db';
 import { login } from '@/lib/services/users';
@@ -19,36 +20,31 @@ if (Astro.locals.actor) return Astro.redirect('/tai-khoan');
 ---
 
 <BaseLayout title="Đăng nhập">
-  <PageHeader title="Đăng nhập" />
-  <div class="wrap max-w-md">
+  <AuthShell title="Chào mừng trở lại" lead="Đăng nhập để tham gia diễn đàn." tab="login">
     <Messages error={form.error} notice={form.notice} />
-    <form method="post" class="card space-y-3">
+    <form method="post" class="space-y-4">
       <Csrf />
-      <label class="block">
-        Email
-        <input
-          class="field"
-          name="email"
-          type="email"
-          autocomplete="username"
-          required
-          value={form.values.email}
-        />
-      </label>
-      <label class="block">
-        Mật khẩu
-        <input
-          class="field"
-          name="password"
-          type="password"
-          autocomplete="current-password"
-          required
-        />
-      </label>
-      <button class="btn">Đăng nhập</button>
-      <p>
-        <a href="/quen-mat-khau">Quên mật khẩu?</a> · <a href="/dang-ky">Đăng ký tài khoản</a>
+      <AuthInput
+        label="Email"
+        icon="mail"
+        name="email"
+        type="email"
+        autocomplete="username"
+        required
+        value={form.values.email}
+      />
+      <AuthInput
+        label="Mật khẩu"
+        icon="lock"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        required
+      />
+      <button class="btn w-full">Đăng nhập</button>
+      <p class="text-center">
+        <a href="/quen-mat-khau">Quên mật khẩu?</a>
       </p>
     </form>
-  </div>
+  </AuthShell>
 </BaseLayout>

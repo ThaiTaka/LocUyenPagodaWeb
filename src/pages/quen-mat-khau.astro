@@ -1,7 +1,8 @@
 ---
 import Csrf from '@/components/Csrf.astro';
 import Messages from '@/components/Messages.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import AuthInput from '@/components/AuthInput.astro';
+import AuthShell from '@/components/AuthShell.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getDb } from '@/lib/db';
 import { env } from '@/lib/env';
@@ -28,8 +29,7 @@ const mailEnabled = Boolean(env.smtpUrl && env.mailFrom);
 ---
 
 <BaseLayout title="Quên mật khẩu">
-  <PageHeader title="Quên mật khẩu" />
-  <div class="wrap max-w-md">
+  <AuthShell title="Quên mật khẩu" lead="Nhập email đã đăng ký để lấy lại mật khẩu.">
     <Messages
       error={form.error}
       notice={
@@ -39,13 +39,20 @@ const mailEnabled = Boolean(env.smtpUrl && env.mailFrom);
           : `Website chưa bật gửi email. Xin gọi ${site.phone} để nhà chùa cấp liên kết đặt lại mật khẩu.`)
       }
     />
-    <form method="post" class="card space-y-3">
+    <form method="post" class="space-y-4">
       <Csrf />
-      <label class="block">
-        Email đã đăng ký
-        <input class="field" name="email" type="email" autocomplete="username" required />
-      </label>
-      <button class="btn">Yêu cầu đặt lại</button>
+      <AuthInput
+        label="Email đã đăng ký"
+        icon="mail"
+        name="email"
+        type="email"
+        autocomplete="username"
+        required
+      />
+      <button class="btn w-full">Yêu cầu đặt lại</button>
+      <p class="text-center">
+        <a href="/dang-nhap">← Quay lại đăng nhập</a>
+      </p>
     </form>
-  </div>
+  </AuthShell>
 </BaseLayout>
