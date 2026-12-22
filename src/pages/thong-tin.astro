@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import PageHeader from '@/components/PageHeader.astro';
+import Gallery from '@/components/Gallery.astro';
 import SafeImage from '@/components/SafeImage.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { media } from '@/lib/content/data';
@@ -14,11 +15,11 @@ const { Content } = await render(page);
 <BaseLayout title="Thông tin">
   <PageHeader title={page.data.title} />
   <div class="wrap max-w-3xl space-y-8">
-    <SafeImage id="dalat" class="h-auto w-full rounded-2xl" />
-    <p class="text-muted text-sm">Ảnh minh họa phong cảnh Đà Lạt, không phải khuôn viên chùa.</p>
+    <SafeImage id="gate" class="aspect-[3/2] w-full rounded-md object-cover" />
     <div class="prose">
       <Content />
     </div>
+    <Gallery />
     <p>
       Xem thêm <a href="/thong-bao">các thông báo</a>.
     </p>
@@ -39,6 +40,7 @@ const { Content } = await render(page);
           <li>
             {item.alt} — {item.author},{' '}
             {item.licenseUrl ? <a href={item.licenseUrl}>{item.license}</a> : item.license}
+            <span class="text-muted"> [{item.source_type}]</span>
             {item.sourceUrl && (
               <>
                 {' '}

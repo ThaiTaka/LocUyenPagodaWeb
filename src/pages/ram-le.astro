@@ -18,9 +18,16 @@ const events = upcomingEvents(
   <PageHeader title="Rằm lễ" lead="Các ngày lễ sắp tới, quy đổi từ âm lịch Việt Nam." />
   <ul class="wrap max-w-3xl space-y-3" data-upcoming={lunarEvents.length}>
     {events.map((event) => (
-      <li class="card flex flex-wrap justify-between gap-2" data-date={event.date}>
+      <li
+        class:list={[
+          'card flex flex-wrap justify-between gap-2',
+          event.featured && 'border-l-accent border-l-4',
+        ]}
+        data-date={event.date}
+      >
         <span>
-          {event.name}
+          <strong class="block font-serif text-lg">{event.name}</strong>
+          <span class="block">{event.description}</span>
           <span class="text-muted block text-sm">
             {event.lunarDay}/{event.lunarMonth} âm lịch
           </span>

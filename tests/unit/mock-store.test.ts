@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { apply, initialState, toCsv, visibleTo, type Action, type State } from '@/lib/mock/store';
+import seedJson from '../../content/forum.json';
 
 const run = (state: State, ...actions: Action[]) => actions.reduce((s, a) => apply(s, a), state);
 const as = (userId: string): Action => ({ type: 'login', userId });
@@ -29,7 +30,17 @@ describe('mock workflows', () => {
   });
 
   it('three different reporters hide a topic, one person cannot report twice', () => {
-    const seed = [{ id: 't1', title: 'a', body: 'b', author: 'c', createdAt: '' }];
+    const topic = {
+      id: 't1',
+      authorId: 'seed',
+      author: 'c',
+      title: 'a',
+      body: 'b',
+      createdAt: '',
+      status: 'approved',
+      reporters: [],
+    };
+    const seed = { topics: [topic], comments: [], drafts: [], submissions: [] };
     const report: Action = { type: 'report', target: 'topic', id: 't1' };
     let state = run(initialState(seed), as('u-member'), report);
     expect(() => apply(state, report)).toThrow(/đã báo cáo/);
@@ -54,6 +65,15 @@ describe('mock workflows', () => {
     state = apply(state, { type: 'draft.review', id, status: 'published' });
     expect(state.drafts[0]!.status).toBe('published');
     expect(state.audit[0]!.action).toBe('draft.review');
+  });
+
+  it('loads the sample datasheet with a queue for managers', () => {
+    let state = initialState(seedJson);
+    expect(visibleTo(state.topics, null).map((t) => t.id)).not.toContain('t-khoa-tu');
+    expect(state.topics.filter((t) => t.status === 'pending')).toHaveLength(2);
+    // A third report on the seeded "reported" topic hides it.
+    state = run(state, as('u-editor'), { type: 'report', target: 'topic', id: 't-quang-cao' });
+    expect(state.topics.find((t) => t.id === 't-quang-cao')!.status).toBe('hidden');
   });
 
   it('rejects non-https links', () => {

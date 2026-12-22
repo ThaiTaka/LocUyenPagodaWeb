@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Minh họa không gian quán chay bên vườn">
+<rect width="960" height="640" fill="#F3ECDD"/><path d="M0 330q240-110 480-20t480-40v370H0Z" fill="#D9DFC2"/>
+<path d="M140 250 480 90l340 160-20 30H160Z" fill="#2E471F"/><path d="M200 280h24v240h-24zM736 280h24v240h-24zM468 280h24v240h-24z" fill="#5C7538"/>
+<g fill="#B8822A"><circle cx="330" cy="330" r="24"/><circle cx="630" cy="330" r="24"/></g><path d="M330 280v28M630 280v28" stroke="#3F5C22" stroke-width="4"/>
+<g fill="#7A5A3A"><path d="M260 440h150v18H260zM325 458h20v70h-20zM550 440h150v18H550zM615 458h20v70h-20z"/></g><path d="M0 525h960v115H0Z" fill="#8E9E70"/>
+<g fill="#3F5C22"><circle cx="90" cy="470" r="70"/><circle cx="880" cy="465" r="80"/></g>
+</svg>

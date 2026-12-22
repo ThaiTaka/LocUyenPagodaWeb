@@ -1,10 +1,15 @@
 ---
-title: "Mẫu: Phát quà áo ấm mùa đông"
+title: "Áo ấm mùa đông vùng cao"
 date: "2026-12-12"
-summary: "Ví dụ một chương trình từ thiện."
+summary: "Trao áo ấm và chăn cho bà con khi trời Đà Lạt trở lạnh."
 sample: true
+gifts: 150
+location: "Huyện Lạc Dương (địa điểm mẫu)"
+image: "dalat"
 ---
 
-> Đây là **nội dung mẫu** để chạy thử giao diện, không phải thông báo chính thức của chùa.
+Trao áo ấm và chăn cho bà con khi trời Đà Lạt trở lạnh.
 
-Chương trình mẫu: vận động áo ấm và nhu yếu phẩm cho bà con khó khăn. Quý vị muốn tham gia xin liên hệ trực tiếp nhà chùa.
+Mỗi phần quà mẫu gồm gạo, dầu ăn, nước tương, mì và nhu yếu phẩm. Số liệu trên trang này là **dữ liệu minh họa**.
+
+Quý vị muốn tham gia xin liên hệ trực tiếp nhà chùa.

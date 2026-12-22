@@ -3,8 +3,12 @@
 @import '@fontsource/be-vietnam-pro/latin-400.css';
 @import '@fontsource/be-vietnam-pro/vietnamese-600.css';
 @import '@fontsource/be-vietnam-pro/latin-600.css';
+@import '@fontsource/lora/vietnamese-400.css';
+@import '@fontsource/lora/latin-400.css';
 @import '@fontsource/lora/vietnamese-600.css';
 @import '@fontsource/lora/latin-600.css';
+@import '@fontsource/lora/vietnamese-400-italic.css';
+@import '@fontsource/lora/latin-400-italic.css';
 @import './tokens.css';
 
 @theme inline {
@@ -63,16 +67,28 @@
     @apply mx-auto w-full max-w-6xl px-4;
   }
   .card {
-    @apply rounded-2xl border border-line bg-surface p-5;
+    @apply rounded-md border border-line bg-surface p-5;
+    box-shadow: 0 1px 2px rgb(30 53 43 / 6%);
+  }
+  .card-link {
+    transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .card-link:hover {
+    transform: translateY(-3px);
+  }
+  .frame-arch {
+    @apply rounded-t-full rounded-b-md border border-accent bg-surface p-2;
+    outline: 1px solid var(--border);
+    outline-offset: 6px;
   }
   .btn {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-5 py-2 font-semibold text-on-brand no-underline disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md bg-brand px-5 py-2 font-semibold text-on-brand no-underline disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-accent {
-    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 py-2 font-semibold text-on-accent no-underline;
+    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-5 py-2 font-semibold text-on-accent no-underline;
   }
   .btn-ghost {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-brand px-4 py-1 text-brand disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-brand px-4 py-1 text-brand disabled:cursor-not-allowed disabled:opacity-50;
   }
   .field {
     @apply mt-1 block min-h-11 w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink;

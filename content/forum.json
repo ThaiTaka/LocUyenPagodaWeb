@@ -1,9 +1,158 @@
-[
-  {
-    "id": "chao-mung",
-    "title": "Chào mừng đến diễn đàn thử nghiệm",
-    "body": "Đây là chủ đề mẫu. Quý vị hãy đăng nhập bằng tài khoản thử để tạo chủ đề, bình luận hoặc báo cáo.",
-    "author": "Ban quản lý (mẫu)",
-    "createdAt": "2026-12-22T08:00:00+07:00"
-  }
-]
+{
+  "topics": [
+    {
+      "id": "t-chao-mung",
+      "authorId": "u-manager",
+      "author": "Ban quản lý (thử)",
+      "createdAt": "2026-12-22T08:00:00+07:00",
+      "status": "approved",
+      "body": "Chào mừng quý vị. Xin dùng lời ái ngữ, không quảng cáo, không bàn chuyện gây chia rẽ.",
+      "reporters": [],
+      "title": "Nội quy và lời chào mừng"
+    },
+    {
+      "id": "t-an-chay",
+      "authorId": "u-member",
+      "author": "Phật tử (thử)",
+      "createdAt": "2026-12-20T19:30:00+07:00",
+      "status": "approved",
+      "body": "Con mới tập ăn chay kỳ, xin các đạo hữu chia sẻ cách ăn đủ chất.",
+      "reporters": [],
+      "title": "Kinh nghiệm ăn chay cho người mới"
+    },
+    {
+      "id": "t-thien",
+      "authorId": "u-editor",
+      "author": "Biên tập viên (thử)",
+      "createdAt": "2026-12-18T07:15:00+07:00",
+      "status": "approved",
+      "body": "Mỗi sáng quý vị ngồi thiền bao lâu? Làm sao giữ đều đặn?",
+      "reporters": [],
+      "title": "Giữ thời khóa thiền buổi sáng"
+    },
+    {
+      "id": "t-cong-qua",
+      "authorId": "u-member",
+      "author": "Phật tử (thử)",
+      "createdAt": "2026-12-22T09:10:00+07:00",
+      "status": "pending",
+      "body": "Con muốn ghi danh công quả cuối tuần thì liên hệ thế nào ạ?",
+      "reporters": [],
+      "title": "Hỏi về việc công quả cuối tuần"
+    },
+    {
+      "id": "t-khoa-tu",
+      "authorId": "u-mau-1",
+      "author": "Diệu Hòa (mẫu)",
+      "createdAt": "2026-12-21T14:00:00+07:00",
+      "status": "pending",
+      "body": "Khóa tu 3 ngày có chỗ nghỉ cho người lớn tuổi không ạ?",
+      "reporters": [],
+      "title": "Chỗ nghỉ cho người cao tuổi"
+    },
+    {
+      "id": "t-quang-cao",
+      "authorId": "u-mau-2",
+      "author": "Tài khoản lạ (mẫu)",
+      "createdAt": "2026-12-19T22:00:00+07:00",
+      "status": "reported",
+      "body": "Bài mẫu mô phỏng nội dung quảng cáo không phù hợp.",
+      "reporters": [
+        "u-member",
+        "u-mau-1"
+      ],
+      "title": "Bài bị báo cáo (mẫu)"
+    }
+  ],
+  "comments": [
+    {
+      "id": "c-1",
+      "authorId": "u-manager",
+      "author": "Ban quản lý (thử)",
+      "createdAt": "2026-12-21T08:00:00+07:00",
+      "status": "approved",
+      "body": "Đạo hữu nên bổ sung đậu, nấm, mè và rau lá xanh.",
+      "reporters": [],
+      "topicId": "t-an-chay"
+    },
+    {
+      "id": "c-2",
+      "authorId": "u-mau-1",
+      "author": "Diệu Hòa (mẫu)",
+      "createdAt": "2026-12-21T09:00:00+07:00",
+      "status": "approved",
+      "body": "Tôi bắt đầu từ hai ngày rằm và mùng một, rồi tăng dần.",
+      "reporters": [],
+      "topicId": "t-an-chay"
+    },
+    {
+      "id": "c-3",
+      "authorId": "u-member",
+      "author": "Phật tử (thử)",
+      "createdAt": "2026-12-22T10:00:00+07:00",
+      "status": "pending",
+      "body": "Con cảm ơn, con sẽ thử ạ.",
+      "reporters": [],
+      "topicId": "t-an-chay"
+    },
+    {
+      "id": "c-4",
+      "authorId": "u-mau-2",
+      "author": "Tài khoản lạ (mẫu)",
+      "createdAt": "2026-12-19T23:00:00+07:00",
+      "status": "reported",
+      "body": "Bình luận mẫu bị báo cáo.",
+      "reporters": [
+        "u-editor"
+      ],
+      "topicId": "t-thien"
+    }
+  ],
+  "drafts": [
+    {
+      "id": "d-1",
+      "authorId": "u-editor",
+      "title": "Bản tin lễ vía A Di Đà",
+      "body": "Nháp mẫu chờ Ban quản lý duyệt.",
+      "link": "",
+      "status": "pending",
+      "reason": ""
+    },
+    {
+      "id": "d-2",
+      "authorId": "u-editor",
+      "title": "Giới thiệu khóa tu mùa xuân",
+      "body": "Nháp mẫu chưa gửi.",
+      "link": "",
+      "status": "draft",
+      "reason": ""
+    },
+    {
+      "id": "d-3",
+      "authorId": "u-editor",
+      "title": "Bài bị trả lại (mẫu)",
+      "body": "Nội dung cần bổ sung.",
+      "link": "",
+      "status": "rejected",
+      "reason": "Thiếu ảnh và thời gian cụ thể."
+    }
+  ],
+  "submissions": [
+    {
+      "id": "s-1",
+      "kind": "registration",
+      "name": "Nguyễn Văn Mẫu",
+      "phone": "0900000001",
+      "message": "Khóa tu Một ngày an lạc",
+      "createdAt": "2026-12-21T10:00:00+07:00"
+    },
+    {
+      "id": "s-2",
+      "kind": "contact",
+      "name": "Trần Thị Thử",
+      "phone": "0900000002",
+      "message": "Hỏi giờ mở cửa quán chay.",
+      "createdAt": "2026-12-22T11:00:00+07:00"
+    }
+  ]
+}

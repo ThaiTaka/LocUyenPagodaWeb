@@ -29,3 +29,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Third-party reference photos (no licence): downloaded locally, never committed.
+public/media/ref/

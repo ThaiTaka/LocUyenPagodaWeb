@@ -1,7 +1,7 @@
 ---
 title: "Trang web đang chạy thử nghiệm"
-date: "2026-12-22"
-summary: "Website Chùa Lộc Uyển đang trong giai đoạn thử nghiệm, nội dung sẽ được cập nhật chính thức sau."
+date: "2026-11-15"
+summary: "Nội dung trên trang hiện là dữ liệu mẫu, chờ nhà chùa duyệt."
 sample: true
 ---
 

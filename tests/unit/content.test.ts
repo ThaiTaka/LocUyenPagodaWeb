@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { media, menu } from '@/lib/content/data';
+import { forumSeed, lunarEvents, media, menu, site } from '@/lib/content/data';
+import { imageSources } from '@/lib/content/media';
 import { CATEGORY_IDS, kinhSchema, pageSchema, postSchema } from '@/lib/content/schemas';
 
 const path = (relative: string) => fileURLToPath(new URL(`../../${relative}`, import.meta.url));
@@ -27,6 +28,69 @@ const markdownIn = (dir: string) =>
   readdirSync(path(dir))
     .filter((name) => name.endsWith('.md'))
     .map((name) => path(`${dir}/${name}`));
+
+describe('sample datasheet', () => {
+  it.each([
+    ['content/posts/thong-bao', 4],
+    ['content/posts/khoa-tu', 3],
+    ['content/posts/giang-phap', 4],
+    ['content/posts/tu-thien', 3],
+    ['content/kinh', 4],
+  ])('%s holds at least %i entries', (dir, minimum) => {
+    expect(markdownIn(dir as string).length).toBeGreaterThanOrEqual(minimum as number);
+  });
+
+  it('pins exactly one notice, and it is the newest', () => {
+    const notices = markdownIn('content/posts/thong-bao').map(frontmatter);
+    const pinned = notices.filter((notice) => notice.pinned);
+    expect(pinned).toHaveLength(1);
+    const newest = notices
+      .map((notice) => String(notice.date))
+      .sort()
+      .at(-1);
+    expect(pinned[0]!.date).toBe(newest);
+  });
+
+  it('features the main festivals and keeps the official contact details', () => {
+    const featured = lunarEvents.filter((event) => event.featured).map((event) => event.id);
+    expect(featured).toEqual(['ram-thang-gieng', 'quan-am-dan-sanh', 'phat-dan', 'vu-lan']);
+    expect(site.phone).toBe('0905121907');
+    expect(site.email).toBe('vientang9@gmail.com');
+  });
+
+  it('forum seed covers every moderation state and comments point at real topics', () => {
+    const entries = [...forumSeed.topics, ...forumSeed.comments];
+    expect(new Set(entries.map((entry) => entry.status))).toEqual(
+      new Set(['approved', 'pending', 'reported']),
+    );
+    const topics = new Set(forumSeed.topics.map((topic) => topic.id));
+    expect(forumSeed.comments.every((comment) => topics.has(comment.topicId))).toBe(true);
+  });
+});
+
+describe('image fallback chain', () => {
+  const entry = {
+    cachePath: '/media/ref/a.jpg',
+    imageUrls: ['https://example.com/a.jpg'],
+    fallback: '/media/fallback/temple.svg',
+  };
+
+  it('prefers the downloaded copy and always ends on the local SVG', () => {
+    expect(imageSources(entry, () => true)).toEqual([
+      '/media/ref/a.jpg',
+      'https://example.com/a.jpg',
+      '/media/fallback/temple.svg',
+    ]);
+    expect(imageSources(entry, () => false)[0]).toBe('https://example.com/a.jpg');
+  });
+
+  it('never leaves a temple photo without a source note', () => {
+    for (const item of media.filter((m) => m.source_type.endsWith('-ref'))) {
+      expect(item.cachePath, item.id).toMatch(/^\/media\/ref\//);
+      expect(item.sourceUrl, item.id).not.toBeNull();
+    }
+  });
+});
 
 describe('content schemas', () => {
   it.each(CATEGORY_IDS)('every post in %s is valid', (category) => {
@@ -56,7 +120,9 @@ describe('content schemas', () => {
   it('every media entry has a local fallback, and remote ones are attributed', () => {
     for (const entry of media) {
       expect(existsSync(path(`public${entry.fallback}`)), entry.id).toBe(true);
-      if (entry.sourceUrl) expect(entry.licenseUrl, entry.id).not.toBeNull();
+      if (entry.source_type === 'commons-licensed') {
+        expect(entry.licenseUrl, entry.id).not.toBeNull();
+      }
     }
   });
 });

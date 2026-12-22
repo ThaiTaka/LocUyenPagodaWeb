@@ -1,11 +1,20 @@
 ---
-title: "Mẫu: Khóa tu Một ngày an lạc"
-date: "2026-12-16"
-summary: "Ví dụ trang khóa tu có form đăng ký thử."
+title: "Khóa tu Một ngày an lạc"
+date: "2026-12-15"
+summary: "Tụng kinh, thiền tọa, pháp đàm trong một ngày Chủ Nhật."
 sample: true
+status: "open"
 registration: true
+startDate: "2027-01-10"
+endDate: "2027-01-10"
+location: "Chánh điện"
+image: "hall"
 ---
 
-> Đây là **nội dung mẫu** để chạy thử giao diện, không phải thông báo chính thức của chùa.
+## Nội dung
 
-**Nội dung mẫu:** tụng kinh, thiền tọa, thiền hành, pháp đàm và thọ trai.
+Tụng kinh, thiền tọa, thiền hành, pháp đàm và thọ trai trong chánh niệm.
+
+## Chuẩn bị
+
+Áo tràng, bình nước cá nhân và tâm hoan hỷ.

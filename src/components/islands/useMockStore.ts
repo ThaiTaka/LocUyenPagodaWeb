@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'preact/hooks';
-import { apply, initialState, type Action, type SeedTopic, type State } from '@/lib/mock/store';
+import { apply, initialState, type Action, type State } from '@/lib/mock/store';
+// Imported here so every island starts from the same seed, whichever page is opened first.
+import seed from '../../../content/forum.json';
 
-const KEY = 'locuyen-mock-v1';
+const KEY = 'locuyen-mock-v2';
 
-function load(seed: SeedTopic[]): State {
+function load(): State {
   try {
     const saved = localStorage.getItem(KEY);
     if (saved) return JSON.parse(saved) as State;
@@ -21,15 +23,15 @@ function save(state: State) {
   }
 }
 
-export function useMockStore(seed: SeedTopic[] = []) {
+export function useMockStore() {
   const [state, setState] = useState<State | null>(null);
   const [error, setError] = useState('');
 
-  useEffect(() => setState(load(seed)), []);
+  useEffect(() => setState(load()), []);
 
   const dispatch = (action: Action): boolean => {
     try {
-      const next = apply(load(seed), action);
+      const next = apply(load(), action);
       save(next);
       setState(next);
       setError('');

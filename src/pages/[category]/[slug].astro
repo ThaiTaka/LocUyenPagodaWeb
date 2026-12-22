@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import GuestForm from '@/components/islands/GuestForm';
+import PostMeta from '@/components/PostMeta.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import SafeImage from '@/components/SafeImage.astro';
 import YouTubeLite from '@/components/YouTubeLite.astro';
@@ -21,19 +22,26 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props as { post: Post };
 const category = categoryOf(post);
-const { title, date, summary, youtubeId, image, registration } = post.data;
+const { title, date, summary, youtubeId, image, registration, status } = post.data;
+const canRegister = registration && status === 'open';
 const { Content } = await render(post);
 ---
 
 <BaseLayout title={title} description={summary}>
   <PageHeader title={title} lead={`${CATEGORIES[category].label} · ${formatDate(date)}`} />
   <article class="wrap max-w-3xl space-y-6">
+    <PostMeta post={post} />
     {youtubeId && <YouTubeLite id={youtubeId} title={title} />}
-    {image && <SafeImage id={image} class="h-auto w-full rounded-2xl" />}
+    {category === 'giang-phap' && !youtubeId && (
+      <div class="border-line bg-cream text-muted grid aspect-video place-items-center rounded-md border p-4 text-center">
+        Video pháp thoại sẽ được cập nhật.
+      </div>
+    )}
+    {image && <SafeImage id={image} class="aspect-[3/2] w-full rounded-md object-cover" />}
     <div class="prose">
       <Content />
     </div>
-    {registration && (
+    {canRegister && (
       <GuestForm client:visible kind="registration" phone={site.phone} subject={title} />
     )}
     <p>

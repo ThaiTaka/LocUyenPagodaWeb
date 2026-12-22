@@ -1,0 +1,30 @@
+---
+import type { Post } from '@/lib/content/posts';
+import { COURSE_STATUS } from '@/lib/content/schemas';
+import { formatDate } from '@/lib/routes';
+
+interface Props {
+  post: Post;
+}
+
+const { speaker, topic, status, startDate, endDate, location, gifts } = Astro.props.post.data;
+const facts = [
+  speaker && `Giảng sư: ${speaker}`,
+  topic && `Chủ đề: ${topic}`,
+  startDate &&
+    `Thời gian: ${formatDate(startDate)}${endDate && endDate !== startDate ? ` – ${formatDate(endDate)}` : ''}`,
+  location && `Địa điểm: ${location}`,
+  gifts && `Số phần quà: ${gifts.toLocaleString('vi-VN')}`,
+].filter(Boolean);
+---
+
+{status && (
+  <p class:list={['badge', status !== 'open' && 'badge-accent']}>{COURSE_STATUS[status]}</p>
+)}
+{facts.length > 0 && (
+  <ul class="text-muted text-sm">
+    {facts.map((fact) => (
+      <li>{fact}</li>
+    ))}
+  </ul>
+)}

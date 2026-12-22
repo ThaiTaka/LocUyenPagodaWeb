@@ -100,7 +100,7 @@ export interface LunarEvent {
 }
 
 /** Occurrences of the given events on or after `from`, soonest first. */
-export function upcomingEvents(events: LunarEvent[], from: string, limit: number) {
+export function upcomingEvents<T extends LunarEvent>(events: T[], from: string, limit: number) {
   const year = Number(from.slice(0, 4));
   return [year - 1, year, year + 1]
     .flatMap((lunarYear) =>

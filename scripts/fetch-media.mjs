@@ -1,41 +1,46 @@
-// Downloads the licensed test photos listed in public/media/test-manifest.json.
-// Safe to run offline: a failed download keeps the SVG fallback and never fails the build.
+// Downloads the photos listed in public/media/test-manifest.json into their cachePath.
+// Never part of the build. A failed download is reported and leaves the SVG fallback in charge.
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const publicDir = fileURLToPath(new URL('../public', import.meta.url));
-const manifestPath = join(publicDir, 'media/test-manifest.json');
+const manifest = JSON.parse(await readFile(join(publicDir, 'media/test-manifest.json'), 'utf8'));
 const MAX_BYTES = 2 * 1024 * 1024;
 const force = process.argv.includes('--force');
 
-const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
-
-for (const entry of manifest) {
-  if (!entry.downloadUrl) continue;
-  const target = join(publicDir, entry.localPath);
-  if (!force && existsSync(target)) {
-    console.log(`skip  ${entry.id} (already downloaded)`);
-    continue;
-  }
-  try {
-    const response = await fetch(entry.downloadUrl, {
-      headers: { 'User-Agent': 'generic-media-fetch/1.0' },
-      signal: AbortSignal.timeout(20_000),
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    if (!response.headers.get('content-type')?.startsWith('image/'))
-      throw new Error('not an image');
-    const bytes = Buffer.from(await response.arrayBuffer());
-    if (bytes.length > MAX_BYTES) throw new Error('larger than 2MB');
-    await mkdir(dirname(target), { recursive: true });
-    await writeFile(target, bytes);
-    entry.retrievedAt = new Date().toISOString().slice(0, 10);
-    console.log(`ok    ${entry.id} (${Math.round(bytes.length / 1024)} KB)`);
-  } catch (error) {
-    console.warn(`fail  ${entry.id}: ${error.message} — fallback ${entry.fallback}`);
-  }
+async function download(url) {
+  const response = await fetch(url, {
+    headers: { 'User-Agent': 'generic-media-fetch/1.0' },
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  if (!response.headers.get('content-type')?.startsWith('image/')) throw new Error('not an image');
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (bytes.length > MAX_BYTES) throw new Error('larger than 2MB');
+  return bytes;
 }
 
-await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+for (const { id, cachePath, imageUrls, fallback } of manifest) {
+  if (!cachePath || imageUrls.length === 0) continue;
+  const target = join(publicDir, cachePath);
+  if (!force && existsSync(target)) {
+    console.log(`skip  ${id} (already downloaded)`);
+    continue;
+  }
+  let done = false;
+  for (const url of imageUrls) {
+    try {
+      const bytes = await download(url);
+      await mkdir(dirname(target), { recursive: true });
+      await writeFile(target, bytes);
+      console.log(`ok    ${id} (${Math.round(bytes.length / 1024)} KB)`);
+      done = true;
+      break;
+    } catch (error) {
+      console.warn(`fail  ${id}: ${error.message}`);
+    }
+  }
+  if (!done) console.warn(`      ${id} will use ${fallback}`);
+}

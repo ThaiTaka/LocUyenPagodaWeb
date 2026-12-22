@@ -83,12 +83,29 @@ export type Action =
   | { type: 'user.role'; userId: string; role: User['role'] }
   | { type: 'user.lock'; userId: string; locked: boolean };
 
-export interface SeedTopic {
-  id: string;
-  title: string;
-  body: string;
-  author: string;
-  createdAt: string;
+type SeedStatus = 'approved' | 'pending' | 'reported';
+type Seeded<T> = Omit<T, 'status'> & { status: string };
+
+export interface Seed {
+  topics: Seeded<Topic>[];
+  comments: Seeded<Comment>[];
+  drafts: Seeded<Draft>[];
+  submissions: {
+    id: string;
+    kind: string;
+    name: string;
+    phone: string;
+    message: string;
+    createdAt: string;
+  }[];
+}
+
+/** "approved" and "reported" entries are public until enough people report them. */
+function fromSeed<T extends { status: string; reporters: string[] }>(entry: T) {
+  const hidden = entry.reporters.length >= REPORT_HIDE_THRESHOLD;
+  const status: ModerationStatus =
+    (entry.status as SeedStatus) === 'pending' ? 'pending' : hidden ? 'hidden' : 'published';
+  return { ...entry, status, reporters: [...entry.reporters] };
 }
 
 export const DEMO_USERS: User[] = [
@@ -98,13 +115,13 @@ export const DEMO_USERS: User[] = [
   { id: 'u-member', name: 'Phật tử (thử)', role: 'member', locked: false },
 ];
 
-export const initialState = (seed: SeedTopic[] = []): State => ({
+export const initialState = (seed?: Seed): State => ({
   sessionUserId: null,
   users: DEMO_USERS.map((user) => ({ ...user })),
-  topics: seed.map((topic) => ({ ...topic, authorId: 'seed', status: 'published', reporters: [] })),
-  comments: [],
-  drafts: [],
-  submissions: [],
+  topics: (seed?.topics ?? []).map(fromSeed),
+  comments: (seed?.comments ?? []).map(fromSeed),
+  drafts: (seed?.drafts ?? []).map((draft) => ({ ...draft }) as Draft),
+  submissions: (seed?.submissions ?? []).map((item) => ({ ...item }) as Submission),
   soldOut: {},
   audit: [],
 });

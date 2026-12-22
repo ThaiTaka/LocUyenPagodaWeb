@@ -1,4 +1,5 @@
 ---
+import { imageSources } from '@/lib/content/media';
 import { mediaById } from '@/lib/content/data';
 
 interface Props {
@@ -9,15 +10,17 @@ interface Props {
 
 const { id, class: className, eager = false } = Astro.props;
 const entry = mediaById(id);
+const [src, ...fallbacks] = imageSources(entry);
 ---
 
 <img
-  src={entry.localPath}
+  src={src}
   alt={entry.alt}
   width="960"
   height="640"
   loading={eager ? 'eager' : 'lazy'}
   decoding="async"
-  class={className}
-  data-fallback={entry.fallback}
+  referrerpolicy="no-referrer"
+  class:list={['bg-cream', className]}
+  data-fallbacks={fallbacks.length ? fallbacks.join(' ') : undefined}
 />

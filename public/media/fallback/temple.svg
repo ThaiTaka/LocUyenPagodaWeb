@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Minh họa mái chùa giữa đồi thông">
-<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2F2F8"/><stop offset="1" stop-color="#FAF6EA"/></linearGradient></defs>
-<rect width="960" height="640" fill="url(#s)"/><circle cx="720" cy="150" r="60" fill="#E19819" opacity=".55"/>
-<path d="M0 430 180 280l170 150 140-110 190 150 130-120 150 110v180H0Z" fill="#CDEBE0"/>
-<path d="M0 500q240-90 480-20t480-10v170H0Z" fill="#8FBFA3"/>
-<g fill="#2F6B3C"><path d="m90 560 45-160 45 160ZM160 580l38-130 38 130ZM800 560l45-170 45 170ZM740 585l35-120 35 120Z"/></g>
-<g fill="#8A5A0B"><path d="M330 370q90-10 150-90 60 80 150 90l-30 22H360Z"/><path d="M290 460q100-8 190-70 90 62 190 70l-34 24H324Z"/></g>
-<path d="M370 392h220v36H370ZM345 484h270v96H345Z" fill="#FAF6EA" stroke="#8A5A0B" stroke-width="6"/>
-<path d="M455 580v-58q25-30 50 0v58Z" fill="#8A5A0B"/><path d="M480 278v-40" stroke="#E19819" stroke-width="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Minh họa mái chùa trong sương sớm">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7DFCF"/><stop offset="1" stop-color="#FBF9F5"/></linearGradient></defs>
+<rect width="960" height="640" fill="url(#s)"/><circle cx="480" cy="210" r="150" fill="#B8822A" opacity=".16"/><circle cx="480" cy="210" r="112" fill="none" stroke="#B8822A" stroke-opacity=".45" stroke-width="2"/>
+<path d="M0 400q120-120 250-60t200-70 250 40 260-30v360H0Z" fill="#C9D0BE" opacity=".7"/>
+<path d="M0 470q200-100 400-30t560-50v250H0Z" fill="#9DAF96" opacity=".75"/>
+<g fill="#1E352B"><path d="M376 232q70-18 104-74 34 56 104 74l40-10q-18 30-46 34H382q-28-4-46-34Z"/><path d="M398 256h164v44H398Z" opacity=".85"/><path d="M300 318q110-12 180-62 70 50 180 62l46-14q-20 38-56 44H310q-36-6-56-44Z"/><path d="M322 348h316v150H322Z" opacity=".85"/><path d="M270 498h420v20H270zM240 522h480v20H240z"/></g>
+<g fill="#F4EFE6"><path d="M452 498v-86q28-34 56 0v86Z"/><path d="M356 392h56v72h-56zM548 392h56v72h-56z" opacity=".85"/></g>
+<path d="M480 158v-44" stroke="#B8822A" stroke-width="7"/><circle cx="480" cy="110" r="9" fill="#B8822A"/>
+<g fill="#2E471F"><path d="m96 560 52-190 52 190zM176 590l40-140 40 140zM770 570l52-200 52 200zM706 596l36-126 36 126z"/></g>
+<path d="M0 560q240-40 480-8t480-6v94H0Z" fill="#E6E9DC"/>
 </svg>

@@ -1,0 +1,22 @@
+---
+import { mediaById } from '@/lib/content/data';
+import SafeImage from './SafeImage.astro';
+
+const ids = ['gate', 'hall', 'altar', 'quanam'];
+---
+
+<ul class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+  {ids.map((id) => (
+    <li class="reveal">
+      <figure class="border-line bg-surface rounded-md border p-1.5">
+        <SafeImage id={id} class="aspect-[4/5] w-full rounded object-cover" />
+        <figcaption class="text-muted px-1 pt-2 pb-1 text-center text-sm">
+          {mediaById(id).alt}
+        </figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
+<p class="text-muted mt-3 text-center text-sm">
+  Ảnh tham khảo từ Internet, tạm dùng cho bản thử. <a href="/thong-tin#nguon-anh">Nguồn ảnh</a>
+</p>

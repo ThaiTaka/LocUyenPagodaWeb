@@ -14,7 +14,9 @@ export function getStaticPaths() {
 
 const category = Astro.params.category as CategoryId;
 const { label, description } = CATEGORIES[category];
-const posts = await getPosts(category);
+const posts = (await getPosts(category)).sort(
+  (a, b) => Number(b.data.pinned) - Number(a.data.pinned),
+);
 ---
 
 <BaseLayout title={label} description={description}>

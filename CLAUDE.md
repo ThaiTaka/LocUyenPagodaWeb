@@ -10,6 +10,8 @@ UI tiếng Việt; code, comment, tên biến, commit message bằng tiếng Anh
 - Ma trận quyền thật đã ở `src/lib/rbac/permissions.ts` (P05 dùng lại). Schema nội dung: `src/lib/content/schemas.ts`.
 - Thực đơn/giờ: `content/uyen-lac-vien/{brand,menu}.json`. Nội dung mẫu phải giữ `sample: true`; không bịa thông báo thật.
 - Manifest ảnh test: `public/media/test-manifest.json` + `pnpm media:fetch`. Kiểm màu: `pnpm check:contrast`.
+- Ảnh chùa lấy từ Internet KHÔNG có license: chỉ nằm ở `public/media/ref/` (gitignore), không commit; không dùng ảnh
+  thấy rõ mặt người khi chưa được đồng ý. Phải xin phép hoặc thay ảnh của chùa trước khi bỏ `noindex`.
 
 ## 1. Quy tắc làm việc (bắt buộc)
 
@@ -78,7 +80,8 @@ cookie Secure ở production. Dữ liệu cá nhân (họ tên, SĐT, email): ch
 ## 7. Design tokens & màu
 
 - `src/styles/tokens.css`, 2 theme: `[data-theme="chua"]` (mặc định) và `[data-theme="ulv"]` (Uyển Lạc Viên).
-- `--amber-500 #E19819` CHỈ làm nền nhấn/viền/icon/hạt sáng — KHÔNG làm màu chữ trên nền sáng. Chữ nhấn dùng `--amber-700`.
+- Nền kem `#F4EFE6`, card `#FBF9F5`, viền `#D8CEBC`, chữ `#1E352B`/`#2E471F` (đổi 2026-12-22).
+- `--amber-500 #B8822A` CHỈ làm nền nhấn/viền/icon/hạt sáng — KHÔNG làm màu chữ trên nền sáng. Chữ nhấn dùng `--amber-700`.
 - `scripts/check-contrast.mjs` kiểm mọi cặp chữ/nền đạt WCAG AA (4.5:1 chữ thường, 3:1 chữ lớn/UI); cặp nào rớt thì
   chỉnh độ sáng và ghi vào `docs/PROGRESS.md`.
 - Heading serif có dấu tiếng Việt tốt (Noto Serif/Lora), thân "Be Vietnam Pro"; self-host `@fontsource`, subset vietnamese+latin.
@@ -90,16 +93,17 @@ cookie Secure ở production. Dữ liệu cá nhân (họ tên, SĐT, email): ch
 - Reveal: fade + translateY 16px, 600ms, `cubic-bezier(.2,.7,.2,1)`, stagger 80ms.
 - Parallax hero ≤ 40px, rAF, tắt dưới 768px. Hạt ≤ 24 (desktop) / 10 (mobile), dừng khi tab ẩn hoặc hero ngoài viewport.
 - `prefers-reduced-motion: reduce` → tắt parallax, hạt, reveal.
-- `AmbientPlayer.tsx` (`client:idle`): MẶC ĐỊNH TẮT, chỉ phát sau khi người dùng bấm; volume mặc định 0.3; 2 track
+- `AmbientPlayer.tsx` (`client:idle`): THỬ TỰ PHÁT khi mở trang (đổi 2026-12-22); bị chặn thì phát ở tương tác đầu
+  tiên; nút phản ánh đúng trạng thái; người dùng đã tắt thì giữ tắt; volume mặc định 0.3; 2 track
   ("Chuông & gió", "Suối & chim"); thiếu file CC0 → fallback `synthAmbient.ts` (Web Audio); lưu lựa chọn vào
   `localStorage` bọc try/catch; có aria-label, điều khiển bàn phím, focus rõ.
 
 ## 9. Ảnh mock (bản TEST)
 
 - Nguồn ưu tiên có license rõ (Wikimedia Commons, CC BY/CC BY-SA). Ghi `public/media/test-manifest.json` mỗi ảnh:
-  `{ id, localPath, sourceUrl, author, license, licenseUrl, retrievedAt, usage, fallback }`.
+  `{ id, alt, source_type, sourceUrl, imageUrls, cachePath, fallback, author, license, licenseUrl, retrievedAt, usage }`.
 - Không rõ license → chỉ dùng cho bản test; site test PHẢI `noindex` (robots.txt Disallow + meta robots, điều khiển bởi `SITE_NOINDEX`).
-- `SafeImage.astro`: `loading="lazy"`, `decoding="async"`, có width/height, `onerror` → fallback SVG. Attribution ở `/thong-tin#nguon-anh`.
+- `SafeImage.astro`: `loading="lazy"`, `decoding="async"`, có width/height, chuỗi fallback: bản tải về → URL ngoài → SVG. Attribution ở `/thong-tin#nguon-anh`.
 
 ## 10. Git (laptop + PC bàn)
 

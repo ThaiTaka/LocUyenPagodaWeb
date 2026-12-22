@@ -1,11 +1,74 @@
 [
-  { "id": "ram-thang-gieng", "name": "Rằm tháng Giêng (Thượng Nguyên)", "lunarMonth": 1, "lunarDay": 15 },
-  { "id": "quan-am-dan-sanh", "name": "Vía Bồ Tát Quán Thế Âm đản sanh", "lunarMonth": 2, "lunarDay": 19 },
-  { "id": "phat-dan", "name": "Đại lễ Phật Đản", "lunarMonth": 4, "lunarDay": 15 },
-  { "id": "quan-am-thanh-dao", "name": "Vía Bồ Tát Quán Thế Âm thành đạo", "lunarMonth": 6, "lunarDay": 19 },
-  { "id": "vu-lan", "name": "Lễ Vu Lan – Rằm tháng Bảy", "lunarMonth": 7, "lunarDay": 15 },
-  { "id": "quan-am-xuat-gia", "name": "Vía Bồ Tát Quán Thế Âm xuất gia", "lunarMonth": 9, "lunarDay": 19 },
-  { "id": "ha-nguyen", "name": "Rằm tháng Mười (Hạ Nguyên)", "lunarMonth": 10, "lunarDay": 15 },
-  { "id": "di-da", "name": "Vía Đức Phật A Di Đà", "lunarMonth": 11, "lunarDay": 17 },
-  { "id": "thanh-dao", "name": "Đức Phật Thích Ca thành đạo", "lunarMonth": 12, "lunarDay": 8 }
+  {
+    "id": "ram-thang-gieng",
+    "name": "Rằm tháng Giêng (Thượng Nguyên)",
+    "lunarMonth": 1,
+    "lunarDay": 15,
+    "featured": true,
+    "description": "Cầu an đầu năm, nguyện quốc thái dân an."
+  },
+  {
+    "id": "quan-am-dan-sanh",
+    "name": "Vía Bồ Tát Quán Thế Âm đản sanh",
+    "lunarMonth": 2,
+    "lunarDay": 19,
+    "featured": true,
+    "description": "Tụng kinh Phổ Môn, niệm danh hiệu Bồ Tát."
+  },
+  {
+    "id": "phat-dan",
+    "name": "Đại lễ Phật Đản",
+    "lunarMonth": 4,
+    "lunarDay": 15,
+    "featured": true,
+    "description": "Tắm Phật, rước đèn hoa, ôn lại cuộc đời Đức Phật."
+  },
+  {
+    "id": "quan-am-thanh-dao",
+    "name": "Vía Bồ Tát Quán Thế Âm thành đạo",
+    "lunarMonth": 6,
+    "lunarDay": 19,
+    "featured": false,
+    "description": "Khóa lễ niệm Phật và sám hối."
+  },
+  {
+    "id": "vu-lan",
+    "name": "Lễ Vu Lan – Rằm tháng Bảy",
+    "lunarMonth": 7,
+    "lunarDay": 15,
+    "featured": true,
+    "description": "Mùa báo hiếu: cài hoa hồng, cầu siêu và cúng dường trai tăng."
+  },
+  {
+    "id": "quan-am-xuat-gia",
+    "name": "Vía Bồ Tát Quán Thế Âm xuất gia",
+    "lunarMonth": 9,
+    "lunarDay": 19,
+    "featured": false,
+    "description": "Tụng kinh, hồi hướng cho gia đạo bình an."
+  },
+  {
+    "id": "ha-nguyen",
+    "name": "Rằm tháng Mười (Hạ Nguyên)",
+    "lunarMonth": 10,
+    "lunarDay": 15,
+    "featured": false,
+    "description": "Tạ ơn và hồi hướng công đức cuối mùa."
+  },
+  {
+    "id": "di-da",
+    "name": "Vía Đức Phật A Di Đà",
+    "lunarMonth": 11,
+    "lunarDay": 17,
+    "featured": false,
+    "description": "Niệm Phật kinh hành, tu Tịnh độ."
+  },
+  {
+    "id": "thanh-dao",
+    "name": "Đức Phật Thích Ca thành đạo",
+    "lunarMonth": 12,
+    "lunarDay": 8,
+    "featured": false,
+    "description": "Thiền tọa và cúng cháo tưởng niệm."
+  }
 ]

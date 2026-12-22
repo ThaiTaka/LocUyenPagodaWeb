@@ -1,21 +1,29 @@
 ---
 import { categoryOf, postHref, type Post } from '@/lib/content/posts';
 import { CATEGORIES, formatDate } from '@/lib/routes';
+import PostMeta from './PostMeta.astro';
+import SafeImage from './SafeImage.astro';
 
 interface Props {
   post: Post;
 }
 
 const { post } = Astro.props;
+const { image, pinned, sample, title, summary, date } = post.data;
 ---
 
-<article class="card reveal flex h-full flex-col gap-2">
-  <p class="text-muted text-sm">
-    {CATEGORIES[categoryOf(post)].label} · {formatDate(post.data.date)}
-    {post.data.sample && <span class="badge badge-accent ml-1">Mẫu</span>}
-  </p>
-  <h3 class="text-lg font-semibold">
-    <a href={postHref(post)}>{post.data.title}</a>
-  </h3>
-  <p>{post.data.summary}</p>
+<article class="card card-link reveal flex h-full flex-col gap-2 overflow-hidden !p-0">
+  {image && <SafeImage id={image} class="aspect-[3/2] w-full object-cover" />}
+  <div class="flex flex-1 flex-col gap-2 p-5">
+    <p class="text-muted text-sm">
+      {CATEGORIES[categoryOf(post)].label} · {formatDate(date)}
+      {pinned && <span class="badge badge-accent ml-1">Ghim</span>}
+      {sample && <span class="badge ml-1">Mẫu</span>}
+    </p>
+    <h3 class="text-lg font-semibold">
+      <a href={postHref(post)}>{title}</a>
+    </h3>
+    <p>{summary}</p>
+    <PostMeta post={post} />
+  </div>
 </article>

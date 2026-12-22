@@ -34,16 +34,16 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
     <meta property="og:locale" content="vi_VN" />
     <script is:inline>
       document.documentElement.classList.add('js');
-      // Broken images swap to their local SVG fallback.
+      // Broken images walk their fallback list; the last entry is a local SVG.
       addEventListener(
         'error',
         (event) => {
           const img = event.target;
-          if (img && img.tagName === 'IMG' && img.dataset.fallback) {
-            const fallback = img.dataset.fallback;
-            delete img.dataset.fallback;
-            img.src = fallback;
-          }
+          if (!img || img.tagName !== 'IMG' || !img.dataset.fallbacks) return;
+          const [next, ...rest] = img.dataset.fallbacks.split(' ');
+          if (rest.length) img.dataset.fallbacks = rest.join(' ');
+          else delete img.dataset.fallbacks;
+          img.src = next;
         },
         true,
       );
@@ -53,10 +53,19 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
     <a href="#main" class="btn sr-only focus:not-sr-only">
       Bỏ qua đến nội dung
     </a>
-    <header class="border-line bg-surface border-b">
+    {noindex && (
+      <p class="bg-footer text-on-footer px-4 py-1 text-center text-sm">
+        Bản thử nghiệm — bài viết, lịch và số liệu là dữ liệu mẫu.
+      </p>
+    )}
+    <header class="border-line border-t-accent bg-surface border-t-4 border-b">
       <div class="wrap flex flex-wrap items-center justify-between gap-x-4 py-3">
-        <a href="/" class="text-heading font-serif text-xl font-semibold">
-          {site.name}
+        <a href="/" class="text-heading flex items-center gap-3 no-underline">
+          <img src="/favicon.svg" alt="" width="40" height="40" />
+          <span>
+            <span class="block font-serif text-xl leading-tight font-semibold">{site.name}</span>
+            <span class="text-muted block text-xs tracking-widest uppercase">{site.city}</span>
+          </span>
         </a>
         <button
           type="button"
@@ -78,7 +87,7 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
                 <a
                   href={item.href}
                   aria-current={current(item.href)}
-                  class="aria-[current=page]:bg-mint block rounded-full px-3 py-2"
+                  class="aria-[current=page]:bg-mint block rounded-md px-3 py-2"
                 >
                   {item.label}
                 </a>

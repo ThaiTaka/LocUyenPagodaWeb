@@ -10,6 +10,32 @@ Cập nhật cuối mỗi phase: đã làm / còn nợ / quyết định kỹ th
 
 ---
 
+## P01b — Dữ liệu mẫu, ảnh tham khảo, giao diện, nhạc nền (2026-12-22)
+
+### Đã làm
+- Datasheet mẫu trong `content/`: 5 thông báo (1 ghim), 4 tin tức, 4 khóa tu (mở/chưa mở/đã kết thúc), 5 pháp thoại,
+  4 đợt từ thiện, 6 bài kinh/kệ có mục lục, 9 ngày lễ, thực đơn 17 món, diễn đàn (approved/pending/reported),
+  bài nháp và danh sách đăng ký mẫu.
+- Ảnh: `test-manifest.json` có `source_type`; 4 ảnh chùa (mặt tiền, chánh điện, lễ đài, Quan Âm) + 2 ảnh món CC BY.
+- Giao diện tông kem ấm, khung ảnh vòm, thư viện ảnh, thẻ bài có ảnh. Nhạc nền thử tự phát + mở khóa ở tương tác đầu.
+- Sửa lỗi P01: mở `/dang-nhap` trước `/dien-dan` làm mất chủ đề mẫu.
+
+### Quyết định kỹ thuật
+- Ảnh không license không commit (`public/media/ref/`). Máy mới chạy `pnpm media:fetch`; thiếu thì trình duyệt tải
+  thẳng từ URL nguồn, hỏng nữa thì SVG. Build không gọi mạng. Lưu ý: `dist/` chứa bản đã tải nếu có.
+- Cuộn trang KHÔNG mở khóa được âm thanh (chính sách trình duyệt); chạm, bấm chuột, phím thì được.
+- Nhạc bắt đầu lại khi chuyển trang (mỗi trang tải đầy đủ).
+- Khóa lưu mock đổi thành `locuyen-mock-v2`.
+
+### Còn nợ / cần xác minh
+- **Địa chỉ:** vài danh bạ trên mạng ghi chùa ở P.4 (một trang ghi số 2 Đào Duy Từ, P.3), khác "Nguyễn Trung Trực".
+  Site đang dùng địa chỉ chủ dự án cung cấp — cần chùa xác nhận.
+- Xin ảnh gốc và sự đồng ý từ chùa (Facebook: facebook.com/chualocuyendalat, chưa xác minh là trang chính thức).
+- Chưa có ảnh thật của quán (không gian, món ăn).
+- P12: CSP `img-src` phải cho phép các host ảnh ngoài, hoặc bỏ URL ngoài khi có ảnh thật.
+
+---
+
 ## P01 — Bản chạy thử MVP (2026-12-22)
 
 ### Đã làm

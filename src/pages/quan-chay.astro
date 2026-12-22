@@ -1,6 +1,7 @@
 ---
 import PageHeader from '@/components/PageHeader.astro';
 import SafeImage from '@/components/SafeImage.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { brand, menu, site } from '@/lib/content/data';
 
@@ -9,11 +10,59 @@ export const prerender = true;
 
 <BaseLayout title={brand.name} description={brand.slogan} theme="ulv">
   <PageHeader title={brand.name} lead={`${brand.subtitle} · ${brand.slogan}`} />
-  <div class="wrap space-y-8">
-    <p class="card">{brand.description}</p>
-    <SafeImage id="food" class="mx-auto h-auto w-full max-w-xl rounded-3xl" />
+  <div class="wrap space-y-12">
+    <section class="grid items-center gap-8 md:grid-cols-2" aria-label="Không gian quán">
+      <div class="reveal space-y-3">
+        <p>{brand.description}</p>
+        <p class="font-serif italic">{brand.space}</p>
+      </div>
+      <figure class="reveal">
+        <SafeImage id="space" eager class="aspect-[3/2] w-full rounded-md object-cover" />
+        <figcaption class="text-muted mt-1 text-center text-sm">
+          Hình minh họa không gian
+        </figcaption>
+      </figure>
+    </section>
 
-    <section aria-labelledby="hours" class="card">
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Hình minh họa món ăn">
+      {['noodles', 'rolls', 'soup', 'drink'].map((id) => (
+        <li class="reveal">
+          <SafeImage id={id} class="aspect-square w-full rounded-md object-cover" />
+        </li>
+      ))}
+    </ul>
+
+    <section aria-labelledby="menu">
+      <SectionTitle id="menu" title="Thực đơn" lead={menu.sample ? 'Món và giá mẫu' : undefined} />
+      <div class="grid gap-4 md:grid-cols-2">
+        {menu.groups.map((group) => (
+          <div class="card reveal">
+            <h3 class="border-accent border-b pb-2 text-xl font-semibold">{group.name}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li class="border-line flex gap-3 border-b py-3 last:border-0">
+                  {item.image && (
+                    <SafeImage id={item.image} class="h-16 w-16 shrink-0 rounded object-cover" />
+                  )}
+                  <div class="min-w-0 flex-1">
+                    <p class="flex justify-between gap-2 font-semibold">
+                      <span>{item.name}</span>
+                      <span class="shrink-0">{item.price.toLocaleString('vi-VN')}đ</span>
+                    </p>
+                    <p class="text-muted text-sm">{item.description}</p>
+                    <span class:list={['badge', !item.available && 'badge-accent']}>
+                      {item.available ? 'Còn món' : 'Tạm hết'}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="hours" class="card mx-auto max-w-2xl">
       <h2 id="hours" class="text-2xl font-semibold">
         Giờ mở cửa {brand.sample && '(mẫu)'}
       </h2>
@@ -25,31 +74,6 @@ export const prerender = true;
           </li>
         ))}
       </ul>
-    </section>
-
-    <section aria-labelledby="menu">
-      <h2 id="menu" class="text-2xl font-semibold">
-        Thực đơn {menu.sample && '(mẫu)'}
-      </h2>
-      <div class="mt-4 grid gap-4 md:grid-cols-3">
-        {menu.groups.map((group) => (
-          <div class="card reveal">
-            <h3 class="text-xl font-semibold">{group.name}</h3>
-            <ul>
-              {group.items.map((item) => (
-                <li class="border-line border-b py-3">
-                  <p class="flex justify-between gap-2 font-semibold">
-                    <span>{item.name}</span>
-                    <span>{item.price.toLocaleString('vi-VN')}đ</span>
-                  </p>
-                  <p class="text-muted text-sm">{item.description}</p>
-                  {!item.available && <span class="badge badge-accent">Tạm hết</span>}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
     </section>
 
     <p class="text-center">

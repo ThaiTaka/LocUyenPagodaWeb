@@ -1,52 +1,198 @@
 [
   {
-    "id": "temple",
-    "alt": "Minh họa mái chùa giữa đồi thông",
-    "localPath": "/media/fallback/temple.svg",
+    "id": "gate",
+    "alt": "Mặt tiền Chùa Lộc Uyển, Đà Lạt",
+    "source_type": "google-ref",
+    "sourceUrl": "https://dalatdidau.com/chua-loc-uyen-da-lat/",
+    "imageUrls": [
+      "https://dalatdidau.com/wp-content/uploads/2023/06/352177811_607830517775757_1605403452539087259_n.jpg"
+    ],
+    "cachePath": "/media/ref/gate.jpg",
     "fallback": "/media/fallback/temple.svg",
-    "sourceUrl": null,
-    "author": "Dự án Chùa Lộc Uyển (vẽ SVG)",
+    "author": "Chưa xác định (nghi đăng lại từ Facebook của chùa)",
+    "license": "Chưa có license — tạm dùng cho bản test",
+    "licenseUrl": null,
+    "retrievedAt": null,
+    "usage": "Hero trang chủ, thư viện ảnh"
+  },
+  {
+    "id": "hall",
+    "alt": "Chánh điện Chùa Lộc Uyển",
+    "source_type": "google-ref",
+    "sourceUrl": "https://www.thapnhang.com/chua-loc-uyen-da-lat-vietnam/",
+    "imageUrls": ["https://www.thapnhang.com/assets/images/chua-loc-uyen-da-lat-vietnam.jpg"],
+    "cachePath": "/media/ref/hall.jpg",
+    "fallback": "/media/fallback/temple.svg",
+    "author": "Chưa xác định",
+    "license": "Chưa có license — tạm dùng cho bản test",
+    "licenseUrl": null,
+    "retrievedAt": null,
+    "usage": "Thư viện ảnh, bài viết"
+  },
+  {
+    "id": "altar",
+    "alt": "Lễ đài Phật Đản tại chánh điện",
+    "source_type": "google-ref",
+    "sourceUrl": "https://dalatdidau.com/chua-loc-uyen-da-lat/",
+    "imageUrls": [
+      "https://dalatdidau.com/wp-content/uploads/2023/06/352059388_1360830884478729_1989614012693365061_n.jpg"
+    ],
+    "cachePath": "/media/ref/altar.jpg",
+    "fallback": "/media/fallback/lotus.svg",
+    "author": "Chưa xác định (nghi đăng lại từ Facebook của chùa)",
+    "license": "Chưa có license — tạm dùng cho bản test",
+    "licenseUrl": null,
+    "retrievedAt": null,
+    "usage": "Thư viện ảnh, bài viết"
+  },
+  {
+    "id": "quanam",
+    "alt": "Tôn tượng Bồ Tát Quán Thế Âm về đêm",
+    "source_type": "google-ref",
+    "sourceUrl": "https://dalatdidau.com/chua-loc-uyen-da-lat/",
+    "imageUrls": [
+      "https://dalatdidau.com/wp-content/uploads/2023/06/351908370_1624120034761097_4165491430880415073_n.jpg"
+    ],
+    "cachePath": "/media/ref/quanam.jpg",
+    "fallback": "/media/fallback/lotus.svg",
+    "author": "Chưa xác định (nghi đăng lại từ Facebook của chùa)",
+    "license": "Chưa có license — tạm dùng cho bản test",
+    "licenseUrl": null,
+    "retrievedAt": null,
+    "usage": "Thư viện ảnh, bài viết"
+  },
+  {
+    "id": "temple",
+    "alt": "Minh họa mái chùa trong sương sớm",
+    "source_type": "local-fallback",
+    "sourceUrl": "https://www.facebook.com/chualocuyendalat",
+    "imageUrls": [],
+    "cachePath": null,
+    "fallback": "/media/fallback/temple.svg",
+    "author": "Dự án (vẽ SVG). Trang Facebook ghi ở mục nguồn để xin ảnh gốc",
     "license": "Tự tạo",
     "licenseUrl": null,
     "retrievedAt": null,
-    "usage": "Hero trang chủ"
+    "usage": "Dự phòng"
   },
   {
     "id": "dalat",
     "alt": "Ảnh minh họa phong cảnh Đà Lạt (không phải chùa Lộc Uyển)",
-    "localPath": "/media/test/dalat.jpg",
-    "fallback": "/media/fallback/temple.svg",
+    "source_type": "commons-licensed",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dalat_City_(82108501).jpeg",
-    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Dalat_City_%2882108501%29.jpeg/960px-Dalat_City_%2882108501%29.jpeg",
+    "imageUrls": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Dalat_City_%2882108501%29.jpeg/960px-Dalat_City_%2882108501%29.jpeg"
+    ],
+    "cachePath": "/media/test/dalat.jpg",
+    "fallback": "/media/fallback/temple.svg",
     "author": "Quang Phan Ngoc",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "retrievedAt": "2026-12-22",
-    "usage": "Minh họa trang thông tin, bài viết"
+    "usage": "Minh họa bài viết"
   },
   {
     "id": "lotus",
     "alt": "Ảnh minh họa hoa sen",
-    "localPath": "/media/test/lotus.jpg",
-    "fallback": "/media/fallback/lotus.svg",
+    "source_type": "commons-licensed",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007VABeach_067.jpg",
-    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/2007VABeach_067.jpg/960px-2007VABeach_067.jpg",
+    "imageUrls": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/2007VABeach_067.jpg/960px-2007VABeach_067.jpg"
+    ],
+    "cachePath": "/media/test/lotus.jpg",
+    "fallback": "/media/fallback/lotus.svg",
     "author": "MamaGeek",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "retrievedAt": "2026-12-22",
-    "usage": "Lời chào, bài viết"
+    "usage": "Minh họa bài viết"
+  },
+  {
+    "id": "noodles",
+    "alt": "Ảnh minh họa phở xào chay",
+    "source_type": "commons-licensed",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vegan_Vietnamese_at_H%26D_Chay,_Berlin.jpg",
+    "imageUrls": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Vegan_Vietnamese_at_H%26D_Chay%2C_Berlin.jpg/960px-Vegan_Vietnamese_at_H%26D_Chay%2C_Berlin.jpg"
+    ],
+    "cachePath": "/media/test/noodles.jpg",
+    "fallback": "/media/fallback/soup.svg",
+    "author": "Andy Hay",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "retrievedAt": "2026-12-22",
+    "usage": "Thực đơn"
+  },
+  {
+    "id": "rolls",
+    "alt": "Ảnh minh họa gỏi cuốn chay",
+    "source_type": "commons-licensed",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chill_Out_Vegie_Spring_Rolls.jpg",
+    "imageUrls": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Chill_Out_Vegie_Spring_Rolls.jpg/960px-Chill_Out_Vegie_Spring_Rolls.jpg"
+    ],
+    "cachePath": "/media/test/rolls.jpg",
+    "fallback": "/media/fallback/food.svg",
+    "author": "Infrogmation of New Orleans",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "retrievedAt": "2026-12-22",
+    "usage": "Thực đơn"
   },
   {
     "id": "food",
     "alt": "Minh họa bát cơm chay",
-    "localPath": "/media/fallback/food.svg",
-    "fallback": "/media/fallback/food.svg",
+    "source_type": "local-fallback",
     "sourceUrl": null,
-    "author": "Dự án Chùa Lộc Uyển (vẽ SVG)",
+    "imageUrls": [],
+    "cachePath": null,
+    "fallback": "/media/fallback/food.svg",
+    "author": "Dự án (vẽ SVG)",
     "license": "Tự tạo",
     "licenseUrl": null,
     "retrievedAt": null,
     "usage": "Uyển Lạc Viên"
+  },
+  {
+    "id": "soup",
+    "alt": "Minh họa tô món nước chay",
+    "source_type": "local-fallback",
+    "sourceUrl": null,
+    "imageUrls": [],
+    "cachePath": null,
+    "fallback": "/media/fallback/soup.svg",
+    "author": "Dự án (vẽ SVG)",
+    "license": "Tự tạo",
+    "licenseUrl": null,
+    "retrievedAt": null,
+    "usage": "Thực đơn"
+  },
+  {
+    "id": "drink",
+    "alt": "Minh họa chén trà",
+    "source_type": "local-fallback",
+    "sourceUrl": null,
+    "imageUrls": [],
+    "cachePath": null,
+    "fallback": "/media/fallback/drink.svg",
+    "author": "Dự án (vẽ SVG)",
+    "license": "Tự tạo",
+    "licenseUrl": null,
+    "retrievedAt": null,
+    "usage": "Thực đơn"
+  },
+  {
+    "id": "space",
+    "alt": "Minh họa không gian quán chay (chưa phải ảnh thật)",
+    "source_type": "local-fallback",
+    "sourceUrl": null,
+    "imageUrls": [],
+    "cachePath": null,
+    "fallback": "/media/fallback/space.svg",
+    "author": "Dự án (vẽ SVG)",
+    "license": "Tự tạo",
+    "licenseUrl": null,
+    "retrievedAt": null,
+    "usage": "Không gian quán"
   }
 ]

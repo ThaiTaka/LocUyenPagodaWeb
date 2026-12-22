@@ -49,7 +49,7 @@ Unit/RBAC: Vitest (`pnpm test`). E2E: Playwright (chỉ chạy trên máy dev, K
 
 ## Audio (P03)
 
-- [ ] Mặc định tắt, không tự phát.
+- [ ] Tự phát khi trình duyệt cho phép; bị chặn thì phát ở lần chạm/bấm phím đầu tiên; đã tắt thì giữ tắt.
 - [ ] Bật/tắt, đổi volume, đổi track.
 - [ ] Thiếu file → synth fallback chạy.
 - [ ] Điều hướng trang không gây phát lại bất ngờ.

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Minh họa tô món nước chay">
+<rect width="960" height="640" fill="#EAE2CC"/><path d="M200 300h560q-20 210-200 230H400Q220 510 200 300Z" fill="#2E471F"/><ellipse cx="480" cy="300" rx="280" ry="70" fill="#FBF7EE"/><ellipse cx="480" cy="304" rx="240" ry="52" fill="#D9B978"/>
+<g fill="#8E9E70"><ellipse cx="380" cy="292" rx="60" ry="22"/><ellipse cx="575" cy="318" rx="66" ry="20"/></g><g fill="#7A5A3A"><path d="M440 300q35-45 70 0Z"/><path d="M510 280q30-38 60 0Z"/></g>
+<path d="M640 150 500 290M690 175 540 300" stroke="#B8822A" stroke-width="14" stroke-linecap="round"/>
+</svg>

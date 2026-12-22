@@ -1,17 +1,10 @@
 import { can, ROLE_LABELS } from '@/lib/rbac/permissions';
-import {
-  currentRole,
-  currentUser,
-  visibleTo,
-  type Comment,
-  type SeedTopic,
-  type Topic,
-} from '@/lib/mock/store';
+import { currentRole, currentUser, visibleTo, type Comment, type Topic } from '@/lib/mock/store';
 import { Alert, DemoNotice, formValues, Status } from './ui';
 import { useMockStore } from './useMockStore';
 
-export default function ForumApp({ seed }: { seed: SeedTopic[] }) {
-  const { state, error, dispatch } = useMockStore(seed);
+export default function ForumApp() {
+  const { state, error, dispatch } = useMockStore();
   if (!state) return <p>Đang tải diễn đàn…</p>;
 
   const user = currentUser(state);
