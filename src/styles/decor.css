@@ -556,3 +556,377 @@ a:hover > .brand-mark {
     display: none;
   }
 }
+
+/* Dharma motifs */
+.spin-slow {
+  animation: spin 80s linear infinite;
+}
+.wheel-mark {
+  height: 2rem;
+  width: 2rem;
+  color: var(--amber-500);
+  transition: rotate 1400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal .wheel-mark {
+  rotate: -180deg;
+}
+.js .reveal.is-visible .wheel-mark {
+  rotate: 0deg;
+}
+.hero-wheel {
+  position: absolute;
+  inset: -4.5rem;
+  color: var(--amber-500);
+  opacity: 0.22;
+  animation: spin 120s linear infinite;
+  pointer-events: none;
+}
+.lantern {
+  position: absolute;
+  top: 0;
+  padding-top: var(--drop);
+  transform-origin: top center;
+  animation: sway 5s ease-in-out infinite;
+}
+.lantern::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: calc(var(--drop) + 8px);
+  background: var(--amber-700);
+  opacity: 0.5;
+}
+.lantern svg {
+  position: relative;
+  display: block;
+}
+
+.deer-park {
+  position: relative;
+  max-width: 34rem;
+  margin-inline: auto;
+  color: var(--amber-700);
+}
+.deer-art {
+  position: relative;
+  width: 100%;
+}
+.deer-wheel {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 30%;
+  translate: -50% 0;
+  animation: spin 40s linear infinite;
+}
+.deer-rays {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 62%;
+  aspect-ratio: 1;
+  translate: -50% 25%;
+  border-radius: 999px;
+  background: repeating-conic-gradient(
+    color-mix(in srgb, var(--amber-500) 30%, transparent) 0 6deg,
+    transparent 6deg 15deg
+  );
+  mask-image: radial-gradient(closest-side, #000 35%, transparent);
+  animation: spin 90s linear infinite reverse;
+}
+
+.verse {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  border: 1px solid var(--border);
+  background: linear-gradient(160deg, var(--surface), var(--cream));
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+.verse > svg {
+  position: absolute;
+  width: 18rem;
+  right: -5rem;
+  bottom: -6rem;
+  color: var(--amber-500);
+  opacity: 0.16;
+}
+.verse-line {
+  display: block;
+}
+.js .reveal .verse-line {
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 700ms,
+    translate 700ms;
+  transition-delay: calc(var(--i) * 180ms);
+}
+.js .reveal.is-visible .verse-line {
+  opacity: 1;
+  translate: 0;
+}
+
+.truth {
+  position: relative;
+  height: 100%;
+}
+.truth-no {
+  display: inline-flex;
+  height: 3rem;
+  width: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px 999px 999px 0.3rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+.path-item {
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.path-item summary {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.path-item summary svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--amber-500);
+  transition: rotate 600ms;
+}
+.path-item[open] summary svg {
+  rotate: 180deg;
+}
+.path-item p {
+  padding: 0 1rem 0.9rem;
+  animation: rise 400ms both;
+}
+
+/* Scroll reveals from other directions */
+.js .reveal[data-from='left'] {
+  transform: translateX(-32px);
+}
+.js .reveal[data-from='right'] {
+  transform: translateX(32px);
+}
+.js .reveal[data-from='zoom'] {
+  transform: scale(0.92);
+}
+.js .reveal[data-from].is-visible {
+  transform: none;
+}
+
+/* Lotus lanterns drifting on the footer pond */
+.lotus-lamp {
+  position: absolute;
+  bottom: var(--y);
+  left: -4rem;
+  animation: sail var(--time) linear var(--start) infinite;
+}
+.lotus-lamp svg {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Stillness page */
+.bell {
+  position: relative;
+  display: block;
+  width: 12rem;
+  margin: 1.5rem auto;
+  cursor: pointer;
+  border-radius: 999px;
+}
+.bell-body {
+  position: relative;
+  transform-origin: 50% 8%;
+}
+.bell.is-ringing .bell-body {
+  animation: ring 2.4s ease-out;
+}
+.ripples i {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px solid var(--amber-500);
+  opacity: 0;
+  animation: ripple 2.6s ease-out;
+}
+.breath {
+  position: relative;
+  display: grid;
+  height: 12rem;
+  width: 12rem;
+  margin: 1.5rem auto;
+  place-items: center;
+}
+.breath > * {
+  grid-area: 1 / 1;
+}
+.breath-ring,
+.breath-core {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+}
+.breath-ring {
+  border: 1px dashed var(--primary);
+  opacity: 0.4;
+}
+.breath-core {
+  background: radial-gradient(closest-side, var(--jade), var(--mint));
+  scale: 0.55;
+}
+.breath-word {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+}
+.breath-in,
+.breath-out {
+  opacity: 0;
+}
+.is-breathing .breath-core {
+  animation: breath 10s ease-in-out infinite;
+}
+.is-breathing .breath-idle {
+  opacity: 0;
+}
+.is-breathing .breath-in {
+  animation: inhale 10s infinite;
+}
+.is-breathing .breath-out {
+  animation: exhale 10s infinite;
+}
+.mala {
+  position: relative;
+  width: min(20rem, 100%);
+  margin: 1rem auto;
+}
+.bead {
+  fill: var(--cream);
+  stroke: var(--amber-700);
+  stroke-width: 1;
+}
+.bead.is-done {
+  fill: var(--amber-500);
+}
+.mala-button {
+  position: absolute;
+  inset: 17%;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: scale 150ms;
+}
+.mala-button:active {
+  scale: 0.95;
+}
+.mala-wheel {
+  position: absolute;
+  inset: 4%;
+  opacity: 0.14;
+  animation: spin 60s linear infinite;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
+}
+@keyframes sail {
+  to {
+    translate: calc(100vw + 8rem) 0;
+  }
+}
+@keyframes ring {
+  10% {
+    rotate: 9deg;
+  }
+  30% {
+    rotate: -7deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
+  70% {
+    rotate: -2deg;
+  }
+}
+@keyframes ripple {
+  from {
+    opacity: 0.8;
+    scale: 0.6;
+  }
+  to {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+/* 4 seconds in, 6 seconds out. */
+@keyframes breath {
+  40% {
+    scale: 1;
+  }
+}
+@keyframes inhale {
+  0%,
+  38% {
+    opacity: 1;
+  }
+  42%,
+  98% {
+    opacity: 0;
+  }
+}
+@keyframes exhale {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  42%,
+  98% {
+    opacity: 1;
+  }
+}
+
+/* With reduced motion the breathing guide still has to work, without moving. */
+@media (prefers-reduced-motion: reduce) {
+  .lotus-lamp {
+    display: none;
+  }
+  .js .reveal .verse-line {
+    opacity: 1;
+    translate: 0;
+  }
+  .js .reveal .wheel-mark {
+    rotate: 0deg;
+  }
+  .js .reveal[data-from] {
+    transform: none;
+  }
+  .is-breathing .breath-in {
+    animation: inhale 10s infinite !important;
+  }
+  .is-breathing .breath-out {
+    animation: exhale 10s infinite !important;
+  }
+}

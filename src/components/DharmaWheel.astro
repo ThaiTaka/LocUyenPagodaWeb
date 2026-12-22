@@ -1,0 +1,31 @@
+---
+// Eight-spoke Dharma wheel: the Noble Eightfold Path.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const spokes = Array.from({ length: 8 }, (_, i) => i * 45);
+---
+
+<svg
+  class:list={[className]}
+  viewBox="-60 -60 120 120"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="3.5"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
+  <circle r="42"></circle>
+  <circle r="34" stroke-width="1.2"></circle>
+  <circle r="11"></circle>
+  <circle r="4" fill="currentColor"></circle>
+  {spokes.map((angle) => (
+    <g transform={`rotate(${angle})`}>
+      <path d="M0-11V-42" />
+      <path d="M0-44v-9" stroke-width="5" />
+      <circle cy="-55" r="2.5" fill="currentColor" stroke="none" />
+    </g>
+  ))}
+</svg>

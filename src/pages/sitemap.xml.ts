@@ -10,6 +10,7 @@ export const GET: APIRoute = () => {
     '/',
     '/thong-tin',
     '/kinh',
+    '/tinh-tam',
     '/ram-le',
     '/quan-chay',
     '/lien-he',

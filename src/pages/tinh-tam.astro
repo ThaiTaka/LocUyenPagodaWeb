@@ -1,0 +1,90 @@
+---
+import DharmaWheel from '@/components/DharmaWheel.astro';
+import Icon from '@/components/Icon.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const beads = Array.from({ length: 36 }, (_, i) => i * 10);
+---
+
+<BaseLayout
+  title="Tịnh tâm"
+  description="Thỉnh chuông, theo dõi hơi thở và niệm Phật trong vài phút tĩnh lặng."
+>
+  <PageHeader title="Tịnh tâm" lead="Dừng lại một chút. Thở, lắng nghe và trở về." />
+  <div class="wrap grid max-w-5xl gap-6 md:grid-cols-2">
+    <section class="card reveal text-center" aria-labelledby="bell-title">
+      <h2 id="bell-title" class="text-2xl font-semibold">
+        Thỉnh chuông
+      </h2>
+      <p class="text-muted">Nghe trọn một tiếng chuông, không làm gì khác.</p>
+      <button type="button" class="bell" data-bell aria-label="Thỉnh một tiếng chuông">
+        <span class="ripples" data-ripples aria-hidden="true"></span>
+        <svg viewBox="0 0 100 100" class="bell-body" aria-hidden="true">
+          <path d="M50 6a7 7 0 0 1 7 7H43a7 7 0 0 1 7-7Z" fill="var(--primary)"></path>
+          <path
+            d="M50 12c-22 0-28 18-28 38 0 16-3 24-10 30h76c-7-6-10-14-10-30 0-20-6-38-28-38Z"
+            fill="var(--amber-500)"
+          ></path>
+          <path
+            d="M25 46h50M23 66h54"
+            stroke="var(--amber-700)"
+            stroke-width="2.5"
+            fill="none"
+          ></path>
+          <circle cx="50" cy="56" r="6" fill="var(--amber-700)"></circle>
+          <path d="M12 80h76v7H12Z" fill="var(--primary)"></path>
+        </svg>
+      </button>
+      <p class="text-muted text-sm">Chạm vào chuông để thỉnh.</p>
+    </section>
+
+    <section class="card reveal text-center" aria-labelledby="breath-title">
+      <h2 id="breath-title" class="text-2xl font-semibold">
+        Theo dõi hơi thở
+      </h2>
+      <p class="text-muted">Vòng tròn nở ra thì hít vào, thu lại thì thở ra.</p>
+      <div class="breath" data-breath>
+        <span class="breath-ring"></span>
+        <span class="breath-core"></span>
+        <span class="breath-word breath-in">Hít vào</span>
+        <span class="breath-word breath-out">Thở ra</span>
+        <span class="breath-word breath-idle">Sẵn sàng</span>
+      </div>
+      <button type="button" class="btn" data-breath-toggle aria-pressed="false">
+        Bắt đầu
+      </button>
+    </section>
+
+    <section class="card reveal text-center md:col-span-2" aria-labelledby="beads-title">
+      <h2 id="beads-title" class="text-2xl font-semibold">
+        Chuỗi niệm Phật
+      </h2>
+      <p class="text-muted font-serif italic">Nam mô A Di Đà Phật</p>
+      <div class="mala">
+        <svg viewBox="-110 -110 220 220" aria-hidden="true">
+          {beads.map((angle) => (
+            <circle class="bead" data-bead cx="0" cy="-96" r="7" transform={`rotate(${angle})`} />
+          ))}
+        </svg>
+        <button type="button" class="mala-button" data-count aria-label="Niệm thêm một câu">
+          <DharmaWheel class="mala-wheel text-accent" />
+          <span class="relative block font-serif text-4xl font-semibold" data-count-value>
+            0
+          </span>
+          <span class="relative block text-sm">/ 108</span>
+        </button>
+      </div>
+      <p role="status" data-rounds class="text-muted">
+        Chạm vòng tròn sau mỗi câu niệm.
+      </p>
+      <button type="button" class="pill pill-ghost" data-reset>
+        <Icon name="close" class="h-4 w-4" /> Đếm lại từ đầu
+      </button>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/meditate';
+</script>

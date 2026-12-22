@@ -12,11 +12,30 @@ interface Props {
 }
 
 const { name, address, responsible, phone, email } = Astro.props;
+const lamps = [
+  { y: '18px', time: '46s', start: '-4s' },
+  { y: '40px', time: '64s', start: '-30s' },
+  { y: '8px', time: '55s', start: '-41s' },
+];
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 ---
 
 <footer class="site-footer">
   <Scenery class="absolute inset-x-0 bottom-0 h-[22rem] w-full" />
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    {lamps.map((lamp) => (
+      <span class="lotus-lamp" style={`--y:${lamp.y};--time:${lamp.time};--start:${lamp.start}`}>
+        <svg width="44" height="34" viewBox="0 0 44 34">
+          <path d="M22 0c4 5 4 9 0 13-4-4-4-8 0-13Z" fill="var(--amber-500)" />
+          <path
+            d="M22 9c8 7 8 15 0 21-8-6-8-14 0-21ZM6 15c10 0 15 6 16 15C12 30 7 25 6 15Zm32 0c-1 10-6 15-16 15 1-9 6-15 16-15Z"
+            fill="#e8a7b4"
+          />
+          <ellipse cx="22" cy="31" rx="17" ry="3" fill="var(--primary)" />
+        </svg>
+      </span>
+    ))}
+  </div>
   <div class="wrap relative pt-14 pb-72">
     <p class="reveal text-accent-strong text-center font-serif text-lg italic">
       Nguyện đem công đức này, hướng về khắp tất cả.

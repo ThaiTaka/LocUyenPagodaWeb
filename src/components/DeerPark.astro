@@ -1,0 +1,31 @@
+---
+// The emblem of the first sermon at the Deer Park: the wheel between two resting deer.
+import DharmaWheel from './DharmaWheel.astro';
+
+const sides = ['translate(20 0)', 'translate(340 0) scale(-1 1)'];
+---
+
+<div class="deer-park" aria-hidden="true">
+  <span class="deer-rays"></span>
+  <svg class="deer-art" viewBox="0 0 360 170" fill="currentColor">
+    {sides.map((transform) => (
+      <g transform={transform}>
+        {/* body and folded legs */}
+        <path d="M14 138c-4-22 14-36 40-34 14 1 24-4 30-14l8-22c2-6 8-9 14-7l16 8c4 2 4 8-1 9l-13 2c-4 1-6 3-7 7-3 20-8 34-18 44l26 8c6 2 5 10-1 10H74l-8-6-6 6H22c-7 0-9-5-8-11Z" />
+        {/* ear and antlers */}
+        <path d="M93 62c-12-2-17-8-18-15 10 0 17 4 21 10Z" />
+        <path
+          d="M100 60c-1-14-6-24-16-31m10 9c-8 1-13-2-16-8m24 30c5-14 6-26 2-40m4 20c6-2 10-7 11-13"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+        <circle cx="103" cy="68" r="2.2" fill="var(--surface)" />
+        <path d="M15 120c-10-4-12-14-9-20 6 3 11 9 13 16Z" />
+      </g>
+    ))}
+    <path d="M150 150h60l-8-14h-44ZM6 156h348v5H6Z"></path>
+  </svg>
+  <DharmaWheel class="deer-wheel" />
+</div>

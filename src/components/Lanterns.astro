@@ -1,0 +1,27 @@
+---
+// Temple lanterns swaying from the top of the hero. Decorative.
+const lanterns = [
+  { left: '4%', drop: 26, delay: 0 },
+  { left: '11%', drop: 54, delay: -1.4 },
+  { left: '87%', drop: 58, delay: -2.6 },
+  { left: '94%', drop: 30, delay: -0.8 },
+];
+---
+
+<div class="pointer-events-none absolute inset-x-0 top-0 hidden md:block" aria-hidden="true">
+  {lanterns.map(({ left, drop, delay }) => (
+    <span class="lantern" style={`left:${left};--drop:${drop}px;animation-delay:${delay}s`}>
+      <svg width="40" height="66" viewBox="0 0 40 66">
+        <path d="M14 8h12v5H14Z" fill="var(--primary)" />
+        <ellipse cx="20" cy="30" rx="18" ry="19" fill="var(--amber-500)" />
+        <path
+          d="M20 11c-12 10-12 28 0 38m0-38c12 10 12 28 0 38M20 11v38"
+          fill="none"
+          stroke="var(--amber-700)"
+          stroke-width="1.2"
+        />
+        <path d="M14 48h12v5H14Zm4 5h4v12h-4Z" fill="var(--primary)" />
+      </svg>
+    </span>
+  ))}
+</div>

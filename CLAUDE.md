@@ -54,8 +54,9 @@ UI tiếng Việt; code, comment, tên biến, commit message bằng tiếng Anh
 - Menu chính: Thông tin · Tin tức · Giảng pháp · Khóa tu · Từ thiện · Quán chay. Footer: Kinh, Rằm lễ, Diễn đàn, Liên hệ.
 - Routes: `/` `/thong-tin` `/tin-tuc[/slug]` `/thong-bao[/slug]` `/giang-phap[/slug]` `/khoa-tu[/slug]`
   `/tu-thien[/slug]` `/kinh[/slug]` `/ram-le` `/quan-chay` `/dien-dan[/id|/tao-chu-de]` `/lien-he`
-  `/dang-nhap` `/dang-ky` `/dang-xuat` `/quen-mat-khau` `/dat-lai-mat-khau` `/tai-khoan` `/quan-tri/*` `/tim-kiem` (FTS5).
-- Trang chủ (thứ tự): Hero → Lời chào → 6 thẻ menu → Uyển Lạc Viên (palette riêng) → Rằm lễ sắp tới → Giảng pháp nổi bật
+  `/tinh-tam` `/dang-nhap` `/dang-ky` `/dang-xuat` `/quen-mat-khau` `/dat-lai-mat-khau` `/tai-khoan` `/quan-tri/*` `/tim-kiem` (FTS5).
+- Trang chủ (thứ tự): Hero → Lời chào → Lời Phật dạy hôm nay (`src/lib/dharma.ts`) → 6 thẻ menu → Vườn Lộc Uyển (Pháp luân, Tứ Diệu Đế,
+  Bát Chánh Đạo) → Hình ảnh chùa → Uyển Lạc Viên (palette riêng) → Rằm lễ sắp tới → Giảng pháp nổi bật
   → Mới nhất/Thông báo (2 cột desktop, tab mobile) → Liên hệ + link Google Maps (không embed iframe) → Footer.
 - YouTube dạng lite: chỉ load iframe khi người dùng bấm.
 

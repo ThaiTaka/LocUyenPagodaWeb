@@ -10,6 +10,7 @@ export const MAIN_NAV = [
 export const FOOTER_NAV = [
   { href: '/thong-bao', label: 'Thông báo' },
   { href: '/kinh', label: 'Kinh' },
+  { href: '/tinh-tam', label: 'Tịnh tâm' },
   { href: '/ram-le', label: 'Rằm lễ' },
   { href: '/dien-dan', label: 'Diễn đàn' },
   { href: '/lien-he', label: 'Liên hệ' },

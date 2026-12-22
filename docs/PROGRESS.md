@@ -184,3 +184,11 @@ Done:
   `--footer-*` tokens and their contrast pair were removed.
 
 Owed: check on real phones and in Safari/Firefox (only headless Edge was used); Lighthouse not run.
+
+## 2026-12-22 — Dharma theme and more motion
+
+Done: daily Dhammapada verse, Deer Park emblem, Four Noble Truths, Eightfold Path, temple lanterns, Dharma
+wheels, lotus lamps on the footer pond, and `/tinh-tam` (bell, breathing guide, 108-bead counter).
+
+**Needs review by Ni Trưởng before publishing:** the verses and doctrine summaries in `src/lib/dharma.ts`
+were written from the AI's memory, not checked against a printed edition.

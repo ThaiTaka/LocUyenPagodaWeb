@@ -1,4 +1,7 @@
 ---
+import DeerPark from '@/components/DeerPark.astro';
+import DharmaWheel from '@/components/DharmaWheel.astro';
+import Lanterns from '@/components/Lanterns.astro';
 import Gallery from '@/components/Gallery.astro';
 import Particles from '@/components/Particles.astro';
 import PostCard from '@/components/PostCard.astro';
@@ -7,6 +10,7 @@ import SectionTitle from '@/components/SectionTitle.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { CATEGORIES, postHref, type CategoryId } from '@/lib/categories';
 import { getDb } from '@/lib/db';
+import { FOUR_TRUTHS, NOBLE_PATH, verseOfDay } from '@/lib/dharma';
 import { upcomingEvents } from '@/lib/lunar';
 import { MAIN_NAV } from '@/lib/routes';
 import { listMenu } from '@/lib/services/menu';
@@ -34,12 +38,14 @@ const events = upcomingEvents(
   todayInVietnam(),
   3,
 );
+const verse = verseOfDay(todayInVietnam());
 const dishes = (listMenu(db)[0]?.items ?? []).filter((dish) => dish.available).slice(0, 3);
 ---
 
 <BaseLayout>
   <section data-hero class="from-cream to-page relative overflow-hidden bg-linear-to-b">
     <Particles />
+    <Lanterns />
     <svg
       class="text-brand absolute bottom-0 h-40 w-full opacity-10"
       viewBox="0 0 1200 160"
@@ -66,6 +72,7 @@ const dishes = (listMenu(db)[0]?.items ?? []).filter((dish) => dish.available).s
       </div>
       <div data-parallax class="mx-auto w-full max-w-sm">
         <div class="hero-art">
+          <DharmaWheel class="hero-wheel" />
           <span class="hero-halo" aria-hidden="true"></span>
           <div class="frame-arch zoom rounded-t-full">
             <SafeImage
@@ -85,10 +92,29 @@ const dishes = (listMenu(db)[0]?.items ?? []).filter((dish) => dish.available).s
     <p class="text-muted mt-3">{site.responsible}</p>
   </section>
 
+  <section class="wrap pb-12" aria-label="Lời Phật dạy hôm nay">
+    <figure class="verse reveal" data-from="zoom">
+      <DharmaWheel class="spin-slow" />
+      <p class="text-accent-strong text-sm font-semibold tracking-[0.3em] uppercase">
+        Lời Phật dạy hôm nay
+      </p>
+      <blockquote class="text-heading relative mt-4 font-serif text-xl italic md:text-2xl">
+        {verse.lines.map((line, i) => (
+          <span class="verse-line" style={`--i:${i}`}>
+            {line}
+          </span>
+        ))}
+      </blockquote>
+      <figcaption class="text-muted relative mt-4 text-sm">
+        Kinh Pháp Cú, kệ {verse.no} · HT. Thích Minh Châu dịch
+      </figcaption>
+    </figure>
+  </section>
+
   <nav class="wrap" aria-label="Mục lục">
     <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
       {MAIN_NAV.map((item) => (
-        <li class="reveal">
+        <li class="reveal" data-from="zoom">
           <a
             href={item.href}
             class="card card-link border-t-accent block h-full border-t-2 text-center no-underline"
@@ -100,6 +126,45 @@ const dishes = (listMenu(db)[0]?.items ?? []).filter((dish) => dish.available).s
       ))}
     </ul>
   </nav>
+
+  <section class="wrap pt-14" aria-labelledby="deer-park">
+    <div class="reveal" data-from="zoom">
+      <DeerPark />
+    </div>
+    <SectionTitle
+      id="deer-park"
+      title="Lộc Uyển — nơi bánh xe Pháp bắt đầu chuyển"
+      lead="Tại vườn Lộc Uyển, Đức Phật thuyết bài pháp đầu tiên cho năm anh em Kiều Trần Như."
+    />
+    <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {FOUR_TRUTHS.map((truth, i) => (
+        <li class="reveal">
+          <div class="card card-link truth text-center">
+            <span class="truth-no">{i + 1}</span>
+            <h3 class="mt-2 text-xl font-semibold">{truth.name}</h3>
+            <p class="text-muted">{truth.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <h3 class="reveal mt-10 mb-4 text-center text-2xl font-semibold">Bát Chánh Đạo</h3>
+    <div class="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {NOBLE_PATH.map((step, i) => (
+        <details class="path-item reveal" data-from={i % 2 ? 'right' : 'left'}>
+          <summary>
+            <DharmaWheel />
+            {step.name}
+          </summary>
+          <p class="text-muted">{step.text}</p>
+        </details>
+      ))}
+    </div>
+    <p class="reveal mt-8 text-center">
+      <a class="btn" href="/tinh-tam">
+        Vào góc Tịnh tâm: thỉnh chuông, theo dõi hơi thở
+      </a>
+    </p>
+  </section>
 
   <section class="wrap pt-12" aria-labelledby="gallery">
     <SectionTitle id="gallery" title="Hình ảnh chùa" />
@@ -140,7 +205,7 @@ const dishes = (listMenu(db)[0]?.items ?? []).filter((dish) => dish.available).s
     <SectionTitle id="events" title="Rằm lễ sắp tới" />
     <ul class="grid gap-3 text-center md:grid-cols-3">
       {events.map((event) => (
-        <li class="card">
+        <li class="card card-link reveal">
           <p class="text-accent-strong font-serif text-2xl">{formatDate(event.date)}</p>
           <p class="font-semibold">{event.name}</p>
           <p class="text-muted text-sm">
@@ -159,7 +224,9 @@ const dishes = (listMenu(db)[0]?.items ?? []).filter((dish) => dish.available).s
       <SectionTitle id="sermons" title="Giảng pháp nổi bật" />
       <div class="grid gap-4 md:grid-cols-3">
         {sermons.map((post) => (
-          <PostCard post={post} />
+          <div class="reveal">
+            <PostCard post={post} />
+          </div>
         ))}
       </div>
     </div>
